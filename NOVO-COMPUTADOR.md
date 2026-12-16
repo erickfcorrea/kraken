@@ -86,7 +86,7 @@ Faça um teste pequeno e barato de cada um (sem API paga):
 | Especialista | Teste |
 |---|---|
 | `kraken-dev` | Confirmar que a skill `superpowers:brainstorming` aparece na lista de skills |
-| `kraken-video` | `npx hyperframes init kraken-teste --skip-skills --skill=hyperframes` numa pasta temporária e `npx hyperframes check --json` |
+| `kraken-video` | `npx hyperframes init teste-do-kraken --skip-skills --skill=hyperframes` numa pasta temporária e `npx hyperframes check --json` |
 | `kraken-diagramas` | Confirmar que a skill `diagram-design:diagram-design` aparece na lista de skills |
 | `kraken-operacoes` | `npx paperclipai doctor` |
 | yt-dlp | `python -m yt_dlp --version` |
