@@ -1,0 +1,50 @@
+#!/bin/sh
+# SessionStart hook for the Kraken plugin.
+# Injects skills/kraken/BOOT.md as additional context for Claude Code.
+# Modeled on the Superpowers hook: shell builtins only (a SessionStart hook can
+# run with a broken PATH), JSON escaping without subshells, EPIPE-safe printf.
+set -eu
+
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+boot_md="${SCRIPT_DIR}/../skills/kraken/BOOT.md"
+
+nl='
+'
+tab='	'
+cr=$(printf '\r' 2>/dev/null || true)
+
+content="Kraken: BOOT.md not found"
+if [ -r "$boot_md" ]; then
+  content=""
+  first=1
+  while IFS= read -r line || [ -n "$line" ]; do
+    line=${line%"$cr"}
+    if [ "$first" -eq 1 ]; then content=$line; first=0; else content="${content}${nl}${line}"; fi
+  done < "$boot_md"
+fi
+
+replace_all() { # $1 text, $2 from, $3 to -> sets $escaped
+  rest=$1
+  out=""
+  while :; do
+    case "$rest" in
+      *"$2"*) out="${out}${rest%%"$2"*}$3"; rest=${rest#*"$2"} ;;
+      *) escaped="${out}${rest}"; break ;;
+    esac
+  done
+}
+escaped=$content
+replace_all "$escaped" '\' '\\'
+replace_all "$escaped" '"' '\"'
+replace_all "$escaped" "$nl" '\n'
+replace_all "$escaped" "$tab" '\t'
+
+emit_json() {
+  trap '' PIPE
+  # shellcheck disable=SC2059 # literal format string from the caller
+  printf "$@" 2>/dev/null || true
+}
+emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$escaped"
