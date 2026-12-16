@@ -1,0 +1,69 @@
+---
+name: kraken-video
+description: Use quando o usuário pedir qualquer vídeo — demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo vertical — ou quiser baixar um vídeo de referência.
+---
+
+# kraken-video — vídeo com HyperFrames, OpenMontage e yt-dlp
+
+## Qual ferramenta
+
+| Situação | Ferramenta | Por quê |
+|---|---|---|
+| Demo de produto ou projeto, motion graphics, vídeo a partir de um site, legendas animadas, vertical para redes | **HyperFrames** | HTML vira vídeo; renderização determinística; editável no Studio |
+| Produção longa com roteiro, narração por IA, imagens/vídeos gerados por IA, avatar, B-roll, cortes de podcast, dublagem | **OpenMontage** | pipelines completos de produção com revisão por etapas |
+| Baixar material de referência ou o próprio conteúdo do usuário | **yt-dlp** | baixa de centenas de sites |
+
+Na dúvida entre HyperFrames e OpenMontage, apresente as duas opções em uma linha
+cada e recomende uma.
+
+## HyperFrames
+
+- Siga a skill `hyperframes:hyperframes` (instalada pelo setup). Comandos via
+  `npx hyperframes <comando>`.
+- Projeto novo: `npx hyperframes init <pasta> --skip-skills --skill=hyperframes`
+  dentro da pasta do projeto do usuário.
+- Site como assunto: `npx hyperframes capture <url> --json`.
+- Ciclo: `npx hyperframes lint` → `npx hyperframes check --json` →
+  `npx hyperframes snapshot` (olhe os PNGs) → `npx hyperframes preview --background`.
+- Render final: `npx hyperframes render --quality delivery -o <saida>.mp4`.
+  Confira duração e resolução com `ffprobe`.
+- Render cloud (`cloud render`) é pago: pergunte antes.
+
+## OpenMontage
+
+- Trabalha **dentro da pasta dele**: `${KRAKEN_HOME}/vendor/openmontage`. Leia
+  `AGENT_GUIDE.md` dessa pasta antes de começar e siga a "Rule Zero" (toda
+  produção passa por um pipeline).
+- Python do OpenMontage: `vendor/openmontage/.venv` (criado pelo setup).
+- Preflight obrigatório (o guia mostra o comando com `registry.provider_menu_summary()`).
+  Traduza o resultado para o usuário: o que já funciona e o que pede chave de API.
+- Saídas ficam em `vendor/openmontage/projects/<id>/` (contrato do OpenMontage).
+  No fim, **copie o arquivo final** para a pasta do projeto do usuário e diga o caminho.
+- Pipelines: `animated-explainer`, `screen-demo`, `talking-head`, `clip-factory`,
+  `podcast-repurpose`, `cinematic`, `animation`, `hybrid`, `avatar-spokesperson`,
+  `localization-dub`, `documentary-montage`.
+
+## yt-dlp
+
+- `yt-dlp -o "<pasta>/%(title)s.%(ext)s" <url>`. Só áudio: `yt-dlp -x --audio-format mp3 <url>`.
+- **Somente** conteúdo do próprio usuário, licenciado, Creative Commons ou de
+  domínio público. Respeite direitos autorais e os termos de uso da plataforma.
+  Em caso de dúvida, pergunte ao usuário se ele tem direito de uso.
+
+## Custo
+
+Antes de qualquer chamada que gaste dinheiro (TTS, geração de imagem/vídeo,
+avatar, render cloud), mostre ao usuário: o provedor, o que será gerado e o custo
+estimado. Só siga com um "sim". Prefira as opções gratuitas (Piper TTS, stock
+gratuito, render local) quando servirem.
+
+## Trabalho longo
+
+Renderizações e pipelines demorados sem necessidade de conversa: delegue ao
+subagente `kraken-render`, passando a pasta, o comando e o arquivo de saída
+esperado. Conversas, escolhas e aprovações ficam aqui, com o usuário.
+
+## Entrega
+
+Diga o caminho do arquivo final, a duração e a resolução, e ofereça o próximo
+passo (legenda, versão vertical, posts via `kraken-marketing`).
