@@ -1,0 +1,109 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken – ein Plugin, fünf Spezialisten" width="100%">
+  </picture>
+</p>
+
+<p align="center"><a href="../../README.md">English</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.es.md">Español</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.fr.md">Français</a> | <b>Deutsch</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-0f2a44?style=flat-square" alt="MIT">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-ff6b4a?style=flat-square" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
+</p>
+
+<p align="center"><b>Ein Claude-Code-Plugin. Sechs Open-Source-Projekte. Fünf Spezialisten, die wissen, wann sie handeln.</b></p>
+
+> Übersetzung der englischen README. Bei Abweichungen gilt die [englische Fassung](../../README.md).
+
+## Was ist Kraken
+
+Kraken macht aus sechs hervorragenden Open-Source-Projekten **ein einziges Claude-Code-Plugin**. Du formulierst deinen Wunsch in eigenen Worten, und ein Router wählt den passenden Spezialisten: Software entwickeln, Videos erstellen, Diagramme zeichnen, ein Projekt bewerben oder ein Team aus KI-Agenten steuern.
+
+Die Projekte werden weder kopiert noch verändert. Sie liegen als **git submodules** in `vendor/`, sodass du immer die neueste Arbeit der ursprünglichen Autoren bekommst und jedes Projekt seine eigene Lizenz behält.
+
+## Die Tentakel
+
+|  | Spezialist | Frag nach… | Basiert auf | Lizenz |
+|---|---|---|---|---|
+| <img src="../../assets/icons/dev.svg" width="28" alt=""> | `kraken-dev` | Apps, Features, Bugfixes, Tests, Reviews | Superpowers | MIT |
+| <img src="../../assets/icons/video.svg" width="28" alt=""> | `kraken-video` | Demo-Videos, Erklärvideos, Untertitel, Hochformat-Clips | HyperFrames · OpenMontage · yt-dlp | Apache-2.0 · AGPL-3.0 · Unlicense |
+| <img src="../../assets/icons/diagram.svg" width="28" alt=""> | `kraken-diagramas` | Architektur, Flussdiagramme, Zeitleisten, Charts | diagram-design | MIT |
+| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | Launch-Skripte, Posts, Kampagnen | Video + Diagramme | — |
+| <img src="../../assets/icons/ops.svg" width="28" alt=""> | `kraken-operacoes` | KI-Agenten-Teams mit Zielen und Budgets | Paperclip | MIT |
+
+## So funktioniert's
+
+<p align="center"><img src="../../assets/architecture.svg" alt="Wie Kraken eine Anfrage weiterleitet" width="100%"></p>
+
+1. Ein **SessionStart-Hook** lädt in jede Claude-Code-Sitzung eine kurze Routing-Tabelle.
+2. Passt deine Anfrage zu einem Spezialisten, ruft Claude die **Router-Skill `kraken`** auf, die die Arbeit an ihn übergibt.
+3. Der Spezialist steuert das eigentliche Werkzeug (den Superpowers-Workflow, die HyperFrames-CLI, eine OpenMontage-Pipeline …), fragt vor allem, was Geld kostet, und prüft das Ergebnis, bevor er „fertig“ meldet.
+
+Kurze Fragen und kleine Änderungen lösen nie einen Spezialisten aus.
+
+<!-- demo: HyperFrames video, coming soon -->
+
+## Installation
+
+Du brauchst Git, [Claude Code](https://claude.com/claude-code), Node.js ≥ 24.11, Python ≥ 3.10 und FFmpeg. Das Setup prüft alles und sagt dir, wie du Fehlendes installierst.
+
+**Windows (PowerShell 7)**
+
+```powershell
+git clone --recurse-submodules https://github.com/erickfcorrea/kraken
+cd kraken
+pwsh -File scripts/setup.ps1
+```
+
+**macOS / Linux**
+
+```bash
+git clone --recurse-submodules https://github.com/erickfcorrea/kraken
+cd kraken
+bash scripts/setup.sh
+```
+
+Starte danach Claude Code neu. Mit `--dry-run` (`-DryRun`) siehst du jeden Schritt, ohne ihn auszuführen; mit `--sem-pesados` (`-SemPesados`) überspringst du die schweren Teile (OpenMontage und Paperclip). Das Setup erneut auszuführen ist sicher: Erledigte Schritte werden übersprungen.
+
+## Umzug auf einen neuen Computer
+
+Klone das Repository, öffne Claude Code darin und sag:
+
+> **"leia NOVO-COMPUTADOR.md e configure tudo"** („lies NOVO-COMPUTADOR.md und richte alles ein“)
+
+[`NOVO-COMPUTADOR.md`](../../NOVO-COMPUTADOR.md) ist für Claude geschrieben: Es führt das Setup aus, behebt Fehlendes (nachdem es dich gefragt hat), speichert deine API-Schlüssel nur in lokalen `.env`-Dateien und testet jeden Spezialisten. [`GUIA-MESTRE.md`](../../GUIA-MESTRE.md) ist der Leitfaden, dem Claude in jedem Projekt folgt.
+
+## Aktualisieren
+
+```bash
+bash scripts/update.sh          # Windows: pwsh -File scripts/update.ps1
+```
+
+Holt die neueste Version der sechs Projekte und der Plugins. Prüfe alles mit `scripts/doctor.sh` (oder `doctor.ps1`).
+
+## Credits und Lizenzen
+
+Krakens eigene Dateien stehen unter der MIT-Lizenz. Jedes der folgenden Projekte gehört seinen Autoren und behält seine eigene Lizenz; Kraken referenziert es nur als Submodule. Details, einschließlich des AGPL-Hinweises zu OpenMontage, findest du in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+
+- [Superpowers](https://github.com/obra/superpowers) — MIT
+- [HyperFrames](https://github.com/heygen-com/hyperframes) — Apache-2.0
+- [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) — AGPL-3.0
+- [Paperclip](https://github.com/paperclipai/paperclip) — MIT
+- [diagram-design](https://github.com/cathrynlavery/diagram-design) — MIT
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Unlicense
+
+## Sicherheit
+
+Kraken speichert niemals API-Schlüssel im Repository. Schlüssel liegen in lokalen `.env`-Dateien, die git ignoriert, die Skripte geben sie nie aus, und ein Secret-Scan läuft lokal (`scripts/scan-secrets.sh`) und in der CI. Eine Schwachstelle gefunden? Nutze bitte **Private vulnerability reporting** – siehe [SECURITY.md](../../SECURITY.md).
+
+## Haftungsausschluss
+
+Kraken ist ein unabhängiges Community-Projekt und **nicht verbunden** mit den Autoren der oben genannten Projekte, mit HeyGen oder mit Anthropic, noch von ihnen unterstützt. Einige Werkzeuge können kostenpflichtige APIs aufrufen: Die Schlüssel und Kosten liegen bei dir, und Krakens Agenten fragen, bevor sie Geld ausgeben. Nutze yt-dlp nur für Inhalte, die du herunterladen darfst.
+
+---
+
+<p align="center"><img src="../../assets/kraken-logo.svg" width="64" alt=""></p>
+
+Beiträge sind willkommen – lies [CONTRIBUTING.md](../../CONTRIBUTING.md). Pull Requests gehen an den Branch `homo`.
