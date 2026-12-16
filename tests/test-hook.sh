@@ -27,4 +27,6 @@ if [ -f plugin/hooks/run-hook.cmd ]; then
   else fail "run-hook.cmd drifted from vendor/superpowers/hooks/run-hook.cmd"; fi
   assert_contains plugin/hooks/run-hook.cmd "REM Kraken: copied from obra/superpowers (MIT)"
 fi
+eol=$(git check-attr eol -- plugin/hooks/run-hook.cmd plugin/hooks/session-start)
+case "$eol" in *crlf*) fail "hook files must be LF in git (polyglot .cmd): $eol";; *) pass "hook files stay LF";; esac
 finish
