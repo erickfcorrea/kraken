@@ -1,0 +1,20 @@
+{
+  "name": "kraken",
+  "owner": {
+    "name": "Kraken contributors",
+    "url": "https://github.com/erickfcorrea/kraken"
+  },
+  "metadata": {
+    "description": "Kraken marketplace: the kraken plugin, a router and five specialists on top of six open source projects."
+  },
+  "plugins": [
+    {
+      "name": "kraken",
+      "source": "./plugin",
+      "description": "Routes each request to the right specialist: dev, video, diagrams, marketing or operations.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/erickfcorrea/kraken"
+    }
+  ]
+}
