@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="at ad">
+<title id="at">How Kraken works</title><desc id="ad">A request goes to the kraken router, which picks one of five specialist skills; each specialist drives one or more open source tools in vendor/.</desc>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(15,42,68,0.10)"/></pattern><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5d70"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2452b"/></marker></defs>
+<rect width="1000" height="520" fill="#f4f1ea"/><rect width="1000" height="520" fill="url(#dots)" opacity="0.55"/>
+<rect x="452" y="26" width="206" height="470" rx="8" fill="rgba(15,42,68,0.02)" stroke="rgba(15,42,68,0.12)" stroke-width="0.8"/>
+<rect x="480.0" y="30" width="150" height="12" rx="2" fill="#f4f1ea"/>
+<text x="555.0" y="39" fill="#5b6b7b" font-size="8" font-family="Consolas,'SFMono-Regular',Menlo,monospace" text-anchor="middle" letter-spacing="0.14em">SPECIALIST SKILLS · plugin/</text>
+<rect x="716" y="26" width="264" height="470" rx="8" fill="rgba(15,42,68,0.02)" stroke="rgba(15,42,68,0.12)" stroke-width="0.8"/>
+<rect x="770.0" y="30" width="156" height="12" rx="2" fill="#f4f1ea"/>
+<text x="848.0" y="39" fill="#5b6b7b" font-size="8" font-family="Consolas,'SFMono-Regular',Menlo,monospace" text-anchor="middle" letter-spacing="0.14em">OPEN SOURCE TOOLS · vendor/</text>
+<line x1="180" y1="260" x2="238" y2="260" stroke="#c2452b" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 390,244 H 406 Q 414,244 414,236 V 88 Q 414,80 422,80 H 468" fill="none" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 390,252 H 422 Q 430,252 430,244 V 178 Q 430,170 438,170 H 468" fill="none" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 390,260 H 468" fill="none" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 390,268 H 422 Q 430,268 430,276 V 342 Q 430,350 438,350 H 468" fill="none" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 390,276 H 406 Q 414,276 414,284 V 432 Q 414,440 422,440 H 468" fill="none" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="80" x2="734" y2="80" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="170" x2="734" y2="170" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="260" x2="734" y2="260" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="350" x2="734" y2="350" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="440" x2="734" y2="440" stroke="#4a5d70" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="40" y="236" width="140" height="48" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="52" y="255" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">your request</text>
+<text x="52" y="271" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">"make a demo video"</text>
+<rect x="240" y="236" width="150" height="48" rx="6" fill="#ffffff" stroke="#c2452b" stroke-width="1.4"/>
+<text x="252" y="255" fill="#c2452b" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken</text>
+<text x="252" y="271" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">router skill</text>
+<rect x="470" y="58" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="482" y="77" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-dev</text>
+<text x="482" y="93" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">builds software</text>
+<rect x="736" y="58" width="226" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="748" y="77" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">Superpowers</text>
+<text x="748" y="93" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">plan · TDD · review</text>
+<rect x="470" y="148" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="482" y="167" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-video</text>
+<text x="482" y="183" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">makes videos</text>
+<rect x="736" y="148" width="226" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="748" y="167" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">HyperFrames · OpenMontage</text>
+<text x="748" y="183" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">+ yt-dlp for references</text>
+<rect x="470" y="238" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="482" y="257" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-diagramas</text>
+<text x="482" y="273" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">draws diagrams</text>
+<rect x="736" y="238" width="226" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="748" y="257" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">diagram-design</text>
+<text x="748" y="273" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">54 editorial types</text>
+<rect x="470" y="328" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="482" y="347" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-marketing</text>
+<text x="482" y="363" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">spreads the word</text>
+<rect x="736" y="328" width="226" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="748" y="347" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-video + diagramas</text>
+<text x="748" y="363" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">reuses the other specialists</text>
+<rect x="470" y="418" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="482" y="437" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">kraken-operacoes</text>
+<text x="482" y="453" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">runs agent teams</text>
+<rect x="736" y="418" width="226" height="44" rx="6" fill="#ffffff" stroke="#0f2a44" stroke-width="1"/>
+<text x="748" y="437" fill="#0f2a44" font-size="12" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace">Paperclip</text>
+<text x="748" y="453" fill="#4a5d70" font-size="10.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">goals · tasks · budgets</text>
+<text x="40" y="512" fill="#5b6b7b" font-size="9" font-family="Consolas,'SFMono-Regular',Menlo,monospace" letter-spacing="0.08em">A SESSIONSTART HOOK LOADS THE ROUTER · DASHED BOX = CHAINS OTHER SPECIALISTS</text>
+</svg>
