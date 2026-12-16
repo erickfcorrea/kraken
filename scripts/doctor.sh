@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Checks that every Kraken tool is ready. Prints ✓/✗ with a hint for each ✗.
+# Exit code = number of problems (0 = all good).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$ROOT/scripts/lib/steps.sh"
+cd "$ROOT" || exit 99
+echo "Kraken doctor — pasta: $ROOT"
+
+step 1 6 "Pré-requisitos"
+if have git; then ok "git"; else ko "git" "rode o setup"; fi
+if have node && version_ge "$(node -v | tr -d v)" 24.11.0; then ok "node $(node -v)"; else ko "node ≥ 24.11" "https://nodejs.org/"; fi
+PY=$(python_bin || true)
+if [ -n "$PY" ]; then ok "python $("$PY" -c 'import platform;print(platform.python_version())')"; else ko "python ≥ 3.10" "https://www.python.org/downloads/"; fi
+if have ffmpeg; then ok "ffmpeg"; else ko "ffmpeg" "Windows: winget install Gyan.FFmpeg · macOS: brew install ffmpeg · Linux: sudo apt install ffmpeg"; fi
+if [ -n "${KRAKEN_HOME:-}" ]; then ok "KRAKEN_HOME=$KRAKEN_HOME"; else ko "KRAKEN_HOME não definido" "rode o setup e abra um terminal novo"; fi
+
+step 2 6 "Submodules"
+for s in superpowers hyperframes openmontage paperclip diagram-design yt-dlp; do
+  if [ -e "vendor/$s/.git" ]; then ok "submodule $s"; else ko "submodule $s" "git submodule update --init --recursive"; fi
+done
+
+step 3 6 "Plugins do Claude Code"
+PLUGS=$(claude_json plugin list --json)
+for p in superpowers hyperframes diagram-design kraken; do
+  if json_has "$PLUGS" id "$p@"; then ok "plugin $p"; else ko "plugin $p" "rode o setup (etapa 3)"; fi
+done
+
+step 4 6 "Ferramentas de vídeo"
+if [ -n "$PY" ] && "$PY" -m yt_dlp --version >/dev/null 2>&1; then ok "yt-dlp"; else ko "yt-dlp" "python -m pip install --user -U yt-dlp"; fi
+VPY="vendor/openmontage/.venv/bin/python"; [ -f "vendor/openmontage/.venv/Scripts/python.exe" ] && VPY="vendor/openmontage/.venv/Scripts/python.exe"
+if [ -f "$VPY" ] && "$VPY" -c 'import yaml' >/dev/null 2>&1; then ok "OpenMontage (.venv)"; else ko "OpenMontage (.venv)" "rode o setup sem --sem-pesados"; fi
+if have npx && npx --no-install hyperframes --version >/dev/null 2>&1; then ok "HyperFrames CLI"; else ko "HyperFrames CLI" "npx --yes hyperframes --version"; fi
+
+step 5 6 "Paperclip"
+if have npx && npx --no-install paperclipai --version >/dev/null 2>&1; then ok "Paperclip CLI"; else ko "Paperclip CLI" "npx --yes paperclipai@latest onboard --yes"; fi
+
+step 6 6 "Segurança"
+if bash "$ROOT/scripts/scan-secrets.sh" "$ROOT" >/dev/null 2>&1; then ok "nenhum segredo nos arquivos rastreados"; else ko "possíveis segredos rastreados" "bash scripts/scan-secrets.sh"; fi
+
+summary
+exit "$KRAKEN_FAILS"
