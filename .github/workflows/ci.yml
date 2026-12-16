@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, homo]
+  pull_request:
+    branches: [main, homo]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Tests that read vendor/ files need the submodules' LICENSE and hook files;
+      # a shallow, blobless checkout keeps this fast.
+      - name: Fetch submodules (shallow)
+        run: git -c protocol.version=2 submodule update --init --depth 1 --filter=blob:none
+      - name: Test suite
+        run: bash tests/run-all.sh
+      - name: Secret scan
+        run: bash scripts/scan-secrets.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -S warning scripts/*.sh scripts/lib/steps.sh plugin/hooks/session-start tests/*.sh tests/fixtures/fake-claude
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Error
+          $r | Format-Table
+          if ($r) { exit 1 }

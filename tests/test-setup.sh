@@ -2,7 +2,7 @@
 . "$(dirname "$0")/lib.sh"
 FAKE="$ROOT/tests/fixtures/fake-claude"
 tmp="$(mktemp -d)/kraken com espaco"
-mkdir -p "$tmp" && cp -r scripts .claude-plugin plugin .gitmodules "$tmp/" 2>/dev/null
+mkdir -p "$tmp" && cp -R scripts .claude-plugin plugin .gitmodules "$tmp/" 2>/dev/null
 run_sh() { (cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh "$@" 2>&1); }
 expect() { # label, output, text
   case "$2" in *"$3"*) pass "$1";; *) fail "$1: missing '$3'";; esac; }
@@ -41,7 +41,6 @@ out=$(cd "$tmp" && KRAKEN_FAKE_PLUGINS="superpowers@anthropic-plugin-directory" 
 expect_not "superpowers from another marketplace is kept" "$out" "plugin install superpowers@"
 
 if command -v pwsh >/dev/null 2>&1; then
-  wtmp=$(cygpath -w "$tmp" 2>/dev/null || echo "$tmp")
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"

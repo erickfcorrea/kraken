@@ -17,7 +17,7 @@ assert_file plugin/hooks/session-start
 assert_file plugin/skills/kraken/BOOT.md
 check_output "hook output" "$(CLAUDE_PLUGIN_ROOT=plugin sh plugin/hooks/session-start 2>&1)"
 tmp=$(mktemp -d)/"pasta com espaco"
-mkdir -p "$tmp" && cp -r plugin "$tmp/"
+mkdir -p "$tmp" && cp -R plugin "$tmp/"
 check_output "hook output from path with spaces" "$(CLAUDE_PLUGIN_ROOT="$tmp/plugin" sh "$tmp/plugin/hooks/session-start" 2>&1)"
 # The no-bash behaviour comes from Superpowers' run-hook.cmd, which upstream tests.
 # We pin that our copy is identical apart from the attribution lines.
