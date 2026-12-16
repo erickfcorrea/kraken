@@ -1,0 +1,18 @@
+[submodule "vendor/superpowers"]
+	path = vendor/superpowers
+	url = https://github.com/obra/superpowers
+[submodule "vendor/hyperframes"]
+	path = vendor/hyperframes
+	url = https://github.com/heygen-com/hyperframes
+[submodule "vendor/openmontage"]
+	path = vendor/openmontage
+	url = https://github.com/OpenMontageInc/OpenMontage
+[submodule "vendor/paperclip"]
+	path = vendor/paperclip
+	url = https://github.com/paperclipai/paperclip
+[submodule "vendor/diagram-design"]
+	path = vendor/diagram-design
+	url = https://github.com/cathrynlavery/diagram-design
+[submodule "vendor/yt-dlp"]
+	path = vendor/yt-dlp
+	url = https://github.com/yt-dlp/yt-dlp

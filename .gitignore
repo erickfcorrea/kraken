@@ -1,0 +1,27 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+*secret*.json
+
+# Dependencies and environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Outputs and scratch
+renders/
+out/
+*.mp4
+*.mov
+*.log
+.superpowers/
+.DS_Store
+Thumbs.db
