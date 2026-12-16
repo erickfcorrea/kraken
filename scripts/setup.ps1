@@ -1,0 +1,117 @@
+<#
+.SYNOPSIS
+  Kraken setup for Windows (PowerShell 7+).
+.EXAMPLE
+  pwsh -File scripts/setup.ps1            # instalação completa
+  pwsh -File scripts/setup.ps1 -SemPesados
+  pwsh -File scripts/setup.ps1 -DryRun    # mostra o que faria
+.NOTES
+  Exit code = number of steps that failed (0 = success).
+#>
+param([switch]$DryRun, [switch]$SemPesados)
+$ErrorActionPreference = 'Continue'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+Import-Module (Join-Path $PSScriptRoot 'lib/Steps.psm1') -Force
+Set-KrakenDryRun $DryRun.IsPresent
+Set-Location $Root
+$N = 8
+Write-Host "Kraken setup — pasta: $Root"
+if ($DryRun) { Write-Host '(modo dry-run: nada será executado)' }
+
+# 1. Prerequisites
+Write-Step 1 $N 'Pré-requisitos'
+if (Test-Tool git) { Write-Ok 'git' } else { Write-Ko 'git' 'winget install Git.Git' }
+if (Test-Tool node) {
+    $v = (node -v).TrimStart('v')
+    if ([version]$v -ge [version]'24.11.0') { Write-Ok "node $v" } else { Write-Ko "node $v (precisa ≥ 24.11)" 'winget install OpenJS.NodeJS' }
+} else { Write-Ko 'node' 'winget install OpenJS.NodeJS' }
+$Py = Get-PythonBin
+if ($Py) {
+    $v = & $Py -c 'import sys;print("%d.%d.%d"%sys.version_info[:3])'
+    if ([version]$v -ge [version]'3.10.0') { Write-Ok "python $v" } else { Write-Ko "python $v (precisa ≥ 3.10)" 'winget install Python.Python.3.12'; $Py = $null }
+} else { Write-Ko 'python' 'winget install Python.Python.3.12' }
+if (Test-Tool ffmpeg) { Write-Ok 'ffmpeg' } else { Write-Ko 'ffmpeg' 'winget install Gyan.FFmpeg' }
+if (Test-Tool pnpm) { Write-Ok 'pnpm' } elseif (Test-Tool corepack) { Invoke-Step 'pnpm via corepack' 'corepack' @('enable', 'pnpm') | Out-Null } else { Write-Info 'pnpm ausente (opcional)' }
+if ($DryRun) { Write-Host "  [dry-run] definir KRAKEN_HOME=$Root" }
+else {
+    [Environment]::SetEnvironmentVariable('KRAKEN_HOME', $Root, 'User')
+    $env:KRAKEN_HOME = $Root
+    Write-Ok "KRAKEN_HOME=$Root"
+}
+
+# 2. Submodules
+Write-Step 2 $N 'Submodules'
+Invoke-Step '6 projetos em vendor/' 'git' @('submodule', 'update', '--init', '--recursive') | Out-Null
+
+# 3. Claude Code plugins
+Write-Step 3 $N 'Plugins do Claude Code'
+if (Test-ClaudeAvailable) {
+    $mkts = Get-ClaudeJson @('plugin', 'marketplace', 'list', '--json')
+    $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
+    $wanted = @(
+        @('superpowers', 'claude-plugins-official', 'anthropics/claude-plugins-official'),
+        @('hyperframes', 'hyperframes', 'heygen-com/hyperframes'),
+        @('diagram-design', 'diagram-design', 'cathrynlavery/diagram-design'),
+        @('kraken', 'kraken', $Root)
+    )
+    foreach ($w in $wanted) {
+        $plugin, $mkt, $src = $w
+        if ($plugs | Where-Object { $_.id -like "$plugin@*" }) { Write-Ok "$plugin já instalado"; continue }
+        if (-not ($mkts | Where-Object { $_.name -eq $mkt })) {
+            if (-not (Invoke-ClaudeStep "marketplace $mkt" @('plugin', 'marketplace', 'add', $src))) { continue }
+        }
+        Invoke-ClaudeStep "plugin $plugin" @('plugin', 'install', "$plugin@$mkt") | Out-Null
+    }
+} else { Write-Ko 'claude CLI não encontrado' 'instale o Claude Code: https://claude.com/claude-code' }
+
+# 4. yt-dlp
+Write-Step 4 $N 'yt-dlp'
+if ($Py -or $DryRun) {
+    $p = if ($Py) { $Py } else { 'python' }
+    if (Invoke-Step 'yt-dlp instalado' $p @('-m', 'pip', 'install', '--user', '-U', 'yt-dlp')) {
+        Invoke-Step 'yt-dlp responde' $p @('-m', 'yt_dlp', '--version') | Out-Null
+    }
+} else { Write-Ko 'yt-dlp (sem Python)' }
+
+# 5. OpenMontage
+$Om = Join-Path $Root 'vendor/openmontage'
+if ($SemPesados) { Write-Step 5 $N 'OpenMontage (pulado: -SemPesados)' }
+else {
+    Write-Step 5 $N 'OpenMontage'
+    if ($Py -or $DryRun) {
+        $p = if ($Py) { $Py } else { 'python' }
+        if (-not (Test-Path (Join-Path $Om '.venv'))) { Invoke-Step 'venv' $p @('-m', 'venv', (Join-Path $Om '.venv')) | Out-Null }
+        $vpy = Join-Path $Om '.venv/Scripts/python.exe'
+        if (-not (Test-Path $vpy)) { $vpy = Join-Path $Om '.venv/bin/python' }
+        Invoke-Step 'dependências Python (requirements.txt)' $vpy @('-m', 'pip', 'install', '-r', (Join-Path $Om 'requirements.txt')) | Out-Null
+        if (-not (Invoke-Step 'Piper TTS gratuito (opcional)' $vpy @('-m', 'pip', 'install', 'piper-tts'))) { Write-Info 'sem Piper: a narração usará provedores na nuvem' }
+        Invoke-Step 'Remotion composer (npm install)' 'npm' @('--prefix', (Join-Path $Om 'remotion-composer'), 'install') | Out-Null
+        $envFile = Join-Path $Om '.env'
+        if (Test-Path $envFile) { Write-Ok '.env já existe' }
+        elseif ($DryRun) { Write-Host "  [dry-run] copiar .env.example para $envFile" }
+        else { Copy-Item (Join-Path $Om '.env.example') $envFile; Write-Ok '.env criado a partir do exemplo (sem chaves)' }
+    } else { Write-Ko 'OpenMontage (sem Python)' }
+}
+
+# 6. Paperclip
+if ($SemPesados) { Write-Step 6 $N 'Paperclip (pulado: -SemPesados)' }
+else {
+    Write-Step 6 $N 'Paperclip'
+    Invoke-Step 'instância local (npx paperclipai onboard --yes)' 'npx' @('--yes', 'paperclipai@latest', 'onboard', '--yes') | Out-Null
+}
+
+# 7. HyperFrames
+Write-Step 7 $N 'HyperFrames'
+Invoke-Step 'CLI em cache (npx hyperframes --version)' 'npx' @('--yes', 'hyperframes', '--version') | Out-Null
+
+# 8. Doctor
+Write-Step 8 $N 'Doctor'
+$doctor = Join-Path $Root 'scripts/doctor.ps1'
+if ($DryRun) { Write-Host "  [dry-run] pwsh -File $doctor" }
+elseif (Test-Path $doctor) { & pwsh -NoProfile -File $doctor; if ($LASTEXITCODE -ne 0) { Write-Ko 'doctor encontrou problemas' } }
+else { Write-Info 'doctor ainda não disponível' }
+
+Write-Summary
+if (-not $DryRun) { Write-Host "Log completo: $(Join-Path ([IO.Path]::GetTempPath()) 'kraken-setup.log')" }
+exit (Get-KrakenFails)

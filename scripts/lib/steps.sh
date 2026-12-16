@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Shared helpers for Kraken's POSIX scripts (setup, doctor, update).
+# Every step prints ✓/✗ and the run continues; KRAKEN_FAILS counts the ✗.
+KRAKEN_FAILS=0
+KRAKEN_FAILED_LIST=""
+DRY_RUN=${DRY_RUN:-0}
+CLAUDE_BIN=${KRAKEN_CLAUDE_BIN:-claude}
+
+step() { printf '\n== [%s/%s] %s\n' "$1" "$2" "$3"; }
+ok()   { printf '  ✓ %s\n' "$1"; }
+ko()   { # message, optional hint
+  printf '  ✗ %s\n' "$1"
+  [ -n "${2:-}" ] && printf '    → %s\n' "$2"
+  KRAKEN_FAILS=$((KRAKEN_FAILS + 1))
+  KRAKEN_FAILED_LIST="${KRAKEN_FAILED_LIST}  - $1\n"
+}
+info() { printf '  · %s\n' "$1"; }
+
+# run "<description>" cmd args... : executes (or prints in dry-run); ✓/✗ by exit code.
+run() {
+  desc=$1; shift
+  if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] %s\n' "$*"; return 0; fi
+  if "$@" >"${KRAKEN_LOG:-/dev/null}" 2>&1; then ok "$desc"; return 0; fi
+  ko "$desc" "veja o log: ${KRAKEN_LOG:-(sem log)}"; return 1
+}
+
+# have <tool>: on PATH and not listed in KRAKEN_FAKE_MISSING (comma/space list, for tests).
+have() {
+  _fake=$1; [ "$_fake" = python3 ] && _fake=python
+  case ",${KRAKEN_FAKE_MISSING:-}," in *",$_fake,"*) return 1;; esac
+  case " ${KRAKEN_FAKE_MISSING:-} " in *" $_fake "*) return 1;; esac
+  command -v "$1" >/dev/null 2>&1
+}
+
+# version_ge <have> <need> : dotted numeric comparison.
+version_ge() {
+  [ "$(printf '%s\n%s\n' "$2" "$1" | sort -t. -k1,1n -k2,2n -k3,3n | head -1)" = "$2" ]
+}
+
+# Python launcher: python3, else python (skipping the Windows Store alias).
+python_bin() {
+  for p in python3 python; do
+    if have "$p" && "$p" -c 'import sys' >/dev/null 2>&1; then echo "$p"; return 0; fi
+  done
+  return 1
+}
+
+claude_json() { "$CLAUDE_BIN" "$@" 2>/dev/null || echo '[]'; }
+# json_has_name <json> <field> <value-or-prefix@> : crude matcher without jq.
+json_has() { printf '%s' "$1" | grep -q "\"$2\": *\"$3"; }
+
+summary() {
+  printf '\n== Resumo\n'
+  if [ "$KRAKEN_FAILS" -eq 0 ]; then echo "  ✓ Tudo certo."
+  else printf '  ✗ %s etapa(s) com problema:\n' "$KRAKEN_FAILS"; printf '%b' "$KRAKEN_FAILED_LIST"; fi
+}

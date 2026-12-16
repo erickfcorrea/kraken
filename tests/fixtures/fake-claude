@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stand-in for the claude CLI in tests. Reports the marketplaces and plugins
+# named in KRAKEN_FAKE_MARKETPLACES / KRAKEN_FAKE_PLUGINS (space separated).
+case "$1 $2 $3" in
+  "plugin marketplace list")
+    printf '['; sep=""; for m in ${KRAKEN_FAKE_MARKETPLACES:-}; do printf '%s{"name":"%s"}' "$sep" "$m"; sep=","; done; printf ']\n' ;;
+  "plugin list --json")
+    printf '['; sep=""; for p in ${KRAKEN_FAKE_PLUGINS:-}; do printf '%s{"id":"%s"}' "$sep" "$p"; sep=","; done; printf ']\n' ;;
+  *) echo "fake-claude $*" ;;
+esac
