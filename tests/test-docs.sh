@@ -12,7 +12,7 @@ for f in GUIA-MESTRE.md NOVO-COMPUTADOR.md; do
   [ -f "$f" ] || continue
   for p in $(grep -oE 'scripts/[A-Za-z/._-]+\.(sh|ps1)' "$f" | sort -u); do
     [ -f "$p" ] && pass "$f → $p exists" || fail "$f mentions missing $p"; done
-  for s in $(grep -oE 'kraken-[a-z]+' "$f" | sort -u); do
+  for s in $(grep -oE 'kraken-[a-z]+(-[a-z]+)*' "$f" | sort -u); do
     if [ -d "plugin/skills/$s" ] || [ -f "plugin/agents/$s.md" ]; then pass "$f → $s exists"; else fail "$f mentions unknown $s"; fi; done
   grep -qE 'C:\\Users|C:/Users|/Users/[A-Za-z]|/home/[a-z]' "$f" && fail "$f has absolute user path" || pass "$f no user paths"
 done

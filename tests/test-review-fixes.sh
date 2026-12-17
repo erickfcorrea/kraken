@@ -49,7 +49,7 @@ if command -v pwsh >/dev/null 2>&1; then
 fi
 
 # 9. no personal names in tracked docs
-hits=$(git grep -l -w "Erick" -- ':!vendor' || true)
+name="Eri""ck"; hits=$(git grep -l -w "$name" -- ':!vendor' || true)
 [ -z "$hits" ] && pass "no personal first name tracked" || fail "personal name in: $hits"
 
 # 10. MIT permission notice travels with the copied hook
