@@ -48,4 +48,7 @@ jobs:
           grep -q "Paperclip já configurado" second.txt
       - name: Log on failure
         if: failure()
-        run: tail -n 200 /tmp/kraken-setup.log /tmp/kraken-paperclip-onboard.log 2>/dev/null || true
+        run: |
+          grep -h "stop_paperclip_db" /tmp/kraken-setup.log || echo "no stop_paperclip_db lines"
+          tail -n 60 /tmp/kraken-paperclip-onboard.log 2>/dev/null || true
+          ps -eo pid,ppid,cmd | grep -i postgres | head

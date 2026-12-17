@@ -50,10 +50,17 @@ persist_kraken_home() {
 # the postgres serving this Paperclip data dir (Windows: taskkill /T covers it).
 stop_paperclip_db() {
   pat="-D $1/instances/default/db"
-  have pkill || return 0
-  pkill -f -- "$pat" 2>/dev/null || return 0
-  sleep 2
-  pkill -9 -f -- "$pat" 2>/dev/null
+  have pgrep || { echo "stop_paperclip_db: no pgrep" >>"${KRAKEN_LOG:-/dev/null}"; return 0; }
+  i=0
+  while pids=$(pgrep -f -- "$pat") && [ -n "$pids" ]; do
+    echo "stop_paperclip_db: try $i, pids: $pids" >>"${KRAKEN_LOG:-/dev/null}"
+    if [ "$i" -lt 5 ]; then sig=TERM; else sig=KILL; fi
+    # shellcheck disable=SC2086
+    kill -s "$sig" $pids 2>/dev/null
+    i=$((i+1)); [ "$i" -ge 10 ] && break
+    sleep 1
+  done
+  echo "stop_paperclip_db: done after $i tries (pattern: $pat)" >>"${KRAKEN_LOG:-/dev/null}"
   return 0
 }
 
