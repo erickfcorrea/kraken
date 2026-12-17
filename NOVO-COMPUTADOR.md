@@ -89,7 +89,7 @@ Faça um teste pequeno e barato de cada um (sem API paga):
 | `kraken-video` | `npx hyperframes init teste-do-kraken --skip-skills --skill=hyperframes` numa pasta temporária e `npx hyperframes check --json` |
 | `kraken-diagramas` | Confirmar que a skill `diagram-design:diagram-design` aparece na lista de skills |
 | `kraken-operacoes` | `npx paperclipai doctor` |
-| yt-dlp | `python -m yt_dlp --version` |
+| yt-dlp | `.tools-venv/Scripts/python.exe -m yt_dlp --version` (Windows) ou `.tools-venv/bin/python -m yt_dlp --version` |
 
 Apague as pastas temporárias de teste ao terminar.
 

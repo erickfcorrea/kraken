@@ -35,12 +35,8 @@ if have ffmpeg; then ok "ffmpeg"; else ko "ffmpeg" "Windows: winget install Gyan
 if have pnpm; then ok "pnpm"; else info "pnpm ausente (opcional; para instalar: npm install -g pnpm)"; fi
 if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] definir KRAKEN_HOME=%s\n' "$ROOT"
 else
-  for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
-    [ -f "$rc" ] || [ "$rc" = "$HOME/.bashrc" ] || continue
-    grep -q '^export KRAKEN_HOME=' "$rc" 2>/dev/null && sed -i.bak "s|^export KRAKEN_HOME=.*|export KRAKEN_HOME=\"$ROOT\"|" "$rc" \
-      || printf '\nexport KRAKEN_HOME="%s"\n' "$ROOT" >> "$rc"
-  done
-  export KRAKEN_HOME="$ROOT"; ok "KRAKEN_HOME=$ROOT"
+  persist_kraken_home "$ROOT"
+  export KRAKEN_HOME="$ROOT"; ok "KRAKEN_HOME=$ROOT (~/.bashrc, ~/.zshrc, ~/.profile)"
 fi
 
 # 2. Submodules --------------------------------------------------------------
@@ -72,8 +68,12 @@ fi
 # 4. yt-dlp ------------------------------------------------------------------
 step 4 $N "yt-dlp"
 if [ -n "$PY" ] || [ "$DRY_RUN" = 1 ]; then
-  run "yt-dlp instalado" "${PY:-python}" -m pip install --user -U yt-dlp && \
-  run "yt-dlp responde" "${PY:-python}" -m yt_dlp --version
+  # Kraken's own venv: works on PEP 668 ("externally managed") Pythons too.
+  TOOLS="$ROOT/.tools-venv"
+  [ -d "$TOOLS" ] || run "ambiente de ferramentas (.tools-venv)" "${PY:-python}" -m venv "$TOOLS"
+  TPY="$TOOLS/bin/python"; [ -f "$TOOLS/Scripts/python.exe" ] && TPY="$TOOLS/Scripts/python.exe"
+  run "yt-dlp instalado" "$TPY" -m pip install -U yt-dlp && \
+  run "yt-dlp responde" "$TPY" -m yt_dlp --version
 else ko "yt-dlp (sem Python)"; fi
 
 # 5. OpenMontage -------------------------------------------------------------
@@ -86,7 +86,7 @@ else
     [ -d "$OM/.venv" ] || run "venv" "${PY:-python}" -m venv "$OM/.venv"
     [ -f "$OM/.venv/Scripts/python.exe" ] && VPY="$OM/.venv/Scripts/python.exe"
     run "dependências Python (requirements.txt)" "$VPY" -m pip install -r "$OM/requirements.txt"
-    run "Piper TTS gratuito (opcional)" "$VPY" -m pip install piper-tts || info "sem Piper: a narração usará provedores na nuvem"
+    try_optional "Piper TTS gratuito (sem ele a narração usa provedores na nuvem)" "$VPY" -m pip install piper-tts
     run "Remotion composer (npm ci)" npm --prefix "$OM/remotion-composer" ci
     if [ -f "$OM/.env" ]; then ok ".env já existe"
     else run ".env criado a partir do exemplo (sem chaves)" cp "$OM/.env.example" "$OM/.env"; fi
@@ -127,7 +127,7 @@ run "CLI em cache (npx hyperframes --version)" npx --yes hyperframes --version
 # 8. Doctor ------------------------------------------------------------------
 step 8 $N "Doctor"
 if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] bash %s/scripts/doctor.sh\n' "$ROOT"
-elif [ -f "$ROOT/scripts/doctor.sh" ]; then bash "$ROOT/scripts/doctor.sh" || ko "doctor encontrou problemas"
+elif [ -f "$ROOT/scripts/doctor.sh" ]; then KRAKEN_SKIP_HEAVY=$LIGHT bash "$ROOT/scripts/doctor.sh" || ko "doctor encontrou problemas"
 else info "doctor ainda não disponível"; fi
 
 summary

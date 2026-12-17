@@ -10,7 +10,8 @@ repository, which you download from its original home when you clone with
 license text ships inside its own folder (`vendor/<name>/LICENSE`).
 
 The single exception is `plugin/hooks/run-hook.cmd`, copied from Superpowers
-under the MIT License, with its attribution kept in the file.
+under the MIT License, with its attribution kept in the file and the full
+MIT license text beside it in `plugin/hooks/LICENSE.run-hook.txt`.
 
 | Project | Copyright | License | Repository | License text |
 |---|---|---|---|---|

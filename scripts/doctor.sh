@@ -26,14 +26,20 @@ for p in superpowers hyperframes diagram-design kraken; do
 done
 
 step 4 6 "Ferramentas de vídeo"
-if [ -n "$PY" ] && "$PY" -m yt_dlp --version >/dev/null 2>&1; then ok "yt-dlp"; else ko "yt-dlp" "python -m pip install --user -U yt-dlp"; fi
+TPY=".tools-venv/bin/python"; [ -f ".tools-venv/Scripts/python.exe" ] && TPY=".tools-venv/Scripts/python.exe"
+if [ -f "$TPY" ] && "$TPY" -m yt_dlp --version >/dev/null 2>&1; then ok "yt-dlp (.tools-venv)"; else ko "yt-dlp" "rode o setup (etapa 4)"; fi
+LIGHT="${KRAKEN_SKIP_HEAVY:-0}"; [ "$LIGHT" = 0 ] && LIGHT=""
 VPY="vendor/openmontage/.venv/bin/python"; [ -f "vendor/openmontage/.venv/Scripts/python.exe" ] && VPY="vendor/openmontage/.venv/Scripts/python.exe"
-if [ -f "$VPY" ] && "$VPY" -c 'import yaml' >/dev/null 2>&1; then ok "OpenMontage (.venv)"; else ko "OpenMontage (.venv)" "rode o setup sem --sem-pesados"; fi
+if [ -f "$VPY" ] && "$VPY" -c 'import yaml' >/dev/null 2>&1; then ok "OpenMontage (.venv)"
+elif [ -n "$LIGHT" ]; then info "OpenMontage pulado (instalação leve)"
+else ko "OpenMontage (.venv)" "rode o setup sem --sem-pesados"; fi
 if have npx && npx --no-install hyperframes --version >/dev/null 2>&1; then ok "HyperFrames CLI"; else ko "HyperFrames CLI" "npx --yes hyperframes --version"; fi
 
 step 5 6 "Paperclip"
 PC_HOME="${KRAKEN_PAPERCLIP_HOME:-$HOME/.paperclip}"
-if [ -f "$PC_HOME/instances/default/config.json" ]; then ok "Paperclip configurado ($PC_HOME)"; else ko "Paperclip não configurado" "rode o setup sem --sem-pesados"; fi
+if [ -f "$PC_HOME/instances/default/config.json" ]; then ok "Paperclip configurado ($PC_HOME)"
+elif [ -n "$LIGHT" ]; then info "Paperclip pulado (instalação leve)"
+else ko "Paperclip não configurado" "rode o setup sem --sem-pesados"; fi
 
 step 6 6 "Segurança"
 if bash "$ROOT/scripts/scan-secrets.sh" "$ROOT" >/dev/null 2>&1; then ok "nenhum segredo nos arquivos rastreados"; else ko "possíveis segredos rastreados" "bash scripts/scan-secrets.sh"; fi

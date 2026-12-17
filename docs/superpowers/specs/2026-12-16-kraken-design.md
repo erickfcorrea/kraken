@@ -4,7 +4,7 @@ Data: 2026-12-16 · Autor do pedido: mantenedor do Kraken (erickfcorrea) · Stat
 
 ## 1. Intenção e o porquê
 
-Erick clonou seis repositórios open source muito bons (Superpowers, HyperFrames,
+O mantenedor clonou seis repositórios open source muito bons (Superpowers, HyperFrames,
 OpenMontage, Paperclip, diagram-design, yt-dlp) e quer **todas essas capacidades
 disponíveis de uma vez só**, para que o Claude se organize sozinho e execute
 qualquer tarefa da melhor forma: desenvolvimento, vídeo, design, marketing e
@@ -17,12 +17,12 @@ Ele quer:
 2. **Um guia mestre** (`GUIA-MESTRE.md`): o plano que o Claude segue em todo projeto.
 3. **Agentes especialistas separados por área**, que entram em ação
    automaticamente conforme o pedido.
-4. **Um documento de migração** (`NOVO-COMPUTADOR.md`): em outra máquina, Erick
+4. **Um documento de migração** (`NOVO-COMPUTADOR.md`): em outra máquina, o mantenedor
    clona o Kraken, pede ao Claude para ler o documento e o Claude monta tudo.
-5. **Instalação completa** de uma vez (decisão do Erick), incluindo Paperclip e
+5. **Instalação completa** de uma vez (decisão do mantenedor), incluindo Paperclip e
    OpenMontage.
 
-Sucesso: Erick pede "cria um vídeo do meu projeto X" ou "cria um app de Y" e o
+Sucesso: O mantenedor pede "cria um vídeo do meu projeto X" ou "cria um app de Y" e o
 Claude escolhe sozinho a ferramenta certa, sem que ele precise lembrar nomes de
 repositórios. Em um computador novo, isso volta a funcionar com um clone mais um
 pedido ao Claude.
@@ -73,7 +73,7 @@ pedido ao Claude.
 | Abordagem | Prós | Contras | Decisão |
 |---|---|---|---|
 | A) Copiar todo o código para dentro | Um lugar só | ~3,5 GB; AGPL contamina; perde atualizações | Rejeitada |
-| **B) Repositório maestro com submodules** | Leve; licenças limpas; `git pull` traz melhorias; setup de 1 comando | Exige `--recurse-submodules` no clone | **Escolhida pelo Erick** |
+| **B) Repositório maestro com submodules** | Leve; licenças limpas; `git pull` traz melhorias; setup de 1 comando | Exige `--recurse-submodules` no clone | **Escolhida pelo mantenedor** |
 | C) Só um CLAUDE.md global com instruções | Mínimo | Não é repositório, não é compartilhável, não automatiza instalação | Rejeitada |
 
 ## 5. Arquitetura (decidida)
@@ -261,7 +261,7 @@ Arquivos:
     validação dos JSON do plugin e checagem de links do README;
   - os agentes nunca executam scripts baixados da internet sem mostrar ao usuário.
 
-## 6. Decisões do Erick
+## 6. Decisões do mantenedor
 
 - Abordagem B (submodules), nome **Kraken**, instalação **completa**, open source.
 - README em inglês, com traduções (pt-BR e principais idiomas) e visual caprichado.
@@ -283,7 +283,7 @@ Arquivos:
 - Plugins instalados dos repositórios oficiais (e não dos submodules), para receber
   atualizações; os submodules servem para código, CLIs e consulta.
 - Pasta local: `GIT-CLONE/kraken`, ao lado dos clones existentes (sem caminho absoluto no repo).
-- Criar o repositório no GitHub e dar push só após o Erick ver o resultado e confirmar.
+- Criar o repositório no GitHub e dar push só após o mantenedor ver o resultado e confirmar.
 
 ## 8. Deixado para quem constrói
 

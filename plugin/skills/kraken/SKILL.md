@@ -49,9 +49,9 @@ documentada em `kraken-video` para o OpenMontage).
 
 ## Ferramenta faltando ou quebrada
 
-1. Rode `${KRAKEN_HOME}/scripts/doctor.sh` (Windows: `pwsh -File "$env:KRAKEN_HOME/scripts/doctor.ps1"`).
+1. Rode `bash "${KRAKEN_HOME}/scripts/doctor.sh"` (Windows: `pwsh -File "$env:KRAKEN_HOME/scripts/doctor.ps1"`).
 2. Mostre ao usuário as linhas com ✗.
-3. Ofereça rodar o setup (`scripts/setup.sh` ou `scripts/setup.ps1`). Instalar
+3. Ofereça rodar o setup (`bash "${KRAKEN_HOME}/scripts/setup.sh"` ou `pwsh -File "$env:KRAKEN_HOME/scripts/setup.ps1"`). Instalar
    pré-requisitos no sistema exige a permissão do usuário.
 4. `KRAKEN_HOME` vazio: o Kraken não foi configurado nesta máquina. Indique
    `NOVO-COMPUTADOR.md`.

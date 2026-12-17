@@ -45,7 +45,10 @@ cada e recomende uma.
 
 ## yt-dlp
 
-- `yt-dlp -o "<pasta>/%(title)s.%(ext)s" <url>`. Só áudio: `yt-dlp -x --audio-format mp3 <url>`.
+- O yt-dlp fica no ambiente de ferramentas do Kraken (não depende do PATH):
+  - Windows: `& "$env:KRAKEN_HOME/.tools-venv/Scripts/python.exe" -m yt_dlp ...`
+  - macOS/Linux: `"${KRAKEN_HOME}/.tools-venv/bin/python" -m yt_dlp ...`
+- Baixar: `... -m yt_dlp -o "<pasta>/%(title)s.%(ext)s" <url>`. Só áudio: `... -m yt_dlp -x --audio-format mp3 <url>`.
 - **Somente** conteúdo do próprio usuário, licenciado, Creative Commons ou de
   domínio público. Respeite direitos autorais e os termos de uso da plataforma.
   Em caso de dúvida, pergunte ao usuário se ele tem direito de uso.

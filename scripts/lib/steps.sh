@@ -20,8 +20,29 @@ info() { printf '  · %s\n' "$1"; }
 run() {
   desc=$1; shift
   if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] %s\n' "$*"; return 0; fi
-  if "$@" >"${KRAKEN_LOG:-/dev/null}" 2>&1; then ok "$desc"; return 0; fi
+  if "$@" >>"${KRAKEN_LOG:-/dev/null}" 2>&1; then ok "$desc"; return 0; fi
   ko "$desc" "veja o log: ${KRAKEN_LOG:-(sem log)}"; return 1
+}
+
+# try_optional "<description>" cmd args... : like run, but a failure is only a note.
+try_optional() {
+  desc=$1; shift
+  if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] %s\n' "$*"; return 0; fi
+  if "$@" >>"${KRAKEN_LOG:-/dev/null}" 2>&1; then ok "$desc"; else info "$desc: não instalado (opcional)"; fi
+  return 0
+}
+
+# persist_kraken_home <path>: export KRAKEN_HOME in ~/.bashrc, ~/.zshrc and
+# ~/.profile (login shells, macOS zsh), replacing any older line. No sed, so
+# any character in the path is kept as is.
+persist_kraken_home() {
+  for rc in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.profile"; do
+    touch "$rc" || continue
+    tmp_rc="$rc.kraken-tmp"
+    grep -v '^export KRAKEN_HOME=' "$rc" > "$tmp_rc" || true
+    printf 'export KRAKEN_HOME="%s"\n' "$1" >> "$tmp_rc"
+    cat "$tmp_rc" > "$rc" && rm -f "$tmp_rc"
+  done
 }
 
 # have <tool>: on PATH and not listed in KRAKEN_FAKE_MISSING (comma/space list, for tests).

@@ -29,18 +29,22 @@ foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'kraken') {
 }
 
 Write-Step 4 6 'Ferramentas de vídeo'
-$ytOk = $false; if ($Py) { & $Py -m yt_dlp --version *> $null; $ytOk = ($LASTEXITCODE -eq 0) }
-if ($ytOk) { Write-Ok 'yt-dlp' } else { Write-Ko 'yt-dlp' 'python -m pip install --user -U yt-dlp' }
+$light = $env:KRAKEN_SKIP_HEAVY -eq '1'
+$tpy = Join-Path $Root '.tools-venv/Scripts/python.exe'
+if (-not (Test-Path $tpy)) { $tpy = Join-Path $Root '.tools-venv/bin/python' }
+$ytOk = $false; if (Test-Path $tpy) { & $tpy -m yt_dlp --version *> $null; $ytOk = ($LASTEXITCODE -eq 0) }
+if ($ytOk) { Write-Ok 'yt-dlp (.tools-venv)' } else { Write-Ko 'yt-dlp' 'rode o setup (etapa 4)' }
 $vpy = Join-Path $Root 'vendor/openmontage/.venv/Scripts/python.exe'
 if (-not (Test-Path $vpy)) { $vpy = Join-Path $Root 'vendor/openmontage/.venv/bin/python' }
 $omOk = $false; if (Test-Path $vpy) { & $vpy -c 'import yaml' *> $null; $omOk = ($LASTEXITCODE -eq 0) }
-if ($omOk) { Write-Ok 'OpenMontage (.venv)' } else { Write-Ko 'OpenMontage (.venv)' 'rode o setup sem -SemPesados' }
+if ($omOk) { Write-Ok 'OpenMontage (.venv)' } elseif ($light) { Write-Info 'OpenMontage pulado (instalação leve)' } else { Write-Ko 'OpenMontage (.venv)' 'rode o setup sem -SemPesados' }
 npx --no-install hyperframes --version *> $null
 if ($LASTEXITCODE -eq 0) { Write-Ok 'HyperFrames CLI' } else { Write-Ko 'HyperFrames CLI' 'npx --yes hyperframes --version' }
 
 Write-Step 5 6 'Paperclip'
 $pcHome = Get-PaperclipHome
 if (Test-Path (Join-Path $pcHome 'instances/default/config.json')) { Write-Ok "Paperclip configurado ($pcHome)" }
+elseif ($light) { Write-Info 'Paperclip pulado (instalação leve)' }
 else { Write-Ko 'Paperclip não configurado' 'rode o setup sem -SemPesados' }
 
 Write-Step 6 6 'Segurança'

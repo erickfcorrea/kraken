@@ -70,8 +70,13 @@ if (Test-ClaudeAvailable) {
 Write-Step 4 $N 'yt-dlp'
 if ($Py -or $DryRun) {
     $p = if ($Py) { $Py } else { 'python' }
-    if (Invoke-Step 'yt-dlp instalado' $p @('-m', 'pip', 'install', '--user', '-U', 'yt-dlp')) {
-        Invoke-Step 'yt-dlp responde' $p @('-m', 'yt_dlp', '--version') | Out-Null
+    # Kraken's own venv: works on PEP 668 ("externally managed") Pythons too.
+    $tools = Join-Path $Root '.tools-venv'
+    if (-not (Test-Path $tools)) { Invoke-Step 'ambiente de ferramentas (.tools-venv)' $p @('-m', 'venv', $tools) | Out-Null }
+    $tpy = Join-Path $tools 'Scripts/python.exe'
+    if (-not (Test-Path $tpy) -and (Test-Path (Join-Path $tools 'bin/python'))) { $tpy = Join-Path $tools 'bin/python' }
+    if (Invoke-Step 'yt-dlp instalado' $tpy @('-m', 'pip', 'install', '-U', 'yt-dlp')) {
+        Invoke-Step 'yt-dlp responde' $tpy @('-m', 'yt_dlp', '--version') | Out-Null
     }
 } else { Write-Ko 'yt-dlp (sem Python)' }
 
@@ -86,7 +91,7 @@ else {
         $vpy = Join-Path $Om '.venv/Scripts/python.exe'
         if (-not (Test-Path $vpy)) { $vpy = Join-Path $Om '.venv/bin/python' }
         Invoke-Step 'dependências Python (requirements.txt)' $vpy @('-m', 'pip', 'install', '-r', (Join-Path $Om 'requirements.txt')) | Out-Null
-        if (-not (Invoke-Step 'Piper TTS gratuito (opcional)' $vpy @('-m', 'pip', 'install', 'piper-tts'))) { Write-Info 'sem Piper: a narração usará provedores na nuvem' }
+        Invoke-OptionalStep 'Piper TTS gratuito (sem ele a narração usa provedores na nuvem)' $vpy @('-m', 'pip', 'install', 'piper-tts')
         Invoke-Step 'Remotion composer (npm ci)' 'npm' @('--prefix', (Join-Path $Om 'remotion-composer'), 'ci') | Out-Null
         $envFile = Join-Path $Om '.env'
         if (Test-Path $envFile) { Write-Ok '.env já existe' }
@@ -134,7 +139,10 @@ Invoke-Step 'CLI em cache (npx hyperframes --version)' 'npx' @('--yes', 'hyperfr
 Write-Step 8 $N 'Doctor'
 $doctor = Join-Path $Root 'scripts/doctor.ps1'
 if ($DryRun) { Write-Host "  [dry-run] pwsh -File $doctor" }
-elseif (Test-Path $doctor) { & pwsh -NoProfile -File $doctor; if ($LASTEXITCODE -ne 0) { Write-Ko 'doctor encontrou problemas' } }
+elseif (Test-Path $doctor) {
+    $env:KRAKEN_SKIP_HEAVY = if ($SemPesados) { '1' } else { '0' }
+    & pwsh -NoProfile -File $doctor; if ($LASTEXITCODE -ne 0) { Write-Ko 'doctor encontrou problemas' }
+}
 else { Write-Info 'doctor ainda não disponível' }
 
 Write-Summary

@@ -36,6 +36,13 @@ function Invoke-Step([string]$Desc, [string]$Exe, [string[]]$Arguments = @()) {
     return $false
 }
 
+# Invoke-OptionalStep: like Invoke-Step, but a failure is only a note.
+function Invoke-OptionalStep([string]$Desc, [string]$Exe, [string[]]$Arguments = @()) {
+    if ($script:DryRun) { Write-Host "  [dry-run] $Exe $($Arguments -join ' ')"; return }
+    try { & $Exe @Arguments *>> $script:Log } catch { Add-Content -Path $script:Log -Value $_ }
+    if ($LASTEXITCODE -eq 0) { Write-Ok $Desc } else { Write-Info "${Desc}: não instalado (opcional)" }
+}
+
 # Claude CLI; a test stub without extension runs through bash.
 function Invoke-Claude([string[]]$Arguments) {
     $bin = if ($env:KRAKEN_CLAUDE_BIN) { $env:KRAKEN_CLAUDE_BIN } else { 'claude' }
