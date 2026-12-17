@@ -55,6 +55,14 @@ stop_paperclip_db() {
   while pids=$(pgrep -f -- "$pat") && [ -n "$pids" ]; do
     echo "stop_paperclip_db: try $i, pids: $pids" >>"${KRAKEN_LOG:-/dev/null}"
     if [ "$i" -lt 5 ]; then sig=TERM; else sig=KILL; fi
+    # Stop whatever restarts postgres first (Paperclip's server), then postgres.
+    for pid in $pids; do
+      ppid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')
+      if [ -n "$ppid" ] && [ "$ppid" -gt 1 ]; then
+        echo "stop_paperclip_db: parent $ppid: $(ps -o args= -p "$ppid" 2>/dev/null | cut -c1-120)" >>"${KRAKEN_LOG:-/dev/null}"
+        kill -s "$sig" "$ppid" 2>/dev/null
+      fi
+    done
     # shellcheck disable=SC2086
     kill -s "$sig" $pids 2>/dev/null
     i=$((i+1)); [ "$i" -ge 10 ] && break
