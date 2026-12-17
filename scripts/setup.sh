@@ -50,13 +50,20 @@ if have "$CLAUDE_BIN" || [ -x "$CLAUDE_BIN" ]; then
   PLUGS=$(claude_json plugin list --json)
   # plugin | marketplace | marketplace source
   while IFS='|' read -r plugin mkt src; do
-    if json_has "$PLUGS" id "$plugin@"; then ok "$plugin já instalado"; continue; fi
+    if json_has "$PLUGS" id "$plugin@"; then
+      cur=$(printf '%s' "$PLUGS" | grep -oE "\"id\" *: *\"$plugin@[^\"]*\"" | head -1 | sed -E 's/.*"([^"]*)"$/\1/')
+      ok "$plugin já instalado (${cur:-$plugin})"
+      if [ -n "$cur" ] && [ "$cur" != "$plugin@$mkt" ]; then
+        info "para usar a versão que vem com o Kraken: claude plugin uninstall $cur e rode o setup de novo"
+      fi
+      continue
+    fi
     if ! json_has "$MKTS" name "$mkt\""; then
       run "marketplace $mkt" "$CLAUDE_BIN" plugin marketplace add "$src" || continue
     fi
     run "plugin $plugin" "$CLAUDE_BIN" plugin install "$plugin@$mkt"
   done <<LIST
-superpowers|claude-plugins-official|anthropics/claude-plugins-official
+superpowers|superpowers-dev|$ROOT/vendor/superpowers
 hyperframes|hyperframes|heygen-com/hyperframes
 diagram-design|diagram-design|cathrynlavery/diagram-design
 kraken|kraken|$ROOT
