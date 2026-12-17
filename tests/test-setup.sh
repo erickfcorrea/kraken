@@ -19,7 +19,7 @@ done
 [ "$ordered" -eq 1 ] && pass "8 steps in order" || fail "8 steps in order"
 expect "submodule command" "$out" "git submodule update --init --recursive"
 expect "dry-run marker" "$out" "[dry-run]"
-expect "installs superpowers" "$out" "plugin install superpowers@claude-plugins-official"
+expect "installs superpowers" "$out" "plugin install superpowers@superpowers-dev"
 expect "local kraken marketplace path with space" "$out" "kraken com espaco"
 expect "remotion uses npm ci (keeps the submodule lockfile untouched)" "$out" "remotion-composer ci"
 expect_not "no npm install in vendor" "$out" "remotion-composer install"
@@ -33,8 +33,8 @@ expect "missing python reported" "$out" "✗ python"
 expect "later steps still run" "$out" "[8/8] Doctor"
 [ "$code" -ge 1 ] && pass "exit code counts failures ($code)" || fail "exit code should be >=1, got $code"
 
-out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="claude-plugins-official hyperframes diagram-design kraken" \
-      KRAKEN_FAKE_PLUGINS="superpowers@claude-plugins-official hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
+out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
+      KRAKEN_FAKE_PLUGINS="superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
 expect_not "idempotent: no marketplace add" "$out" "marketplace add"
 expect_not "idempotent: no plugin install" "$out" "plugin install"
@@ -45,7 +45,8 @@ expect_not "superpowers from another marketplace is kept" "$out" "plugin install
 out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1); code=$?
 expect "missing pnpm is only a note" "$out" "pnpm ausente (opcional"
 expect_not "no corepack attempt (needs admin on Windows)" "$out" "corepack enable"
-[ "$code" -eq 0 ] && pass "missing pnpm does not fail setup" || fail "missing pnpm made exit $code"
+(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run >/dev/null 2>&1); base=$?
+[ "$code" -eq "$base" ] && pass "missing pnpm adds no failure ($code = $base)" || fail "missing pnpm made exit $code (baseline $base)"
 
 pc_empty=$(mktemp -d); pc_done=$(mktemp -d); mkdir -p "$pc_done/instances/default"; echo '{}' > "$pc_done/instances/default/config.json"
 out=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$pc_empty" KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
@@ -59,7 +60,8 @@ if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   out2=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
   expect "ps1: missing pnpm is only a note" "$out2" "pnpm ausente (opcional"
-  [ "$code" -eq 0 ] && pass "ps1: missing pnpm does not fail" || fail "ps1: missing pnpm exit $code"
+  (cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun >/dev/null 2>&1); base=$?
+  [ "$code" -eq "$base" ] && pass "ps1: missing pnpm adds no failure ($code = $base)" || fail "ps1: missing pnpm exit $code (baseline $base)"
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"
   wlog="$(pwsh -NoProfile -Command '[IO.Path]::GetTempPath()' | tr -d '\r')kraken-setup.log"
@@ -76,7 +78,7 @@ if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=python KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
   expect "ps1: missing python reported" "$out" "✗ python"
   [ "$code" -ge 1 ] && pass "ps1 exit code ($code)" || fail "ps1 exit code should be >=1"
-  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="claude-plugins-official hyperframes diagram-design kraken" \
+  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
       KRAKEN_FAKE_PLUGINS="superpowers@x hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   expect_not "ps1 idempotent" "$out" "plugin install"

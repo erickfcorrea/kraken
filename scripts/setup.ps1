@@ -51,14 +51,19 @@ if (Test-ClaudeAvailable) {
     $mkts = Get-ClaudeJson @('plugin', 'marketplace', 'list', '--json')
     $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
     $wanted = @(
-        @('superpowers', 'claude-plugins-official', 'anthropics/claude-plugins-official'),
+        @('superpowers', 'superpowers-dev', (Join-Path $Root 'vendor/superpowers')),
         @('hyperframes', 'hyperframes', 'heygen-com/hyperframes'),
         @('diagram-design', 'diagram-design', 'cathrynlavery/diagram-design'),
         @('kraken', 'kraken', $Root)
     )
     foreach ($w in $wanted) {
         $plugin, $mkt, $src = $w
-        if ($plugs | Where-Object { $_.id -like "$plugin@*" }) { Write-Ok "$plugin já instalado"; continue }
+        $cur = $plugs | Where-Object { $_.id -like "$plugin@*" } | Select-Object -First 1
+        if ($cur) {
+            Write-Ok "$plugin já instalado ($($cur.id))"
+            if ($cur.id -ne "$plugin@$mkt") { Write-Info "para usar a versão que vem com o Kraken: claude plugin uninstall $($cur.id) e rode o setup de novo" }
+            continue
+        }
         if (-not ($mkts | Where-Object { $_.name -eq $mkt })) {
             if (-not (Invoke-ClaudeStep "marketplace $mkt" @('plugin', 'marketplace', 'add', $src))) { continue }
         }

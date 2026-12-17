@@ -1,13 +1,32 @@
 ---
 name: kraken
-description: Use quando o pedido envolver desenvolvimento de software, vídeo, diagramas, marketing ou organização de times de agentes, para escolher o especialista certo antes de agir.
+description: Use quando um pedido cruzar mais de uma área (software, vídeo, apresentação, diagrama, divulgação, time de agentes) ou quando não estiver claro qual ferramenta usar, para montar o plano antes de agir.
 ---
 
 # Kraken — roteador
 
 O Kraken junta seis projetos open source (Superpowers, HyperFrames, OpenMontage,
-Paperclip, diagram-design, yt-dlp) atrás de cinco especialistas. Este roteador lê o
-pedido, escolhe o especialista e invoca a skill dele. Os especialistas fazem o resto.
+Paperclip, diagram-design, yt-dlp) atrás de cinco especialistas e cinco agentes.
+Este orquestrador analisa o pedido, monta o plano e aciona cada peça na ordem.
+O usuário nunca precisa dizer qual ferramenta usar.
+
+## Análise de cada pedido
+
+1. **O que o usuário quer no fim?** (um app, um vídeo, um post, uma resposta…)
+2. **Quais necessidades isso tem?** Marque cada uma: software, vídeo,
+   apresentação, diagrama, texto de divulgação, pesquisa, time de agentes,
+   documento/planilha.
+3. **Qual ferramenta resolve cada necessidade?** Consulte `CATALOGO.md` (nesta
+   pasta): ele liga cada tipo de pedido à skill, pipeline ou agente exato,
+   incluindo complementos que a sessão tiver.
+4. **Em que ordem?** A ordem natural do trabalho: pesquisa → software →
+   diagramas → vídeo → divulgação. Cada passo usa o resultado do anterior.
+5. **Anuncie o plano em uma linha** e comece:
+   "Plano: kraken-dev (landing page) → kraken-video (vídeo de lançamento)".
+
+Uma necessidade só? Vá direto ao especialista. Nenhuma? Responda sem ferramenta.
+"Nenhuma" vale só para perguntas que se respondem sem criar nem mudar nada:
+criar qualquer coisa, mesmo pequena, ou investigar um bug passa por `kraken-dev`.
 
 ## Precedência
 
@@ -29,11 +48,31 @@ Kraken em perguntas rápidas só porque a palavra "vídeo" ou "diagrama" aparece
 | vídeo de qualquer tipo: demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo de referência | `kraken-video` | HyperFrames, OpenMontage, yt-dlp |
 | diagrama, arquitetura, fluxograma, sequência, ER, timeline, gráfico editorial | `kraken-diagramas` | diagram-design |
 | roteiro, post, campanha, lançamento, divulgar um projeto, conteúdo para redes | `kraken-marketing` | encadeia `kraken-video` e `kraken-diagramas` |
+| apresentação para apresentar ao vivo | `kraken-video` | HyperFrames (`hyperframes:slideshow`) |
 | montar time de agentes, metas de empresa, tarefas recorrentes, orçamento de agentes | `kraken-operacoes` | Paperclip |
 
+## Combinações
+
 Pedido que cruza áreas ("termine a feature e faça um vídeo de lançamento"):
-execute em sequência, um especialista por vez, na ordem natural do trabalho
-(dev → diagramas → vídeo → marketing). Diga ao usuário a sequência antes de começar.
+execute em sequência, um especialista por vez, na ordem da análise acima. As
+combinações mais comuns estão prontas em `CATALOGO.md`. As aprovações de cada
+especialista continuam valendo (design antes de código, custo antes de API paga).
+
+## Agentes (trabalho isolado, sem conversa)
+
+Os especialistas conversam com o usuário; os agentes trabalham sozinhos e
+devolvem um relatório. Use um agente quando a tarefa não precisa do usuário:
+
+| Agente | Para |
+|---|---|
+| `kraken-pesquisa` | ler um projeto ou a web e trazer fatos com fonte |
+| `kraken-render` | renderizações e pipelines de vídeo longos |
+| `kraken-revisor` | revisar código com olhar novo antes de juntar |
+| `kraken-qa-visual` | conferir quadros de vídeo e telas procurando defeitos |
+| `kraken-redator` | escrever posts e roteiros a partir de um briefing aprovado |
+
+Tarefas independentes (ex.: um post por rede) vão para vários agentes em
+paralelo, numa mensagem só.
 
 ## Como invocar
 

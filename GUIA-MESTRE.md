@@ -28,8 +28,24 @@ Cada ferramenta tem um especialista (skill) no plugin:
 - `kraken-marketing` → coordena vídeo e diagramas
 - `kraken-operacoes` → Paperclip
 
-O roteador (`kraken`) escolhe o especialista. O subagente `kraken-pesquisa`
-levanta material em paralelo quando há muito para ler.
+O orquestrador (`kraken`) analisa **todo pedido**, decide quais ferramentas ele
+precisa (nenhuma, uma ou várias) e anuncia o plano em uma linha, por exemplo
+"Plano: kraken-dev (site) → kraken-video (vídeo de lançamento)". O usuário nunca
+precisa dizer qual ferramenta usar. O mapa completo de pedido → skill, pipeline
+ou agente está em `plugin/skills/kraken/CATALOGO.md`.
+
+Agentes que trabalham sozinhos e devolvem um relatório:
+
+| Agente | Para |
+|---|---|
+| `kraken-pesquisa` | ler um projeto ou a web e trazer fatos com fonte |
+| `kraken-render` | renderizações e pipelines de vídeo longos |
+| `kraken-revisor` | revisar código com olhar novo antes de juntar |
+| `kraken-qa-visual` | conferir quadros de vídeo e telas procurando defeitos |
+| `kraken-redator` | escrever posts e roteiros a partir de um briefing aprovado |
+
+Para conferir se a orquestração continua certa depois de mudar skills:
+`bash tests/eval-routing.sh` (abre sessões novas do Claude, precisa de login).
 
 ## Fluxo padrão
 
