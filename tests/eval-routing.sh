@@ -2,7 +2,8 @@
 # Routing eval: fresh Claude Code sessions, one request each; checks which skills
 # or agents the session reaches for on its own. Needs a logged-in `claude` CLI and
 # the Kraken plugin installed, so it is not part of run-all.sh / CI.
-# Usage: bash tests/eval-routing.sh [output-dir]
+# Usage: bash tests/eval-routing.sh [output-dir] [--save]
+# Run it whenever plugin/skills/ changes; --save writes tests/eval-routing.last.md.
 set -u
 OUT=${1:-$(mktemp -d)}; mkdir -p "$OUT"; work=$(mktemp -d)
 # A small existing project: some plugins treat an empty folder as "greenfield,
@@ -31,7 +32,7 @@ while IFS= read -r line; do
     printf '%s' "$got" | grep -qE "$want" && ok=1 || ok=0
   fi
   if [ "$ok" = 1 ]; then pass=$((pass+1)); mark="✓"; else fail=$((fail+1)); mark="✗"; fi
-  printf '%s %-70s → %s\n' "$mark" "$prompt" "${got:-(nenhuma)}"
+  printf '%s %-70s → %s\n' "$mark" "$prompt" "${got:-(nenhuma)}" | tee -a "$OUT/placar.txt"
 done <<'CASES'
 kraken-dev|superpowers:brainstorming :: faz um app de lista de tarefas em React
 kraken-video|hyperframes :: quero um vídeo de demonstração de um projeto meu
@@ -43,6 +44,16 @@ kraken-marketing|divulgar-projeto|marketing: :: quero divulgar meu projeto open 
 kraken-operacoes :: quero montar um time de agentes de IA para cuidar do suporte do meu app
 systematic-debugging|kraken-dev :: o teste de login do meu projeto está falhando e não sei por quê
 kraken-video :: preciso dublar um vídeo meu do português para o inglês
+kraken-dev|requesting-code-review|kraken-revisor :: revisa o código da minha última mudança antes de eu juntar
+kraken-video :: baixa o áudio de uma live que eu mesmo gravei no meu canal do YouTube, para usar de referência
+kraken-diagramas|diagram-design :: deixa esse diagrama mermaid bonito para o README: graph TD; Usuario-->API; API-->Banco
+NONE :: me explica rapidinho o que é uma API REST
+kraken-video :: corta meu podcast de uma hora em vários vídeos curtos para o Instagram
+kraken:kraken |kraken-diagramas|kraken-video :: faz um vídeo explicando como o login do meu app funciona, com um diagrama do fluxo
 CASES
 echo "resultado: $pass de $((pass+fail)) (transcrições em $OUT)"
+# --save (2nd arg) records the scoreboard in the repo, so changes to skills carry their eval.
+if [ "${2:-}" = --save ]; then
+  { echo "# Última avaliação de roteamento"; echo; echo "Data: $(date +%F) · resultado: $pass de $((pass+fail))"; echo; echo '```'; cat "$OUT/placar.txt"; echo '```'; } > "$(dirname "$0")/eval-routing.last.md"
+fi
 [ "$fail" = 0 ]

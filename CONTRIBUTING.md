@@ -30,8 +30,9 @@ setup scripts and docs on top of six open source projects.
   upstream changelog linked.
 - **Skills and guides** are written in Portuguese and say "o usuário". No personal
   names, emails or absolute paths.
-- **README changes** must update all seven languages (`README.md` and
-  `docs/i18n/`). If you can't translate, open the PR anyway and say so.
+- **README changes** go in `tools/build_readmes.py`, never in the README files:
+  edit the texts there and run `python tools/build_readmes.py .` to regenerate
+  all seven languages. If you can't translate, open the PR anyway and say so.
 - **Scripts** must keep working on Windows (PowerShell 7), macOS and Linux, and
   in folders whose path has spaces. Update both `.sh` and `.ps1` versions.
 - **Never commit secrets.** See [SECURITY.md](SECURITY.md).

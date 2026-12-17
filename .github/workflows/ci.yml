@@ -5,6 +5,9 @@ on:
     branches: [main, homo]
   pull_request:
     branches: [main, homo]
+  # Lets the auto-merge workflow re-test homo after it merges (a merge made with
+  # GITHUB_TOKEN does not trigger push events).
+  workflow_dispatch:
 
 permissions:
   contents: read

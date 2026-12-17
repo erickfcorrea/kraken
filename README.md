@@ -36,13 +36,26 @@ It does not copy or fork those projects. They live in `vendor/` as **git submodu
 
 <p align="center"><img src="assets/architecture.svg" alt="How Kraken routes a request" width="100%"></p>
 
-1. A **SessionStart hook** loads a short routing table into every Claude Code session.
-2. When your request fits a specialist, Claude invokes the **`kraken` router skill**, which hands the work to that specialist.
-3. The specialist drives the real tool (Superpowers' workflow, the HyperFrames CLI, an OpenMontage pipeline…), asks before anything that costs money, and checks the result before saying it is done.
+1. A **SessionStart hook** loads a short orchestration table into every Claude Code session.
+2. Claude analyses **every request** and decides which tools it needs: none, one or several. You never have to name the tool. It announces the plan in one line, for example:
+   > Plan: kraken-dev (bakery site) → kraken-video (launch video)
+3. Each specialist drives the real tool (Superpowers' workflow, the HyperFrames CLI, an OpenMontage pipeline…), asks before anything that costs money, and checks the result before saying it is done. A catalog maps about 70 kinds of request to the exact skill, pipeline or agent.
 
-Quick questions and small edits never trigger a specialist.
+Quick questions get a direct answer; building anything, even small, goes through `kraken-dev`.
 
-<!-- demo: HyperFrames video, coming soon -->
+### Agents that work on their own
+
+| Agent | Does |
+|---|---|
+| `kraken-pesquisa` | reads a project or the web and brings back facts with sources |
+| `kraken-render` | runs long video renders and pipelines |
+| `kraken-revisor` | reviews code with fresh eyes before merging |
+| `kraken-qa-visual` | checks video frames and screenshots for visual defects |
+| `kraken-redator` | writes posts and scripts from an approved brief |
+
+<p align="center"><img src="assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
+
+<sub>Made with HyperFrames by Kraken itself — source in <a href="docs/demo-video/">docs/demo-video</a>.</sub>
 
 ## Install
 

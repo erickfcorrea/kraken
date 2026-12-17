@@ -37,13 +37,26 @@ Ele não copia nem modifica esses projetos. Eles ficam em `vendor/` como **git s
 
 <p align="center"><img src="../../assets/architecture.svg" alt="Como o Kraken direciona um pedido" width="100%"></p>
 
-1. Um **hook de SessionStart** carrega uma tabela curta de roteamento em toda sessão do Claude Code.
-2. Quando o pedido combina com um especialista, o Claude invoca a **skill roteadora `kraken`**, que entrega o trabalho a ele.
-3. O especialista conduz a ferramenta real (o fluxo do Superpowers, a CLI do HyperFrames, um pipeline do OpenMontage…), pergunta antes de qualquer gasto e confere o resultado antes de dizer que terminou.
+1. Um **hook de SessionStart** carrega uma tabela curta de orquestração em toda sessão do Claude Code.
+2. O Claude analisa **todo pedido** e decide quais ferramentas ele precisa: nenhuma, uma ou várias. Você nunca precisa dizer qual usar. Ele anuncia o plano em uma linha, por exemplo:
+   > Plano: kraken-dev (site da padaria) → kraken-video (vídeo de lançamento)
+3. Cada especialista conduz a ferramenta real (o fluxo do Superpowers, a CLI do HyperFrames, um pipeline do OpenMontage…), pergunta antes de qualquer gasto e confere o resultado antes de dizer que terminou. Um catálogo liga cerca de 70 tipos de pedido à skill, ao pipeline ou ao agente exato.
 
-Perguntas rápidas e edições pequenas nunca acionam um especialista.
+Perguntas rápidas recebem resposta direta; criar qualquer coisa, mesmo pequena, passa pelo `kraken-dev`.
 
-<!-- demo: HyperFrames video, coming soon -->
+### Agentes que trabalham sozinhos
+
+| Agente | Faz |
+|---|---|
+| `kraken-pesquisa` | lê um projeto ou a web e traz fatos com fonte |
+| `kraken-render` | roda renderizações e pipelines de vídeo longos |
+| `kraken-revisor` | revisa o código com olhar novo antes de juntar |
+| `kraken-qa-visual` | confere quadros de vídeo e telas procurando defeitos |
+| `kraken-redator` | escreve posts e roteiros a partir de um briefing aprovado |
+
+<p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
+
+<sub>Made with HyperFrames by Kraken itself — source in <a href="../../docs/demo-video/">docs/demo-video</a>.</sub>
 
 ## Instalação
 

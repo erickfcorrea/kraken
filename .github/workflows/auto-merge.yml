@@ -1,0 +1,62 @@
+name: Auto-merge
+
+# Keeps Kraken current without a person in the loop, and never without green tests:
+# 1. Dependabot PR into homo + green CI on the PR  -> merge it, re-run CI on homo.
+# 2. Green CI on homo (push or that re-run)        -> promote homo to main via PR.
+# A red CI at any step stops the chain; main only ever receives a tested homo.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  dependabot:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Merge the Dependabot PR into homo
+        run: |
+          pr=$(gh pr list --head "${{ github.event.workflow_run.head_branch }}" --base homo --state open --json number,headRefOid \
+                 --jq '.[] | select(.headRefOid == "${{ github.event.workflow_run.head_sha }}") | .number')
+          if [ -z "$pr" ]; then echo "no open PR for this exact commit (already merged or updated)"; exit 0; fi
+          gh pr merge "$pr" --merge
+          gh workflow run ci.yml --ref homo
+
+  promote:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'homo' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Promote the tested homo commit to main
+        run: |
+          sha="${{ github.event.workflow_run.head_sha }}"
+          ahead=$(gh api "repos/$GH_REPO/compare/main...$sha" --jq .ahead_by)
+          if [ "$ahead" = 0 ]; then echo "main already has $sha"; exit 0; fi
+          # Promote exactly the commit CI tested, even if homo moved on since.
+          branch="promote/${sha:0:7}"
+          gh api "repos/$GH_REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" >/dev/null 2>&1 || true
+          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --head "$branch" --base main \
+                   --title "Promote homo ${sha:0:7} to main" \
+                   --body "Automatic promotion: CI passed on homo at $sha (run ${{ github.event.workflow_run.html_url }})." \
+                 | grep -oE '[0-9]+$')
+          fi
+          gh pr merge "$pr" --merge --delete-branch

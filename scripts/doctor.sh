@@ -24,6 +24,12 @@ PLUGS=$(claude_json plugin list --json)
 for p in superpowers hyperframes diagram-design kraken; do
   if json_has "$PLUGS" id "$p@"; then ok "plugin $p"; else ko "plugin $p" "rode o setup (etapa 3)"; fi
 done
+# Plugins known to override the Kraken/Superpowers flow (a note, not a failure).
+vid=$(printf '%s' "$PLUGS" | grep -oE '"id" *: *"vercel@[^"]*"' | head -1 | sed -E 's/.*"([^"]*)"$/\1/')
+if [ -n "$vid" ]; then
+  info "plugin $vid: em pasta vazia ele manda \"começar a programar imediatamente\", passando por cima do Kraken"
+  info "  sem usar a Vercel agora? claude plugin disable $vid (volte com: claude plugin enable $vid)"
+fi
 
 step 4 6 "Ferramentas de vídeo"
 TPY=".tools-venv/bin/python"; [ -f ".tools-venv/Scripts/python.exe" ] && TPY=".tools-venv/Scripts/python.exe"

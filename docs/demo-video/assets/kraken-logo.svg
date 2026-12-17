@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Kraken logo</title>
+  <circle cx="128" cy="128" r="124" fill="#0b1d33"/>
+  <path d="M115.2,126.0 C100.0,158.0 40.0,128.0 24.0,126.0" fill="none" stroke="#c2452b" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M115.2,126.0 C100.0,158.0 40.0,128.0 24.0,126.0" fill="none" stroke="#ff6b4a" stroke-width="8.0" stroke-linecap="round"/>
+  <circle cx="108.1" cy="134.9" r="1.3" fill="#ffd2c4"/>
+  <circle cx="98.2" cy="139.5" r="1.2" fill="#ffd2c4"/>
+  <circle cx="86.3" cy="140.7" r="1.2" fill="#ffd2c4"/>
+  <circle cx="73.2" cy="139.4" r="1.1" fill="#ffd2c4"/>
+  <circle cx="59.9" cy="136.4" r="1.0" fill="#ffd2c4"/>
+  <circle cx="47.3" cy="132.7" r="0.9" fill="#ffd2c4"/>
+  <circle cx="36.1" cy="129.2" r="0.8" fill="#ffd2c4"/>
+  <path d="M121.6,126.0 C114.0,154.0 94.5,160.0 70.0,158.0" fill="none" stroke="#c2452b" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M121.6,126.0 C114.0,154.0 94.5,160.0 70.0,158.0" fill="none" stroke="#ff6b4a" stroke-width="8.0" stroke-linecap="round"/>
+  <circle cx="118.4" cy="135.0" r="1.3" fill="#ffd2c4"/>
+  <circle cx="114.3" cy="142.3" r="1.2" fill="#ffd2c4"/>
+  <circle cx="109.4" cy="148.0" r="1.2" fill="#ffd2c4"/>
+  <circle cx="103.7" cy="152.4" r="1.1" fill="#ffd2c4"/>
+  <circle cx="97.2" cy="155.4" r="1.0" fill="#ffd2c4"/>
+  <circle cx="90.1" cy="157.3" r="0.9" fill="#ffd2c4"/>
+  <circle cx="82.5" cy="158.2" r="0.8" fill="#ffd2c4"/>
+  <path d="M128.0,126.0 C128.0,150.0 118.0,174.0 128.0,172.0" fill="none" stroke="#c2452b" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M128.0,126.0 C128.0,150.0 118.0,174.0 128.0,172.0" fill="none" stroke="#ff6b4a" stroke-width="8.0" stroke-linecap="round"/>
+  <circle cx="127.6" cy="134.4" r="1.3" fill="#ffd2c4"/>
+  <circle cx="126.7" cy="142.6" r="1.2" fill="#ffd2c4"/>
+  <circle cx="125.6" cy="150.3" r="1.2" fill="#ffd2c4"/>
+  <circle cx="124.5" cy="157.2" r="1.1" fill="#ffd2c4"/>
+  <circle cx="123.7" cy="163.1" r="1.0" fill="#ffd2c4"/>
+  <circle cx="123.6" cy="167.7" r="0.9" fill="#ffd2c4"/>
+  <circle cx="124.4" cy="170.8" r="0.8" fill="#ffd2c4"/>
+  <path d="M134.4,126.0 C142.0,154.0 181.5,160.0 186.0,158.0" fill="none" stroke="#c2452b" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M134.4,126.0 C142.0,154.0 181.5,160.0 186.0,158.0" fill="none" stroke="#ff6b4a" stroke-width="8.0" stroke-linecap="round"/>
+  <circle cx="138.3" cy="135.0" r="1.3" fill="#ffd2c4"/>
+  <circle cx="144.2" cy="142.3" r="1.2" fill="#ffd2c4"/>
+  <circle cx="151.4" cy="148.0" r="1.2" fill="#ffd2c4"/>
+  <circle cx="159.4" cy="152.4" r="1.1" fill="#ffd2c4"/>
+  <circle cx="167.3" cy="155.4" r="1.0" fill="#ffd2c4"/>
+  <circle cx="174.6" cy="157.3" r="0.9" fill="#ffd2c4"/>
+  <circle cx="180.7" cy="158.2" r="0.8" fill="#ffd2c4"/>
+  <path d="M140.8,126.0 C156.0,158.0 196.0,128.0 232.0,126.0" fill="none" stroke="#c2452b" stroke-width="10.4" stroke-linecap="round"/>
+  <path d="M140.8,126.0 C156.0,158.0 196.0,128.0 232.0,126.0" fill="none" stroke="#ff6b4a" stroke-width="8.0" stroke-linecap="round"/>
+  <circle cx="147.1" cy="134.9" r="1.3" fill="#ffd2c4"/>
+  <circle cx="155.3" cy="139.5" r="1.2" fill="#ffd2c4"/>
+  <circle cx="164.9" cy="140.7" r="1.2" fill="#ffd2c4"/>
+  <circle cx="175.7" cy="139.4" r="1.1" fill="#ffd2c4"/>
+  <circle cx="187.5" cy="136.4" r="1.0" fill="#ffd2c4"/>
+  <circle cx="199.9" cy="132.7" r="0.9" fill="#ffd2c4"/>
+  <circle cx="212.7" cy="129.2" r="0.8" fill="#ffd2c4"/>
+  <path d="M96.8,124.0 C96.8,56.5 159.2,56.5 159.2,124.0 Q128.0,136.0 96.8,124.0Z" fill="#ff6b4a" stroke="#c2452b" stroke-width="1.2"/>
+  <ellipse cx="116.8" cy="88.8" rx="4.8" ry="6.8" fill="#ffffff" opacity="0.18"/>
+  <circle cx="115.2" cy="108.8" r="6.0" fill="#ffffff"/>
+  <circle cx="116.4" cy="109.6" r="3.2" fill="#0b1d33"/>
+  <circle cx="117.6" cy="108.0" r="1.0" fill="#ffffff"/>
+  <circle cx="140.8" cy="108.8" r="6.0" fill="#ffffff"/>
+  <circle cx="142.0" cy="109.6" r="3.2" fill="#0b1d33"/>
+  <circle cx="143.2" cy="108.0" r="1.0" fill="#ffffff"/>
+</svg>

@@ -37,13 +37,26 @@ Kraken 把六个优秀的开源项目整合成**一个 Claude Code 插件**。�
 
 <p align="center"><img src="../../assets/architecture.svg" alt="Kraken 如何分派请求" width="100%"></p>
 
-1. **SessionStart 钩子**会在每次 Claude Code 会话开始时加载一张简短的路由表。
-2. 当你的请求适合某位专家时，Claude 会调用 **`kraken` 路由技能**，把工作交给这位专家。
-3. 专家驱动真正的工具（Superpowers 工作流、HyperFrames CLI、OpenMontage 流水线……），在任何花钱的操作前先征求同意，并在宣布完成前检查结果。
+1. **SessionStart 钩子**会在每次 Claude Code 会话开始时加载一张简短的编排表。
+2. Claude 会分析**每一个请求**,判断需要哪些工具:不需要、一个或多个。你永远不必指定工具。它会用一行说明计划,例如:
+   > 计划: kraken-dev(面包店网站)→ kraken-video(发布视频)
+3. 每个专家驱动真实的工具(Superpowers 工作流、HyperFrames CLI、OpenMontage 流水线…),在任何花钱的操作前先询问,并在宣布完成前检查结果。一份目录把约 70 类请求对应到确切的 skill、流水线或智能体。
 
-简单的提问和小改动不会触发专家。
+简单问题直接回答;创建任何东西(哪怕很小)都会经过 `kraken-dev`。
 
-<!-- demo: HyperFrames video, coming soon -->
+### 独立工作的智能体
+
+| 智能体 | 用途 |
+|---|---|
+| `kraken-pesquisa` | 阅读项目或网页,带回附有来源的事实 |
+| `kraken-render` | 运行耗时的视频渲染和流水线 |
+| `kraken-revisor` | 合并前以全新视角审查代码 |
+| `kraken-qa-visual` | 检查视频帧和截图中的视觉缺陷 |
+| `kraken-redator` | 根据已批准的简报撰写帖子和脚本 |
+
+<p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
+
+<sub>Made with HyperFrames by Kraken itself — source in <a href="../../docs/demo-video/">docs/demo-video</a>.</sub>
 
 ## 安装
 
