@@ -32,7 +32,8 @@ if [ -f "$VPY" ] && "$VPY" -c 'import yaml' >/dev/null 2>&1; then ok "OpenMontag
 if have npx && npx --no-install hyperframes --version >/dev/null 2>&1; then ok "HyperFrames CLI"; else ko "HyperFrames CLI" "npx --yes hyperframes --version"; fi
 
 step 5 6 "Paperclip"
-if have npx && npx --no-install paperclipai --version >/dev/null 2>&1; then ok "Paperclip CLI"; else ko "Paperclip CLI" "npx --yes paperclipai@latest onboard --yes"; fi
+PC_HOME="${KRAKEN_PAPERCLIP_HOME:-$HOME/.paperclip}"
+if [ -f "$PC_HOME/instances/default/config.json" ]; then ok "Paperclip configurado ($PC_HOME)"; else ko "Paperclip não configurado" "rode o setup sem --sem-pesados"; fi
 
 step 6 6 "Segurança"
 if bash "$ROOT/scripts/scan-secrets.sh" "$ROOT" >/dev/null 2>&1; then ok "nenhum segredo nos arquivos rastreados"; else ko "possíveis segredos rastreados" "bash scripts/scan-secrets.sh"; fi

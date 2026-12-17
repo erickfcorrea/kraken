@@ -39,8 +39,9 @@ npx --no-install hyperframes --version *> $null
 if ($LASTEXITCODE -eq 0) { Write-Ok 'HyperFrames CLI' } else { Write-Ko 'HyperFrames CLI' 'npx --yes hyperframes --version' }
 
 Write-Step 5 6 'Paperclip'
-npx --no-install paperclipai --version *> $null
-if ($LASTEXITCODE -eq 0) { Write-Ok 'Paperclip CLI' } else { Write-Ko 'Paperclip CLI' 'npx --yes paperclipai@latest onboard --yes' }
+$pcHome = Get-PaperclipHome
+if (Test-Path (Join-Path $pcHome 'instances/default/config.json')) { Write-Ok "Paperclip configurado ($pcHome)" }
+else { Write-Ko 'Paperclip não configurado' 'rode o setup sem -SemPesados' }
 
 Write-Step 6 6 'Segurança'
 & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'ScanSecrets.ps1') $Root *> $null

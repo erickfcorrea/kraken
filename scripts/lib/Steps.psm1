@@ -67,6 +67,16 @@ function Get-PythonBin {
     return $null
 }
 
+# Get-NpxPath: a file Start-Process can launch (npx.cmd on Windows, not npx.ps1).
+function Get-NpxPath {
+    $cmd = Get-Command npx.cmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $cmd) { $cmd = Get-Command npx -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    if ($cmd) { $cmd.Source } else { $null }
+}
+
+# Get-PaperclipHome: where Paperclip keeps its instances.
+function Get-PaperclipHome { if ($env:KRAKEN_PAPERCLIP_HOME) { $env:KRAKEN_PAPERCLIP_HOME } else { Join-Path $HOME '.paperclip' } }
+
 function Write-Summary {
     Write-Host ''
     Write-Host '== Resumo'

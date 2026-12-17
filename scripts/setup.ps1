@@ -98,7 +98,7 @@ else {
 if ($SemPesados) { Write-Step 6 $N 'Paperclip (pulado: -SemPesados)' }
 else {
     Write-Step 6 $N 'Paperclip'
-    $pcHome = if ($env:KRAKEN_PAPERCLIP_HOME) { $env:KRAKEN_PAPERCLIP_HOME } else { Join-Path $HOME '.paperclip' }
+    $pcHome = Get-PaperclipHome
     if (Test-Path (Join-Path $pcHome 'instances/default/config.json')) { Write-Ok "Paperclip já configurado ($pcHome)" }
     elseif ($DryRun) {
         Write-Host '  [dry-run] npx --yes paperclipai@latest onboard --yes --no-install-service'
@@ -108,7 +108,7 @@ else {
         # for the ready line, then stop the server we started.
         $plog = Join-Path ([IO.Path]::GetTempPath()) 'kraken-paperclip-onboard.log'
         $perr = "$plog.err"
-        $npx = (Get-Command npx).Source
+        $npx = Get-NpxPath
         $pcArgs = @('--yes', 'paperclipai@latest', 'onboard', '--yes', '--no-install-service')
         if ($env:KRAKEN_PAPERCLIP_HOME) { $pcArgs += @('--data-dir', "`"$pcHome`"") }
         $p = Start-Process -FilePath $npx -ArgumentList $pcArgs `
