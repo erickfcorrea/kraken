@@ -14,6 +14,7 @@ $ErrorActionPreference = 'Continue'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Import-Module (Join-Path $PSScriptRoot 'lib/Steps.psm1') -Force
 Set-KrakenDryRun $DryRun.IsPresent
+Set-Content -Path (Join-Path ([IO.Path]::GetTempPath()) 'kraken-setup.log') -Value '' -ErrorAction SilentlyContinue
 Set-Location $Root
 $N = 8
 Write-Host "Kraken setup — pasta: $Root"

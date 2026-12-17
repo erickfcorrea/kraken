@@ -62,6 +62,10 @@ if command -v pwsh >/dev/null 2>&1; then
   [ "$code" -eq 0 ] && pass "ps1: missing pnpm does not fail" || fail "ps1: missing pnpm exit $code"
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"
+  wlog="$(pwsh -NoProfile -Command '[IO.Path]::GetTempPath()' | tr -d '\r')kraken-setup.log"
+  echo "STALE-FROM-OLD-RUN" > "$wlog"
+  (cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun >/dev/null 2>&1)
+  grep -q "STALE-FROM-OLD-RUN" "$wlog" && fail "ps1 setup keeps stale log lines" || pass "ps1 setup starts a fresh log"
   expect "ps1: remotion uses npm ci" "$out" "remotion-composer ci"
   out3=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$(cygpath -w "$pc_done" 2>/dev/null || echo "$pc_done")" KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   expect "ps1: configured paperclip is skipped" "$out3" "Paperclip já configurado"
