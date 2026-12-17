@@ -17,7 +17,10 @@ uma ou várias. O usuário não precisa dizer qual usar.
 - Pedido que cruza áreas ou que você não sabe classificar: invoque `kraken:kraken`,
   que tem o catálogo completo e as combinações prontas.
 - Usando alguma ferramenta, anuncie em uma linha: "Plano: X → Y → Z".
-- Pergunta rápida ou edição pequena: responda direto, sem especialista.
+- Criar algo (app, site, script, feature), mesmo pequeno, e qualquer bug ou teste
+  falhando passam por `kraken-dev` antes de escrever código ou investigar.
+- Sem especialista só: pergunta que se responde sem criar nem mudar nada, ou
+  ajuste óbvio de uma linha que o usuário pediu.
 - Antes de gastar com API paga, informe o custo estimado e peça autorização.
 - Ferramenta faltando? Rode o doctor do Kraken e ofereça o setup.
 </KRAKEN>

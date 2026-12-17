@@ -25,6 +25,8 @@ O usuário nunca precisa dizer qual ferramenta usar.
    "Plano: kraken-dev (landing page) → kraken-video (vídeo de lançamento)".
 
 Uma necessidade só? Vá direto ao especialista. Nenhuma? Responda sem ferramenta.
+"Nenhuma" vale só para perguntas que se respondem sem criar nem mudar nada:
+criar qualquer coisa, mesmo pequena, ou investigar um bug passa por `kraken-dev`.
 
 ## Precedência
 
