@@ -50,9 +50,9 @@ persist_kraken_home() {
 # the postgres serving this Paperclip data dir (Windows: taskkill /T covers it).
 stop_paperclip_db() {
   pat="-D $1/instances/default/db"
-  have pgrep || { echo "stop_paperclip_db: no pgrep" >>"${KRAKEN_LOG:-/dev/null}"; return 0; }
   i=0
-  while pids=$(pgrep -f -- "$pat") && [ -n "$pids" ]; do
+  # Only processes whose program is postgres and that serve this data dir.
+  while pids=$(ps -eo pid=,args= 2>/dev/null | awk -v pat="$pat" '{ n = split($2, p, "/"); if (p[n] == "postgres" && index($0, pat)) print $1 }') && [ -n "$pids" ]; do
     echo "stop_paperclip_db: try $i, pids: $pids" >>"${KRAKEN_LOG:-/dev/null}"
     if [ "$i" -lt 5 ]; then sig=TERM; else sig=KILL; fi
     # Stop whatever restarts postgres first (Paperclip's server), then postgres.

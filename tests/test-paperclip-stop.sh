@@ -11,7 +11,7 @@ bash -c "exec -a 'postgres -D $other/instances/default/db -p 5432' sleep 300" & 
 sleep 1
 stop_paperclip_db "$d"; sleep 1
 sleep 1
-pgrep -f -- "-D $d/instances/default/db" >/dev/null && fail "Paperclip postgres was restarted / still running" || pass "Paperclip postgres stopped"
+ps -eo args= | grep -q "^postgres -D $d/instances/default/db" && fail "Paperclip postgres was restarted / still running" || pass "Paperclip postgres stopped"
 kill -0 "$sup" 2>/dev/null && { fail "the process restarting postgres is still alive"; kill "$sup"; } || pass "restarting parent stopped"
 kill -0 "$theirs" 2>/dev/null && pass "other postgres untouched" || fail "stopped a postgres that is not Paperclip's"
 kill "$theirs" 2>/dev/null
