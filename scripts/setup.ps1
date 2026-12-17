@@ -32,7 +32,7 @@ if ($Py) {
     if ([version]$v -ge [version]'3.10.0') { Write-Ok "python $v" } else { Write-Ko "python $v (precisa ≥ 3.10)" 'winget install Python.Python.3.12'; $Py = $null }
 } else { Write-Ko 'python' 'winget install Python.Python.3.12' }
 if (Test-Tool ffmpeg) { Write-Ok 'ffmpeg' } else { Write-Ko 'ffmpeg' 'winget install Gyan.FFmpeg' }
-if (Test-Tool pnpm) { Write-Ok 'pnpm' } elseif (Test-Tool corepack) { Invoke-Step 'pnpm via corepack' 'corepack' @('enable', 'pnpm') | Out-Null } else { Write-Info 'pnpm ausente (opcional)' }
+if (Test-Tool pnpm) { Write-Ok 'pnpm' } else { Write-Info 'pnpm ausente (opcional; para instalar: npm install -g pnpm)' }
 if ($DryRun) { Write-Host "  [dry-run] definir KRAKEN_HOME=$Root" }
 else {
     [Environment]::SetEnvironmentVariable('KRAKEN_HOME', $Root, 'User')

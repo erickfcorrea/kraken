@@ -32,7 +32,7 @@ if [ -n "$PY" ]; then
   if version_ge "$v" 3.10.0; then ok "python $v"; else ko "python $v (precisa ≥ 3.10)" "https://www.python.org/downloads/"; PY=""; fi
 else ko "python" "instale Python ≥ 3.10: https://www.python.org/downloads/"; fi
 if have ffmpeg; then ok "ffmpeg"; else ko "ffmpeg" "Windows: winget install Gyan.FFmpeg · macOS: brew install ffmpeg · Linux: sudo apt install ffmpeg"; fi
-if have pnpm; then ok "pnpm"; elif have corepack; then run "pnpm via corepack" corepack enable pnpm; else info "pnpm ausente (opcional)"; fi
+if have pnpm; then ok "pnpm"; else info "pnpm ausente (opcional; para instalar: npm install -g pnpm)"; fi
 if [ "$DRY_RUN" = 1 ]; then printf '  [dry-run] definir KRAKEN_HOME=%s\n' "$ROOT"
 else
   for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do

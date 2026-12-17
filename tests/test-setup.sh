@@ -40,8 +40,16 @@ expect_not "idempotent: no plugin install" "$out" "plugin install"
 out=$(cd "$tmp" && KRAKEN_FAKE_PLUGINS="superpowers@anthropic-plugin-directory" KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
 expect_not "superpowers from another marketplace is kept" "$out" "plugin install superpowers@"
 
+out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1); code=$?
+expect "missing pnpm is only a note" "$out" "pnpm ausente (opcional"
+expect_not "no corepack attempt (needs admin on Windows)" "$out" "corepack enable"
+[ "$code" -eq 0 ] && pass "missing pnpm does not fail setup" || fail "missing pnpm made exit $code"
+
 if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
+  out2=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
+  expect "ps1: missing pnpm is only a note" "$out2" "pnpm ausente (opcional"
+  [ "$code" -eq 0 ] && pass "ps1: missing pnpm does not fail" || fail "ps1: missing pnpm exit $code"
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun -SemPesados 2>&1)
