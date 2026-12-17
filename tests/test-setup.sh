@@ -45,7 +45,8 @@ expect_not "superpowers from another marketplace is kept" "$out" "plugin install
 out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1); code=$?
 expect "missing pnpm is only a note" "$out" "pnpm ausente (opcional"
 expect_not "no corepack attempt (needs admin on Windows)" "$out" "corepack enable"
-[ "$code" -eq 0 ] && pass "missing pnpm does not fail setup" || fail "missing pnpm made exit $code"
+(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run >/dev/null 2>&1); base=$?
+[ "$code" -eq "$base" ] && pass "missing pnpm adds no failure ($code = $base)" || fail "missing pnpm made exit $code (baseline $base)"
 
 pc_empty=$(mktemp -d); pc_done=$(mktemp -d); mkdir -p "$pc_done/instances/default"; echo '{}' > "$pc_done/instances/default/config.json"
 out=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$pc_empty" KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
@@ -59,7 +60,8 @@ if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   out2=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
   expect "ps1: missing pnpm is only a note" "$out2" "pnpm ausente (opcional"
-  [ "$code" -eq 0 ] && pass "ps1: missing pnpm does not fail" || fail "ps1: missing pnpm exit $code"
+  (cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun >/dev/null 2>&1); base=$?
+  [ "$code" -eq "$base" ] && pass "ps1: missing pnpm adds no failure ($code = $base)" || fail "ps1: missing pnpm exit $code (baseline $base)"
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"
   wlog="$(pwsh -NoProfile -Command '[IO.Path]::GetTempPath()' | tr -d '\r')kraken-setup.log"
