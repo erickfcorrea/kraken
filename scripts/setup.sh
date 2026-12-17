@@ -121,7 +121,7 @@ else
       kill -0 "$pid" 2>/dev/null || break
       sleep 1
     done
-    stop_tree "$pid"
+    stop_tree "$pid"; stop_paperclip_db "$PC_HOME"
     if [ "$ready" = 1 ]; then ok "instância local configurada e testada (servidor desligado)"
     else ko "Paperclip não ficou pronto" "veja o log: $plog"; fi
   fi

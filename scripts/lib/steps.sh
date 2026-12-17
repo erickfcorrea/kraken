@@ -45,6 +45,18 @@ persist_kraken_home() {
   done
 }
 
+# stop_paperclip_db <paperclip-home>: Paperclip's embedded postgres detaches from
+# the onboarding process tree on macOS/Linux, so stop_tree misses it. Stop only
+# the postgres serving this Paperclip data dir (Windows: taskkill /T covers it).
+stop_paperclip_db() {
+  pat="-D $1/instances/default/db"
+  have pkill || return 0
+  pkill -f -- "$pat" 2>/dev/null || return 0
+  sleep 2
+  pkill -9 -f -- "$pat" 2>/dev/null
+  return 0
+}
+
 # have <tool>: on PATH and not listed in KRAKEN_FAKE_MISSING (comma/space list, for tests).
 have() {
   _fake=$1; [ "$_fake" = python3 ] && _fake=python
