@@ -8,17 +8,19 @@ uma ou várias. O usuário não precisa dizer qual usar.
 | Pedido | Especialista |
 |---|---|
 | criar/alterar software, bug, teste, revisão, PR | `kraken-dev` (Superpowers) |
-| vídeo, apresentação ao vivo, corte, legenda, narração, dublagem | `kraken-video` (HyperFrames, OpenMontage, yt-dlp) |
+| vídeo, apresentação ao vivo, corte, legenda, narração, dublagem, baixar vídeo ou áudio | `kraken-video` (HyperFrames, OpenMontage, yt-dlp) |
 | diagrama, arquitetura, fluxo, gráfico editorial | `kraken-diagramas` (diagram-design) |
 | divulgação, posts, campanha, roteiro | `kraken-marketing` (encadeia vídeo e diagramas) |
 | time de agentes, metas, tarefas recorrentes | `kraken-operacoes` (Paperclip) |
 
-- Pedido de uma área: invoque o especialista direto.
+- Pedido de uma área: invoque o especialista direto, antes de perguntar qualquer coisa.
 - Pedido que cruza áreas ou que você não sabe classificar: invoque `kraken:kraken`,
   que tem o catálogo completo e as combinações prontas.
 - Usando alguma ferramenta, anuncie em uma linha: "Plano: X → Y → Z".
 - Criar algo (app, site, script, feature), mesmo pequeno, e qualquer bug ou teste
   falhando passam por `kraken-dev` antes de escrever código ou investigar.
+- Revisar código: `kraken-dev`, que despacha o agente `kraken-revisor`.
+- Diagrama, inclusive melhorar um Mermaid/draw.io existente: `kraken-diagramas`.
 - Sem especialista só: pergunta que se responde sem criar nem mudar nada, ou
   ajuste óbvio de uma linha que o usuário pediu.
 - Antes de gastar com API paga, informe o custo estimado e peça autorização.

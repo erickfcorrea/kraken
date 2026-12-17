@@ -27,6 +27,12 @@ $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
 foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'kraken') {
     if ($plugs | Where-Object { $_.id -like "$p@*" }) { Write-Ok "plugin $p" } else { Write-Ko "plugin $p" 'rode o setup (etapa 3)' }
 }
+# Plugins known to override the Kraken/Superpowers flow (a note, not a failure).
+$vercel = $plugs | Where-Object { $_.id -like 'vercel@*' } | Select-Object -First 1
+if ($vercel) {
+    Write-Info "plugin $($vercel.id): em pasta vazia ele manda `"começar a programar imediatamente`", passando por cima do Kraken"
+    Write-Info "  sem usar a Vercel agora? claude plugin disable $($vercel.id) (volte com: claude plugin enable $($vercel.id))"
+}
 
 Write-Step 4 6 'Ferramentas de vídeo'
 $light = $env:KRAKEN_SKIP_HEAVY -eq '1'

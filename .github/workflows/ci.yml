@@ -5,6 +5,9 @@ on:
     branches: [main, homo]
   pull_request:
     branches: [main, homo]
+  # Lets the auto-merge workflow re-test homo after it merges (a merge made with
+  # GITHUB_TOKEN does not trigger push events).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,10 +23,10 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       # Tests that read vendor/ files need the submodules' LICENSE and hook files;
@@ -38,7 +41,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck
         run: shellcheck -S warning scripts/*.sh scripts/lib/steps.sh plugin/hooks/session-start tests/*.sh tests/fixtures/fake-claude
       - name: PSScriptAnalyzer

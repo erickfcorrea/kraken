@@ -45,6 +45,33 @@ persist_kraken_home() {
   done
 }
 
+# stop_paperclip_db <paperclip-home>: Paperclip's embedded postgres detaches from
+# the onboarding process tree on macOS/Linux, so stop_tree misses it. Stop only
+# the postgres serving this Paperclip data dir (Windows: taskkill /T covers it).
+stop_paperclip_db() {
+  pat="-D $1/instances/default/db"
+  i=0
+  # Only processes whose program is postgres and that serve this data dir.
+  while pids=$(ps -eo pid=,args= 2>/dev/null | awk -v pat="$pat" '{ n = split($2, p, "/"); if (p[n] == "postgres" && index($0, pat)) print $1 }') && [ -n "$pids" ]; do
+    echo "stop_paperclip_db: try $i, pids: $pids" >>"${KRAKEN_LOG:-/dev/null}"
+    if [ "$i" -lt 5 ]; then sig=TERM; else sig=KILL; fi
+    # Stop whatever restarts postgres first (Paperclip's server), then postgres.
+    for pid in $pids; do
+      ppid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')
+      if [ -n "$ppid" ] && [ "$ppid" -gt 1 ]; then
+        echo "stop_paperclip_db: parent $ppid: $(ps -o args= -p "$ppid" 2>/dev/null | cut -c1-120)" >>"${KRAKEN_LOG:-/dev/null}"
+        kill -s "$sig" "$ppid" 2>/dev/null
+      fi
+    done
+    # shellcheck disable=SC2086
+    kill -s "$sig" $pids 2>/dev/null
+    i=$((i+1)); [ "$i" -ge 10 ] && break
+    sleep 1
+  done
+  echo "stop_paperclip_db: done after $i tries (pattern: $pat)" >>"${KRAKEN_LOG:-/dev/null}"
+  return 0
+}
+
 # have <tool>: on PATH and not listed in KRAKEN_FAKE_MISSING (comma/space list, for tests).
 have() {
   _fake=$1; [ "$_fake" = python3 ] && _fake=python

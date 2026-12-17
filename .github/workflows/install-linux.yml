@@ -1,0 +1,54 @@
+name: Install (Linux)
+
+# Real end-to-end install on a clean Ubuntu runner (PEP 668 Python, Node 24),
+# including OpenMontage and Paperclip onboarding. Heavy, so it runs when the
+# installer changes, once a week, or by hand, not on every push.
+on:
+  push:
+    branches: [homo]
+    paths: ["scripts/**", ".gitmodules", ".github/workflows/install-linux.yml"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: System prerequisites
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-venv
+      - name: Full setup
+        # The Claude CLI needs a login, so plugin steps use the test stub.
+        env:
+          KRAKEN_CLAUDE_BIN: ${{ github.workspace }}/tests/fixtures/fake-claude
+          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design kraken
+          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken
+        run: bash scripts/setup.sh
+      - name: Paperclip server was stopped after onboarding
+        run: |
+          if pgrep -af "paperclip|postgres" ; then echo "::error::Paperclip processes still running"; exit 1; fi
+          echo "no Paperclip processes left"
+      - name: Second run is idempotent
+        env:
+          KRAKEN_CLAUDE_BIN: ${{ github.workspace }}/tests/fixtures/fake-claude
+          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design kraken
+          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken
+        run: |
+          bash scripts/setup.sh | tee second.txt
+          grep -q "Paperclip já configurado" second.txt
+      - name: Log on failure
+        if: failure()
+        run: |
+          grep -h "stop_paperclip_db" /tmp/kraken-setup.log || echo "no stop_paperclip_db lines"
+          tail -n 60 /tmp/kraken-paperclip-onboard.log 2>/dev/null || true
+          ps -eo pid,ppid,cmd | grep -i postgres | head

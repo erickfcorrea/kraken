@@ -37,13 +37,26 @@ Die Projekte werden weder kopiert noch verändert. Sie liegen als **git submodul
 
 <p align="center"><img src="../../assets/architecture.svg" alt="Wie Kraken eine Anfrage weiterleitet" width="100%"></p>
 
-1. Ein **SessionStart-Hook** lädt in jede Claude-Code-Sitzung eine kurze Routing-Tabelle.
-2. Passt deine Anfrage zu einem Spezialisten, ruft Claude die **Router-Skill `kraken`** auf, die die Arbeit an ihn übergibt.
-3. Der Spezialist steuert das eigentliche Werkzeug (den Superpowers-Workflow, die HyperFrames-CLI, eine OpenMontage-Pipeline …), fragt vor allem, was Geld kostet, und prüft das Ergebnis, bevor er „fertig“ meldet.
+1. Ein **SessionStart-Hook** lädt in jede Claude-Code-Sitzung eine kurze Orchestrierungstabelle.
+2. Claude analysiert **jede Anfrage** und entscheidet, welche Werkzeuge sie braucht: keines, eines oder mehrere. Sie müssen das Werkzeug nie nennen. Der Plan wird in einer Zeile angekündigt, zum Beispiel:
+   > Plan: kraken-dev (Bäckerei-Website) → kraken-video (Launch-Video)
+3. Jeder Spezialist steuert das echte Werkzeug (den Superpowers-Workflow, die HyperFrames-CLI, eine OpenMontage-Pipeline…), fragt vor allem, was Geld kostet, und prüft das Ergebnis, bevor er „fertig" meldet. Ein Katalog ordnet rund 70 Arten von Anfragen der genauen Skill, Pipeline oder dem Agenten zu.
 
-Kurze Fragen und kleine Änderungen lösen nie einen Spezialisten aus.
+Kurze Fragen werden direkt beantwortet; alles, was gebaut wird, auch Kleines, läuft über `kraken-dev`.
 
-<!-- demo: HyperFrames video, coming soon -->
+### Agenten, die allein arbeiten
+
+| Agent | Aufgabe |
+|---|---|
+| `kraken-pesquisa` | liest ein Projekt oder das Web und liefert Fakten mit Quelle |
+| `kraken-render` | führt lange Video-Renderings und Pipelines aus |
+| `kraken-revisor` | prüft Code mit frischem Blick vor dem Merge |
+| `kraken-qa-visual` | prüft Videobilder und Screenshots auf visuelle Fehler |
+| `kraken-redator` | schreibt Posts und Skripte nach einem freigegebenen Briefing |
+
+<p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
+
+<sub>Made with HyperFrames by Kraken itself — source in <a href="../../docs/demo-video/">docs/demo-video</a>.</sub>
 
 ## Installation
 

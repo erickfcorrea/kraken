@@ -9,7 +9,7 @@
 - [ ] `bash tests/run-all.sh` passes
 - [ ] `bash scripts/scan-secrets.sh` is clean
 - [ ] Scripts changed? Tested on: Windows / macOS / Linux
-- [ ] README changed? All 7 languages updated (or I said I couldn't translate)
+- [ ] README changed? All 7 languages regenerated with `python tools/build_readmes.py .`
 
 ## Target branch
 

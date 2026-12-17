@@ -37,13 +37,26 @@ Kraken は六つの優れたオープンソースプロジェクトを**ひと�
 
 <p align="center"><img src="../../assets/architecture.svg" alt="Kraken が依頼を振り分ける仕組み" width="100%"></p>
 
-1. **SessionStart フック**が、Claude Code の各セッションに短いルーティング表を読み込みます。
-2. 依頼がいずれかのスペシャリストに合うと、Claude は **`kraken` ルーター スキル**を呼び出し、そのスペシャリストに仕事を渡します。
-3. スペシャリストは実際のツール（Superpowers のワークフロー、HyperFrames CLI、OpenMontage のパイプラインなど）を動かし、費用がかかる操作の前には必ず確認し、完了を告げる前に結果を検証します。
+1. **SessionStart フック**が、Claude Code の各セッションに短いオーケストレーション表を読み込みます。
+2. Claude は**すべての依頼**を分析し、必要なツールを判断します(なし、1つ、または複数)。ツール名を指定する必要はありません。計画を1行で伝えます。例:
+   > 計画: kraken-dev(パン屋のサイト)→ kraken-video(ローンチ動画)
+3. 各スペシャリストが実際のツール(Superpowers のワークフロー、HyperFrames CLI、OpenMontage のパイプライン…)を動かし、費用がかかる前に確認し、完了を伝える前に結果を検証します。カタログが約70種類の依頼を、正確なスキル・パイプライン・エージェントに対応づけます。
 
-ちょっとした質問や小さな修正ではスペシャリストは起動しません。
+簡単な質問には直接答え、どんなに小さくても何かを作るときは `kraken-dev` を通ります。
 
-<!-- demo: HyperFrames video, coming soon -->
+### 単独で動くエージェント
+
+| エージェント | 役割 |
+|---|---|
+| `kraken-pesquisa` | プロジェクトやウェブを読み、出典付きの事実を持ち帰る |
+| `kraken-render` | 長い動画レンダリングやパイプラインを実行する |
+| `kraken-revisor` | マージ前に新しい視点でコードをレビューする |
+| `kraken-qa-visual` | 動画のフレームや画面を確認し、見た目の不具合を探す |
+| `kraken-redator` | 承認済みのブリーフから投稿や台本を書く |
+
+<p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
+
+<sub>Made with HyperFrames by Kraken itself — source in <a href="../../docs/demo-video/">docs/demo-video</a>.</sub>
 
 ## インストール
 

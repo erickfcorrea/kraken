@@ -13,4 +13,7 @@ for f in $FILES; do
   esac
 done
 [ -f assets/architecture.png ] && head -c 8 assets/architecture.png | od -An -tx1 | grep -q "89 50 4e 47" && pass "png signature" || fail "architecture.png not a PNG"
+assert_file assets/kraken-demo.gif
+assert_contains README.md "assets/kraken-demo.gif"
+assert_file docs/demo-video/index.html
 finish
