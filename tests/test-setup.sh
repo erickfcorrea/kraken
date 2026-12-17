@@ -19,7 +19,7 @@ done
 [ "$ordered" -eq 1 ] && pass "8 steps in order" || fail "8 steps in order"
 expect "submodule command" "$out" "git submodule update --init --recursive"
 expect "dry-run marker" "$out" "[dry-run]"
-expect "installs superpowers" "$out" "plugin install superpowers@claude-plugins-official"
+expect "installs superpowers" "$out" "plugin install superpowers@superpowers-dev"
 expect "local kraken marketplace path with space" "$out" "kraken com espaco"
 expect "remotion uses npm ci (keeps the submodule lockfile untouched)" "$out" "remotion-composer ci"
 expect_not "no npm install in vendor" "$out" "remotion-composer install"
@@ -33,8 +33,8 @@ expect "missing python reported" "$out" "✗ python"
 expect "later steps still run" "$out" "[8/8] Doctor"
 [ "$code" -ge 1 ] && pass "exit code counts failures ($code)" || fail "exit code should be >=1, got $code"
 
-out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="claude-plugins-official hyperframes diagram-design kraken" \
-      KRAKEN_FAKE_PLUGINS="superpowers@claude-plugins-official hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
+out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
+      KRAKEN_FAKE_PLUGINS="superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
 expect_not "idempotent: no marketplace add" "$out" "marketplace add"
 expect_not "idempotent: no plugin install" "$out" "plugin install"
@@ -76,7 +76,7 @@ if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=python KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
   expect "ps1: missing python reported" "$out" "✗ python"
   [ "$code" -ge 1 ] && pass "ps1 exit code ($code)" || fail "ps1 exit code should be >=1"
-  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="claude-plugins-official hyperframes diagram-design kraken" \
+  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
       KRAKEN_FAKE_PLUGINS="superpowers@x hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   expect_not "ps1 idempotent" "$out" "plugin install"

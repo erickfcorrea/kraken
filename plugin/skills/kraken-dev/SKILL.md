@@ -9,6 +9,17 @@ Este especialista não reinventa nada: ele conduz o fluxo do Superpowers, que j�
 se carrega sozinho no início de cada sessão. Siga as skills do Superpowers na
 ordem abaixo, invocando cada uma pela ferramenta Skill.
 
+## Tamanho do pedido
+
+Decida primeiro, para não gastar o fluxo inteiro em algo pequeno:
+
+| Pedido | Caminho |
+|---|---|
+| pergunta, explicação, ajuste óbvio de uma linha | faça direto e verifique |
+| bug ou teste falhando | `superpowers:systematic-debugging` → correção com teste |
+| mudança pequena e clara | `superpowers:brainstorming` (ele mesmo encurta: design curto) → `superpowers:test-driven-development` |
+| algo novo ou que muda comportamento | fluxo completo abaixo |
+
 ## Fluxo para algo novo (feature, app, componente)
 
 1. `superpowers:brainstorming`: entender o que o usuário quer e por quê, escolher
@@ -21,8 +32,8 @@ ordem abaixo, invocando cada uma pela ferramenta Skill.
    aqui mesmo, revisão no fim). O usuário escolhe.
 5. Em todo código: `superpowers:test-driven-development`.
 6. Antes de dizer "pronto": `superpowers:verification-before-completion`.
-7. Revisão: `superpowers:requesting-code-review`. Ao receber feedback:
-   `superpowers:receiving-code-review`.
+7. Revisão: `superpowers:requesting-code-review`, despachando o agente
+   `kraken-revisor`. Ao receber feedback: `superpowers:receiving-code-review`.
 8. Integração: `superpowers:finishing-a-development-branch`.
 
 ## Bug, teste falhando, comportamento estranho
@@ -32,6 +43,13 @@ ordem abaixo, invocando cada uma pela ferramenta Skill.
 ## Várias tarefas independentes
 
 `superpowers:dispatching-parallel-agents`.
+
+## Complementos (se a sessão tiver)
+
+- Interface: `frontend-design:frontend-design` para o visual.
+- Conferir no navegador: `browser-automation`, `run` ou `claude-in-chrome`, e o
+  agente `kraken-qa-visual` para as capturas.
+- Publicar na Vercel: skills `vercel:*`.
 
 ## Depois do código
 

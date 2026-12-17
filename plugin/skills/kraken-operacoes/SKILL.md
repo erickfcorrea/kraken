@@ -37,6 +37,13 @@ uma empresa: organograma, metas, tarefas, orçamento e histórico. Aqui o Claude
    `npx paperclipai agent local-cli <agente> --company-id <id>`.
    Essas skills (`paperclip*`) são para os agentes contratados, não para esta conversa.
 
+## Plano do Superpowers → tarefas do time
+
+Já existe um plano (`docs/superpowers/plans/…`)? Os agentes do time têm a skill
+`paperclip-converting-plans-to-tasks`: crie uma tarefa só onde houver um dono
+diferente, trabalho paralelo de verdade ou uma dependência real, e ligue as
+dependências. Não crie uma tarefa por passo do plano.
+
 ## Acompanhar
 
 Mostre ao usuário: tarefas abertas, bloqueios, gastos versus orçamento. Peça

@@ -1,6 +1,6 @@
 ---
 name: kraken-video
-description: Use quando o usuário pedir qualquer vídeo — demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo vertical — ou quiser baixar um vídeo de referência.
+description: Use quando o usuário pedir qualquer vídeo — demo de projeto, explicativo, anúncio, corte, legenda, narração, dublagem, vídeo vertical —, uma apresentação para apresentar ao vivo, ou quiser baixar um vídeo de referência.
 ---
 
 # kraken-video — vídeo com HyperFrames, OpenMontage e yt-dlp
@@ -28,6 +28,16 @@ cada e recomende uma.
 - Render final: `npx hyperframes render --quality delivery -o <saida>.mp4`.
   Confira duração e resolução com `ffprobe`.
 - Render cloud (`cloud render`) é pago: pergunte antes.
+- Skills extras do HyperFrames, conforme o pedido:
+  - apresentação/slides ao vivo → `hyperframes:slideshow`;
+  - transições, títulos e overlays prontos (≈450 blocos) → `hyperframes:hyperframes-registry`;
+  - música, efeitos, ícones, logos, voz → `hyperframes:media-use`;
+  - design no Figma → `hyperframes:figma`;
+  - recriar um vídeo existente → `hyperframes:reverse-any-video`;
+  - estilo pronto (explicativo, finanças, ciência) → `hyperframes:style-sampling`;
+  - projeto Remotion → `hyperframes:remotion-to-hyperframes`.
+- Antes de entregar, peça ao agente `kraken-qa-visual` para conferir os PNGs do
+  `snapshot` (texto cortado, sobreposição, contraste).
 
 ## OpenMontage
 
@@ -40,8 +50,10 @@ cada e recomende uma.
 - Saídas ficam em `vendor/openmontage/projects/<id>/` (contrato do OpenMontage).
   No fim, **copie o arquivo final** para a pasta do projeto do usuário e diga o caminho.
 - Pipelines: `animated-explainer`, `screen-demo`, `talking-head`, `clip-factory`,
-  `podcast-repurpose`, `cinematic`, `animation`, `hybrid`, `avatar-spokesperson`,
-  `localization-dub`, `documentary-montage`.
+  `podcast-repurpose`, `cinematic`, `animation`, `character-animation`, `hybrid`,
+  `avatar-spokesperson`, `localization-dub`, `documentary-montage`.
+- Provedor de voz, imagem e vídeo: use os seletores (`tts_selector`,
+  `image_selector`, `video_selector`), que escolhem o disponível mais barato.
 
 ## yt-dlp
 
