@@ -21,6 +21,8 @@ expect "submodule command" "$out" "git submodule update --init --recursive"
 expect "dry-run marker" "$out" "[dry-run]"
 expect "installs superpowers" "$out" "plugin install superpowers@claude-plugins-official"
 expect "local kraken marketplace path with space" "$out" "kraken com espaco"
+expect "remotion uses npm ci (keeps the submodule lockfile untouched)" "$out" "remotion-composer ci"
+expect_not "no npm install in vendor" "$out" "remotion-composer install"
 
 out=$(run_sh --dry-run --sem-pesados)
 expect_not "--sem-pesados skips Paperclip" "$out" "paperclipai"
@@ -45,6 +47,14 @@ expect "missing pnpm is only a note" "$out" "pnpm ausente (opcional"
 expect_not "no corepack attempt (needs admin on Windows)" "$out" "corepack enable"
 [ "$code" -eq 0 ] && pass "missing pnpm does not fail setup" || fail "missing pnpm made exit $code"
 
+pc_empty=$(mktemp -d); pc_done=$(mktemp -d); mkdir -p "$pc_done/instances/default"; echo '{}' > "$pc_done/instances/default/config.json"
+out=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$pc_empty" KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
+expect "paperclip onboard never installs a service" "$out" "onboard --yes --no-install-service"
+expect "paperclip server is stopped after the check" "$out" "parar o servidor"
+out=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$pc_done" KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
+expect "configured paperclip is skipped" "$out" "Paperclip já configurado"
+expect_not "configured paperclip: no onboard" "$out" "onboard"
+
 if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   out2=$(cd "$tmp" && KRAKEN_FAKE_MISSING=pnpm KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
@@ -52,6 +62,11 @@ if command -v pwsh >/dev/null 2>&1; then
   [ "$code" -eq 0 ] && pass "ps1: missing pnpm does not fail" || fail "ps1: missing pnpm exit $code"
   expect "ps1: submodule command" "$out" "git submodule update --init --recursive"
   expect "ps1: 8th step" "$out" "[8/8] Doctor"
+  expect "ps1: remotion uses npm ci" "$out" "remotion-composer ci"
+  out3=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$(cygpath -w "$pc_done" 2>/dev/null || echo "$pc_done")" KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
+  expect "ps1: configured paperclip is skipped" "$out3" "Paperclip já configurado"
+  out3=$(cd "$tmp" && KRAKEN_PAPERCLIP_HOME="$(cygpath -w "$pc_empty" 2>/dev/null || echo "$pc_empty")" KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
+  expect "ps1: onboard --no-install-service" "$out3" "onboard --yes --no-install-service"
   out=$(cd "$tmp" && KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun -SemPesados 2>&1)
   expect_not "ps1: -SemPesados skips Paperclip" "$out" "paperclipai"
   out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=python KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?

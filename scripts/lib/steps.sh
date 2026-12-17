@@ -49,6 +49,14 @@ claude_json() { "$CLAUDE_BIN" "$@" 2>/dev/null || echo '[]'; }
 # json_has_name <json> <field> <value-or-prefix@> : crude matcher without jq.
 json_has() { printf '%s' "$1" | grep -q "\"$2\": *\"$3"; }
 
+# stop_tree <pid>: stops a background process and its children (Windows-aware).
+stop_tree() {
+  wp=""; [ -r "/proc/$1/winpid" ] && wp=$(cat "/proc/$1/winpid")
+  if [ -n "$wp" ] && command -v taskkill >/dev/null 2>&1; then taskkill //PID "$wp" //T //F >/dev/null 2>&1
+  else pkill -TERM -P "$1" 2>/dev/null; kill "$1" 2>/dev/null; fi
+  wait "$1" 2>/dev/null || true
+}
+
 summary() {
   printf '\n== Resumo\n'
   if [ "$KRAKEN_FAILS" -eq 0 ]; then echo "  ✓ Tudo certo."

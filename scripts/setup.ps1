@@ -86,7 +86,7 @@ else {
         if (-not (Test-Path $vpy)) { $vpy = Join-Path $Om '.venv/bin/python' }
         Invoke-Step 'dependências Python (requirements.txt)' $vpy @('-m', 'pip', 'install', '-r', (Join-Path $Om 'requirements.txt')) | Out-Null
         if (-not (Invoke-Step 'Piper TTS gratuito (opcional)' $vpy @('-m', 'pip', 'install', 'piper-tts'))) { Write-Info 'sem Piper: a narração usará provedores na nuvem' }
-        Invoke-Step 'Remotion composer (npm install)' 'npm' @('--prefix', (Join-Path $Om 'remotion-composer'), 'install') | Out-Null
+        Invoke-Step 'Remotion composer (npm ci)' 'npm' @('--prefix', (Join-Path $Om 'remotion-composer'), 'ci') | Out-Null
         $envFile = Join-Path $Om '.env'
         if (Test-Path $envFile) { Write-Ok '.env já existe' }
         elseif ($DryRun) { Write-Host "  [dry-run] copiar .env.example para $envFile" }
@@ -98,7 +98,31 @@ else {
 if ($SemPesados) { Write-Step 6 $N 'Paperclip (pulado: -SemPesados)' }
 else {
     Write-Step 6 $N 'Paperclip'
-    Invoke-Step 'instância local (npx paperclipai onboard --yes)' 'npx' @('--yes', 'paperclipai@latest', 'onboard', '--yes') | Out-Null
+    $pcHome = if ($env:KRAKEN_PAPERCLIP_HOME) { $env:KRAKEN_PAPERCLIP_HOME } else { Join-Path $HOME '.paperclip' }
+    if (Test-Path (Join-Path $pcHome 'instances/default/config.json')) { Write-Ok "Paperclip já configurado ($pcHome)" }
+    elseif ($DryRun) {
+        Write-Host '  [dry-run] npx --yes paperclipai@latest onboard --yes --no-install-service'
+        Write-Host '  [dry-run] esperar o servidor ficar pronto e parar o servidor (o Kraken só o liga quando precisar)'
+    } else {
+        # onboard --yes saves the config and then serves in the foreground: wait
+        # for the ready line, then stop the server we started.
+        $plog = Join-Path ([IO.Path]::GetTempPath()) 'kraken-paperclip-onboard.log'
+        $perr = "$plog.err"
+        $npx = (Get-Command npx).Source
+        $pcArgs = @('--yes', 'paperclipai@latest', 'onboard', '--yes', '--no-install-service')
+        if ($env:KRAKEN_PAPERCLIP_HOME) { $pcArgs += @('--data-dir', "`"$pcHome`"") }
+        $p = Start-Process -FilePath $npx -ArgumentList $pcArgs `
+            -RedirectStandardOutput $plog -RedirectStandardError $perr -NoNewWindow -PassThru
+        $ready = $false
+        for ($i = 0; $i -lt 600 -and -not $p.HasExited; $i++) {
+            $text = (Get-Content $plog, $perr -Raw -ErrorAction SilentlyContinue) -join ''
+            if ($text -match 'startup recovery complete|Server listening') { $ready = $true; break }
+            Start-Sleep -Seconds 1
+        }
+        if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F *> $null }
+        if ($ready) { Write-Ok 'instância local configurada e testada (servidor desligado)' }
+        else { Write-Ko 'Paperclip não ficou pronto' "veja o log: $plog" }
+    }
 }
 
 # 7. HyperFrames

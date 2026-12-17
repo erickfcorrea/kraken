@@ -87,7 +87,7 @@ else
     [ -f "$OM/.venv/Scripts/python.exe" ] && VPY="$OM/.venv/Scripts/python.exe"
     run "dependências Python (requirements.txt)" "$VPY" -m pip install -r "$OM/requirements.txt"
     run "Piper TTS gratuito (opcional)" "$VPY" -m pip install piper-tts || info "sem Piper: a narração usará provedores na nuvem"
-    run "Remotion composer (npm install)" npm --prefix "$OM/remotion-composer" install
+    run "Remotion composer (npm ci)" npm --prefix "$OM/remotion-composer" ci
     if [ -f "$OM/.env" ]; then ok ".env já existe"
     else run ".env criado a partir do exemplo (sem chaves)" cp "$OM/.env.example" "$OM/.env"; fi
   else ko "OpenMontage (sem Python)"; fi
@@ -97,7 +97,27 @@ fi
 if [ "$LIGHT" = 1 ]; then step 6 $N "Paperclip (pulado: --sem-pesados)"
 else
   step 6 $N "Paperclip"
-  run "instância local (npx paperclipai onboard --yes)" npx --yes paperclipai@latest onboard --yes
+  PC_HOME="${KRAKEN_PAPERCLIP_HOME:-$HOME/.paperclip}"
+  if [ -f "$PC_HOME/instances/default/config.json" ]; then ok "Paperclip já configurado ($PC_HOME)"
+  elif [ "$DRY_RUN" = 1 ]; then
+    echo "  [dry-run] npx --yes paperclipai@latest onboard --yes --no-install-service"
+    echo "  [dry-run] esperar o servidor ficar pronto e parar o servidor (o Kraken só o liga quando precisar)"
+  else
+    # onboard --yes saves the config and then serves in the foreground: wait for
+    # the ready line, then stop the server we started.
+    plog="${TMPDIR:-/tmp}/kraken-paperclip-onboard.log"
+    set -- ; [ -n "${KRAKEN_PAPERCLIP_HOME:-}" ] && set -- --data-dir "$PC_HOME"
+    npx --yes paperclipai@latest onboard --yes --no-install-service "$@" >"$plog" 2>&1 &
+    pid=$!; ready=0
+    for _ in $(seq 1 600); do
+      if grep -qE "startup recovery complete|Server listening" "$plog" 2>/dev/null; then ready=1; break; fi
+      kill -0 "$pid" 2>/dev/null || break
+      sleep 1
+    done
+    stop_tree "$pid"
+    if [ "$ready" = 1 ]; then ok "instância local configurada e testada (servidor desligado)"
+    else ko "Paperclip não ficou pronto" "veja o log: $plog"; fi
+  fi
 fi
 
 # 7. HyperFrames CLI ---------------------------------------------------------
