@@ -21,10 +21,12 @@ uma ou várias. O usuário não precisa dizer qual usar.
 - Criar algo (app, site, script, feature), mesmo pequeno, e qualquer bug ou teste
   falhando passam por `kraken-dev` antes de escrever código ou investigar.
 - Revisar código: `kraken-dev`, que despacha o agente `kraken-revisor`.
-- Diagrama, inclusive melhorar um Mermaid/draw.io existente: `kraken-diagramas`.
+- Diagrama, inclusive deixar bonito um Mermaid/draw.io colado na conversa: `kraken-diagramas`
+  (nunca reescreva o Mermaid você mesmo).
+- Baixar vídeo ou áudio de qualquer site (YouTube, live, podcast): `kraken-video` (yt-dlp).
 - Site ou tela nova: `kraken-dev` cuida do código e chama `kraken-design` para a aparência.
 - Sem especialista só: pergunta que se responde sem criar nem mudar nada, ou
-  ajuste óbvio de uma linha que o usuário pediu.
+  ajuste óbvio de uma linha num arquivo de código que o usuário pediu.
 - Antes de gastar com API paga, informe o custo estimado e peça autorização.
 - Ferramenta faltando? Rode o doctor do Kraken e ofereça o setup.
 </KRAKEN>

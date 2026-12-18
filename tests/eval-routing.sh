@@ -35,6 +35,7 @@ while IFS= read -r line; do
   printf '%s %-70s → %s\n' "$mark" "$prompt" "${got:-(nenhuma)}" | tee -a "$OUT/placar.txt"
 done <<'CASES'
 kraken-dev|superpowers:brainstorming :: faz um app de lista de tarefas em React
+kraken-design|design-taste-frontend|ui-ux-pro-max :: minha landing page está com cara de feita por IA, deixa ela com visual profissional
 kraken-video|hyperframes :: quero um vídeo de demonstração de um projeto meu
 NONE :: qual é a capital da França?
 kraken:kraken |kraken-dev :: cria um site para minha padaria e depois um vídeo de lançamento dele
