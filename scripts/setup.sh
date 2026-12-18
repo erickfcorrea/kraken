@@ -66,6 +66,8 @@ if have "$CLAUDE_BIN" || [ -x "$CLAUDE_BIN" ]; then
 superpowers|superpowers-dev|$ROOT/vendor/superpowers
 hyperframes|hyperframes|heygen-com/hyperframes
 diagram-design|diagram-design|cathrynlavery/diagram-design
+taste-skill|taste-skill|$ROOT/vendor/taste-skill
+ui-ux-pro-max|ui-ux-pro-max-skill|$ROOT/vendor/ui-ux-pro-max
 kraken|kraken|$ROOT
 LIST
 else

@@ -16,3 +16,18 @@
 [submodule "vendor/yt-dlp"]
 	path = vendor/yt-dlp
 	url = https://github.com/yt-dlp/yt-dlp
+[submodule "vendor/taste-skill"]
+	path = vendor/taste-skill
+	url = https://github.com/Leonxlnx/taste-skill
+[submodule "vendor/awesome-claude-design"]
+	path = vendor/awesome-claude-design
+	url = https://github.com/VoltAgent/awesome-claude-design
+[submodule "vendor/design-motion-principles"]
+	path = vendor/design-motion-principles
+	url = https://github.com/kylezantos/design-motion-principles
+[submodule "vendor/design-md-chrome"]
+	path = vendor/design-md-chrome
+	url = https://github.com/bergside/design-md-chrome
+[submodule "vendor/ui-ux-pro-max"]
+	path = vendor/ui-ux-pro-max
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill

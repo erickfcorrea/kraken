@@ -10,6 +10,7 @@ uma ou várias. O usuário não precisa dizer qual usar.
 | criar/alterar software, bug, teste, revisão, PR | `kraken-dev` (Superpowers) |
 | vídeo, apresentação ao vivo, corte, legenda, narração, dublagem, baixar vídeo ou áudio | `kraken-video` (HyperFrames, OpenMontage, yt-dlp) |
 | diagrama, arquitetura, fluxo, gráfico editorial | `kraken-diagramas` (diagram-design) |
+| aparência de interface, site, landing page, redesign, animação de UI | `kraken-design` (taste-skill, ui-ux-pro-max) |
 | divulgação, posts, campanha, roteiro | `kraken-marketing` (encadeia vídeo e diagramas) |
 | time de agentes, metas, tarefas recorrentes | `kraken-operacoes` (Paperclip) |
 
@@ -21,6 +22,7 @@ uma ou várias. O usuário não precisa dizer qual usar.
   falhando passam por `kraken-dev` antes de escrever código ou investigar.
 - Revisar código: `kraken-dev`, que despacha o agente `kraken-revisor`.
 - Diagrama, inclusive melhorar um Mermaid/draw.io existente: `kraken-diagramas`.
+- Site ou tela nova: `kraken-dev` cuida do código e chama `kraken-design` para a aparência.
 - Sem especialista só: pergunta que se responde sem criar nem mudar nada, ou
   ajuste óbvio de uma linha que o usuário pediu.
 - Antes de gastar com API paga, informe o custo estimado e peça autorização.

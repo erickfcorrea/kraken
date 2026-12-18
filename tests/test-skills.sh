@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 . "$(dirname "$0")/lib.sh"
-SKILLS="kraken kraken-dev kraken-video kraken-diagramas kraken-marketing kraken-operacoes"
+SKILLS="kraken kraken-dev kraken-video kraken-diagramas kraken-design kraken-marketing kraken-operacoes"
 fm() { awk -v k="$2" 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} NR>1{ if (index($0,k": ")==1){sub(k": ","");print;exit} }' "$1"; }
 for s in $SKILLS; do
   f="plugin/skills/$s/SKILL.md"
@@ -25,8 +25,8 @@ for a in kraken-render kraken-pesquisa; do
   [ -n "$(fm "$f" tools)" ] && pass "$a tools" || fail "$a tools"
 done
 # router table and BOOT.md must name the same specialists
-r=$(grep -oE 'kraken-(dev|video|diagramas|marketing|operacoes)' plugin/skills/kraken/SKILL.md | sort -u | tr '\n' ' ')
-b=$(grep -oE 'kraken-(dev|video|diagramas|marketing|operacoes)' plugin/skills/kraken/BOOT.md | sort -u | tr '\n' ' ')
+r=$(grep -oE 'kraken-(dev|video|diagramas|design|marketing|operacoes)' plugin/skills/kraken/SKILL.md | sort -u | tr '\n' ' ')
+b=$(grep -oE 'kraken-(dev|video|diagramas|design|marketing|operacoes)' plugin/skills/kraken/BOOT.md | sort -u | tr '\n' ' ')
 [ "$r" = "$b" ] && pass "router and BOOT agree" || fail "router ($r) != BOOT ($b)"
 hits=$(grep -rlE 'C:\\\\Users|C:/Users|/Users/[A-Za-z]|/home/[a-z]' plugin || true)
 [ -z "$hits" ] && pass "no absolute user paths in plugin/" || fail "absolute user paths in: $hits"

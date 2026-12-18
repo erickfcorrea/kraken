@@ -67,6 +67,21 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | salvar ou trocar a marca de um cliente | `diagram-design:profile` |
 | checar se o diagram-design está pronto | `diagram-design:doctor` |
 
+## Design de front-end (taste-skill, ui-ux-pro-max e outros)
+
+| O usuário pede | Use |
+|---|---|
+| site, landing page, portfólio ou dashboard com cara profissional | `kraken-design` → `taste-skill:design-taste-frontend` |
+| paleta, par de fontes, estilo e componentes | `ui-ux-pro-max:ui-ux-pro-max` |
+| tokens de design (primitivo → semântico → componente) | `ui-ux-pro-max:design-system` |
+| componentes shadcn/ui e Tailwind | `ui-ux-pro-max:ui-styling` |
+| identidade e voz da marca | `ui-ux-pro-max:brand` |
+| banner para redes, anúncio ou hero | `ui-ux-pro-max:banner-design` |
+| textos da página (títulos, chamadas) | `taste-skill:taste-copywriting` |
+| começar de um design system pronto | `kraken-design` → `awesome-claude-design` (68 `DESIGN.md`) |
+| copiar o estilo de um site que o usuário gosta | `kraken-design` → extensão `design-md-chrome` |
+| animação, transição, easing; revisar animações | `kraken-design` → `design-motion-principles` |
+
 ## Operações (Paperclip)
 
 | O usuário pede | Use |
@@ -87,7 +102,8 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 
 | O usuário pede | Plano |
 |---|---|
-| "faz um app/site e um vídeo de lançamento" | `kraken-dev` → `kraken-video` (HyperFrames) |
+| "faz um app/site e um vídeo de lançamento" | `kraken-dev` + `kraken-design` → `kraken-video` (HyperFrames) |
+| "deixa meu site bonito / com cara profissional" | `kraken-design` → `kraken-qa-visual` |
 | "faz um vídeo do meu projeto" | `kraken-pesquisa` (lê o projeto) → `kraken-video` → `kraken-qa-visual` |
 | "documenta a arquitetura" | `kraken-diagramas` → README do projeto |
 | "divulga meu projeto" | `kraken-marketing` → `kraken-diagramas` + `kraken-video` → `kraken-redator` |
@@ -103,7 +119,7 @@ de skills da sessão.
 
 | O usuário pede | Complemento |
 |---|---|
-| visual caprichado de interface | `frontend-design:frontend-design` |
+| visual caprichado de interface (além do `kraken-design`) | `frontend-design:frontend-design` |
 | abrir a página e conferir se funciona | `browser-automation`, `run` ou `claude-in-chrome` |
 | publicar na Vercel | skills `vercel:*` (ex.: `vercel:deploy`) |
 | documento Word, planilha, apresentação PowerPoint, PDF | skills `docx`, `xlsx`, `pptx`, `pdf` |

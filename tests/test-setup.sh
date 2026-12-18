@@ -33,8 +33,8 @@ expect "missing python reported" "$out" "✗ python"
 expect "later steps still run" "$out" "[8/8] Doctor"
 [ "$code" -ge 1 ] && pass "exit code counts failures ($code)" || fail "exit code should be >=1, got $code"
 
-out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
-      KRAKEN_FAKE_PLUGINS="superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
+out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design taste-skill ui-ux-pro-max-skill kraken" \
+      KRAKEN_FAKE_PLUGINS="superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design taste-skill@taste-skill ui-ux-pro-max@ui-ux-pro-max-skill kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" bash scripts/setup.sh --dry-run 2>&1)
 expect_not "idempotent: no marketplace add" "$out" "marketplace add"
 expect_not "idempotent: no plugin install" "$out" "plugin install"
@@ -78,8 +78,8 @@ if command -v pwsh >/dev/null 2>&1; then
   out=$(cd "$tmp" && KRAKEN_FAKE_MISSING=python KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1); code=$?
   expect "ps1: missing python reported" "$out" "✗ python"
   [ "$code" -ge 1 ] && pass "ps1 exit code ($code)" || fail "ps1 exit code should be >=1"
-  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design kraken" \
-      KRAKEN_FAKE_PLUGINS="superpowers@x hyperframes@hyperframes diagram-design@diagram-design kraken@kraken" \
+  out=$(cd "$tmp" && KRAKEN_FAKE_MARKETPLACES="superpowers-dev hyperframes diagram-design taste-skill ui-ux-pro-max-skill kraken" \
+      KRAKEN_FAKE_PLUGINS="superpowers@x hyperframes@hyperframes diagram-design@diagram-design taste-skill@taste-skill ui-ux-pro-max@ui-ux-pro-max-skill kraken@kraken" \
       KRAKEN_CLAUDE_BIN="$FAKE" pwsh -NoProfile -File scripts/setup.ps1 -DryRun 2>&1)
   expect_not "ps1 idempotent" "$out" "plugin install"
 else

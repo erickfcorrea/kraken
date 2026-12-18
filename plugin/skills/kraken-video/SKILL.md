@@ -39,6 +39,29 @@ cada e recomende uma.
 - Antes de entregar, peça ao agente `kraken-qa-visual` para conferir os PNGs do
   `snapshot` (texto cortado, sobreposição, contraste).
 
+## Qualidade (obrigatório em todo vídeo com mais de 15 s)
+
+Pular estas etapas deixa o vídeo com cara de slide: lento, travado, cortes secos.
+
+1. **História antes do código.** Leia `references/story.md` da skill `hyperframes:hyperframes`
+   e o arquivo do tipo (`references/types/vertical.md` para Reels/TikTok,
+   `launch.md` para lançamento). Escreva o roteiro com tempos, cena por cena.
+2. **SPEC.md com números** (`references/spec.md`): duração de cada cena, eases, tamanhos de
+   fonte. Nada de "animação bonita" sem número.
+3. **Movimento** (`references/motion.md`): nenhum quadro parado por mais de ~1,5 s; câmera
+   sempre se movendo (push-in, pan, parallax); transições do `hyperframes:hyperframes-registry`
+   em vez de corte seco; textos entram com easing, não aparecem do nada.
+4. **Ritmo de rede social:** gancho nos 2 primeiros segundos; cena nova a cada 2–4 s;
+   legendas palavra a palavra (`references/captions.md`), não frase inteira.
+5. **Gravação de tela real:** grave com `asciinema`-like (PTY privado) ou vídeo do navegador;
+   acelere só os trechos de espera com rampa de velocidade, nunca o vídeo inteiro de uma vez;
+   dê zoom no que importa. Nunca use teclado ou tela do usuário para gravar sem combinar.
+6. **Voz:** prefira voz natural (HeyGen Voice Turbo do plano gratuito, se houver saldo, ou a
+   voz do próprio usuário). Voz local (Kokoro) só como último recurso — avise que soa robótica.
+7. **Revisão** (`references/review.md`): `npx hyperframes snapshot --review`, escreva
+   `REVIEW.md` e passe os quadros ao agente `kraken-qa-visual` antes de renderizar.
+8. **Privacidade:** confira nos quadros nomes de arquivos, caminhos, e-mails e abas do usuário.
+
 ## OpenMontage
 
 - Trabalha **dentro da pasta dele**: `${KRAKEN_HOME}/vendor/openmontage`. Leia

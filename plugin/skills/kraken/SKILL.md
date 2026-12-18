@@ -47,6 +47,7 @@ Kraken em perguntas rápidas só porque a palavra "vídeo" ou "diagrama" aparece
 | criar ou alterar software, bug, teste, refatoração, revisão, PR, deploy | `kraken-dev` | Superpowers |
 | vídeo de qualquer tipo: demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo de referência | `kraken-video` | HyperFrames, OpenMontage, yt-dlp |
 | diagrama, arquitetura, fluxograma, sequência, ER, timeline, gráfico editorial | `kraken-diagramas` | diagram-design |
+| interface, site, landing page, dashboard, redesign, identidade visual, animação de UI | `kraken-design` | taste-skill, ui-ux-pro-max, awesome-claude-design, design-motion-principles, design-md-chrome |
 | roteiro, post, campanha, lançamento, divulgar um projeto, conteúdo para redes | `kraken-marketing` | encadeia `kraken-video` e `kraken-diagramas` |
 | apresentação para apresentar ao vivo | `kraken-video` | HyperFrames (`hyperframes:slideshow`) |
 | montar time de agentes, metas de empresa, tarefas recorrentes, orçamento de agentes | `kraken-operacoes` | Paperclip |

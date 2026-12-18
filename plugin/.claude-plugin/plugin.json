@@ -1,7 +1,7 @@
 {
   "name": "kraken",
   "description": "One plugin, many tentacles: routes each request to a specialist (dev, video, diagrams, marketing, operations) built on Superpowers, HyperFrames, OpenMontage, Paperclip, diagram-design and yt-dlp.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Kraken contributors",
     "url": "https://github.com/erickfcorrea/kraken"
