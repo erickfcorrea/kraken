@@ -31,8 +31,8 @@ jobs:
         # The Claude CLI needs a login, so plugin steps use the test stub.
         env:
           KRAKEN_CLAUDE_BIN: ${{ github.workspace }}/tests/fixtures/fake-claude
-          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design kraken
-          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken
+          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design taste-skill ui-ux-pro-max-skill kraken
+          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design taste-skill@taste-skill ui-ux-pro-max@ui-ux-pro-max-skill kraken@kraken
         run: bash scripts/setup.sh
       - name: Paperclip server was stopped after onboarding
         run: |
@@ -41,8 +41,8 @@ jobs:
       - name: Second run is idempotent
         env:
           KRAKEN_CLAUDE_BIN: ${{ github.workspace }}/tests/fixtures/fake-claude
-          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design kraken
-          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design kraken@kraken
+          KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design taste-skill ui-ux-pro-max-skill kraken
+          KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design taste-skill@taste-skill ui-ux-pro-max@ui-ux-pro-max-skill kraken@kraken
         run: |
           bash scripts/setup.sh | tee second.txt
           grep -q "Paperclip já configurado" second.txt

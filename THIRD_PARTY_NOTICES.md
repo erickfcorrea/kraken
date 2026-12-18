@@ -19,6 +19,11 @@ MIT license text beside it in `plugin/hooks/LICENSE.run-hook.txt`.
 | HyperFrames | Copyright 2026 HeyGen, Inc. | Apache-2.0 | https://github.com/heygen-com/hyperframes | [LICENSE](https://github.com/heygen-com/hyperframes/blob/main/LICENSE) |
 | OpenMontage | OpenMontage contributors | AGPL-3.0 | https://github.com/OpenMontageInc/OpenMontage | [LICENSE](https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE) |
 | Paperclip | Copyright (c) 2025 Paperclip AI | MIT | https://github.com/paperclipai/paperclip | [LICENSE](https://github.com/paperclipai/paperclip/blob/master/LICENSE) |
+| taste-skill | Copyright (c) 2026 Leonxlnx | MIT | https://github.com/Leonxlnx/taste-skill | [LICENSE](https://github.com/Leonxlnx/taste-skill/blob/main/LICENSE) |
+| ui-ux-pro-max | Copyright (c) 2024 Next Level Builder | MIT | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | [LICENSE](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE) |
+| awesome-claude-design | Copyright (c) 2026 VoltAgent | MIT | https://github.com/VoltAgent/awesome-claude-design | [LICENSE](https://github.com/VoltAgent/awesome-claude-design/blob/main/LICENSE) |
+| design-motion-principles | Copyright (c) 2026 Kyle Zantos | MIT | https://github.com/kylezantos/design-motion-principles | [LICENSE](https://github.com/kylezantos/design-motion-principles/blob/main/LICENSE) |
+| design-md-chrome | Copyright (c) 2026 Bergside | MIT | https://github.com/bergside/design-md-chrome | [LICENSE](https://github.com/bergside/design-md-chrome/blob/main/LICENSE) |
 | diagram-design | Copyright (c) 2025 Cathryn Lavery | MIT | https://github.com/cathrynlavery/diagram-design | [LICENSE](https://github.com/cathrynlavery/diagram-design/blob/main/LICENSE) |
 | yt-dlp | Public domain | Unlicense | https://github.com/yt-dlp/yt-dlp | [LICENSE](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) |
 

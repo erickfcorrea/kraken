@@ -55,6 +55,7 @@ Decida primeiro, para não gastar o fluxo inteiro em algo pequeno:
 
 Se o usuário quiser mostrar o que foi feito, ofereça (sem fazer sozinho):
 - diagrama de arquitetura → `kraken-diagramas`;
+- aparência de site, tela ou dashboard (layout, cor, tipografia, animação) → `kraken-design`, antes de escrever o CSS;
 - vídeo de demonstração → `kraken-video`;
 - posts de divulgação → `kraken-marketing`.
 

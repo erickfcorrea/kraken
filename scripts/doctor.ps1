@@ -18,13 +18,13 @@ $kh = if ($env:KRAKEN_HOME) { $env:KRAKEN_HOME } else { [Environment]::GetEnviro
 if ($kh) { Write-Ok "KRAKEN_HOME=$kh" } else { Write-Ko 'KRAKEN_HOME não definido' 'rode o setup e abra um terminal novo' }
 
 Write-Step 2 6 'Submodules'
-foreach ($s in 'superpowers', 'hyperframes', 'openmontage', 'paperclip', 'diagram-design', 'yt-dlp') {
+foreach ($s in 'superpowers', 'hyperframes', 'openmontage', 'paperclip', 'diagram-design', 'yt-dlp', 'taste-skill', 'ui-ux-pro-max', 'awesome-claude-design', 'design-motion-principles', 'design-md-chrome') {
     if (Test-Path (Join-Path $Root "vendor/$s/.git")) { Write-Ok "submodule $s" } else { Write-Ko "submodule $s" 'git submodule update --init --recursive' }
 }
 
 Write-Step 3 6 'Plugins do Claude Code'
 $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
-foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'kraken') {
+foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'taste-skill', 'ui-ux-pro-max', 'kraken') {
     if ($plugs | Where-Object { $_.id -like "$p@*" }) { Write-Ok "plugin $p" } else { Write-Ko "plugin $p" 'rode o setup (etapa 3)' }
 }
 # Plugins known to override the Kraken/Superpowers flow (a note, not a failure).

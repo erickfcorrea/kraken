@@ -54,6 +54,8 @@ if (Test-ClaudeAvailable) {
         @('superpowers', 'superpowers-dev', (Join-Path $Root 'vendor/superpowers')),
         @('hyperframes', 'hyperframes', 'heygen-com/hyperframes'),
         @('diagram-design', 'diagram-design', 'cathrynlavery/diagram-design'),
+        @('taste-skill', 'taste-skill', (Join-Path $Root 'vendor/taste-skill')),
+        @('ui-ux-pro-max', 'ui-ux-pro-max-skill', (Join-Path $Root 'vendor/ui-ux-pro-max')),
         @('kraken', 'kraken', $Root)
     )
     foreach ($w in $wanted) {

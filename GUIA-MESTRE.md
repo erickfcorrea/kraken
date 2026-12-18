@@ -25,6 +25,7 @@ Cada ferramenta tem um especialista (skill) no plugin:
 - `kraken-dev` → Superpowers
 - `kraken-video` → HyperFrames, OpenMontage, yt-dlp (e o subagente `kraken-render`)
 - `kraken-diagramas` → diagram-design
+- `kraken-design` → taste-skill, ui-ux-pro-max, awesome-claude-design, design-motion-principles, design-md-chrome
 - `kraken-marketing` → coordena vídeo e diagramas
 - `kraken-operacoes` → Paperclip
 

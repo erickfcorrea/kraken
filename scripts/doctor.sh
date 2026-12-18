@@ -15,13 +15,13 @@ if have ffmpeg; then ok "ffmpeg"; else ko "ffmpeg" "Windows: winget install Gyan
 if [ -n "${KRAKEN_HOME:-}" ]; then ok "KRAKEN_HOME=$KRAKEN_HOME"; else ko "KRAKEN_HOME não definido" "rode o setup e abra um terminal novo"; fi
 
 step 2 6 "Submodules"
-for s in superpowers hyperframes openmontage paperclip diagram-design yt-dlp; do
+for s in superpowers hyperframes openmontage paperclip diagram-design yt-dlp taste-skill ui-ux-pro-max awesome-claude-design design-motion-principles design-md-chrome; do
   if [ -e "vendor/$s/.git" ]; then ok "submodule $s"; else ko "submodule $s" "git submodule update --init --recursive"; fi
 done
 
 step 3 6 "Plugins do Claude Code"
 PLUGS=$(claude_json plugin list --json)
-for p in superpowers hyperframes diagram-design kraken; do
+for p in superpowers hyperframes diagram-design taste-skill ui-ux-pro-max kraken; do
   if json_has "$PLUGS" id "$p@"; then ok "plugin $p"; else ko "plugin $p" "rode o setup (etapa 3)"; fi
 done
 # Plugins known to override the Kraken/Superpowers flow (a note, not a failure).
