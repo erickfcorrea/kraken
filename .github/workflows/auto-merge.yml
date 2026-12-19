@@ -59,4 +59,8 @@ jobs:
                    --body "Automatic promotion: CI passed on homo at $sha (run ${{ github.event.workflow_run.html_url }})." \
                  | grep -oE '[0-9]+$')
           fi
-          gh pr merge "$pr" --merge --delete-branch
+          gh pr merge "$pr" --merge
+          # Clean up earlier promotion branches (deleting this one now would race its CI start).
+          for b in $(gh api "repos/$GH_REPO/git/matching-refs/heads/promote/" --jq '.[].ref' | grep -v "refs/heads/$branch$"); do
+            gh api -X DELETE "repos/$GH_REPO/git/$b" >/dev/null || true
+          done
