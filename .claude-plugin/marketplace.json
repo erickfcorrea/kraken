@@ -12,7 +12,7 @@
       "name": "kraken",
       "source": "./plugin",
       "description": "Routes each request to the right specialist: dev, video, diagrams, marketing or operations.",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "license": "MIT",
       "homepage": "https://github.com/erickfcorrea/kraken"
     }
