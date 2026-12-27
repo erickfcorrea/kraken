@@ -56,4 +56,13 @@ name="Eri""ck"; hits=$(git grep -l -w "$name" -- ':!vendor' || true)
 assert_contains plugin/hooks/LICENSE.run-hook.txt "Permission is hereby granted"
 assert_contains plugin/hooks/LICENSE.run-hook.txt "Copyright (c) 2025 Jesse Vincent"
 assert_contains THIRD_PARTY_NOTICES.md "plugin/hooks/LICENSE.run-hook.txt"
+# every plugin the setup installs is also updated, on both systems
+for p in superpowers hyperframes diagram-design taste-skill ui-ux-pro-max kraken; do
+  grep -qE "^for p in .*\b$p\b" scripts/update.sh && pass "update.sh updates $p" || fail "update.sh skips $p"
+  grep -qE "^foreach .*'$p'" scripts/update.ps1 && pass "update.ps1 updates $p" || fail "update.ps1 skips $p"
+done
+# Superpowers' plan execution already ends with a whole-branch review
+assert_contains plugin/skills/kraken-dev/SKILL.md "não peça outra"
+assert_contains scripts/setup.sh "umask 022; exec npx"
+
 finish

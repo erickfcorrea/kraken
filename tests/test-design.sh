@@ -18,6 +18,8 @@ assert_file "$D"
 grep -q '^name: kraken-design$' "$D" && pass "design name" || fail "design name"
 grep -q '^description: Use quando' "$D" && pass "design description" || fail "design description"
 for w in design-taste-frontend ui-ux-pro-max design-motion-principles awesome-claude-design design-md-chrome DESIGN.md kraken-qa-visual; do assert_contains "$D" "$w"; done
+for w in "Portão" "style.mjs" "search.py" "--design-system" "look.mjs" "8 seções" "não substitua pelo seu gosto" "Padrão de impacto" "Three.js" "ScrollTrigger" "--motion 9"; do assert_contains "$D" "$w"; done
+for f in vendor/taste-skill/skills/taste-skill/scripts/style.mjs vendor/taste-skill/skills/taste-skill/scripts/look.mjs vendor/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py; do assert_file "$f"; done
 for f in plugin/skills/kraken/SKILL.md plugin/skills/kraken/BOOT.md plugin/skills/kraken/CATALOGO.md plugin/skills/kraken-dev/SKILL.md GUIA-MESTRE.md; do assert_contains "$f" "kraken-design"; done
 CAT=plugin/skills/kraken/CATALOGO.md
 assert_contains "$CAT" "taste-skill:design-taste-frontend"

@@ -116,7 +116,9 @@ else
     # the ready line, then stop the server we started.
     plog="${TMPDIR:-/tmp}/kraken-paperclip-onboard.log"
     set -- ; [ -n "${KRAKEN_PAPERCLIP_HOME:-}" ] && set -- --data-dir "$PC_HOME"
-    npx --yes paperclipai@latest onboard --yes --no-install-service "$@" >"$plog" 2>&1 &
+    # Paperclip refuses its own files when the group can write to them, which is
+    # what the umask 002 of Kali, Debian and Ubuntu desktops produces.
+    (umask 022; exec npx --yes paperclipai@latest onboard --yes --no-install-service "$@") >"$plog" 2>&1 &
     pid=$!; ready=0
     for _ in $(seq 1 600); do
       if grep -qE "startup recovery complete|Server listening" "$plog" 2>/dev/null; then ready=1; break; fi

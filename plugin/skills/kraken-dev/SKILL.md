@@ -32,8 +32,12 @@ Decida primeiro, para não gastar o fluxo inteiro em algo pequeno:
    aqui mesmo, revisão no fim). O usuário escolhe.
 5. Em todo código: `superpowers:test-driven-development`.
 6. Antes de dizer "pronto": `superpowers:verification-before-completion`.
-7. Revisão: `superpowers:requesting-code-review`, despachando o agente
-   `kraken-revisor`. Ao receber feedback: `superpowers:receiving-code-review`.
+7. Revisão: as duas formas de execução da etapa 4 já terminam com uma revisão da
+   branch inteira. Siga essa e **não peça outra** (dobra o custo sem achar mais nada).
+   Sem plano, ou quando o usuário pedir uma revisão avulsa:
+   `superpowers:requesting-code-review`, despachando o agente `kraken-revisor` com o
+   modelo `code-reviewer.md` dessa skill preenchido. Ao receber feedback:
+   `superpowers:receiving-code-review`.
 8. Integração: `superpowers:finishing-a-development-branch`.
 
 ## Bug, teste falhando, comportamento estranho
