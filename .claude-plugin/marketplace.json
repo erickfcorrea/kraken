@@ -5,14 +5,14 @@
     "url": "https://github.com/erickfcorrea/kraken"
   },
   "metadata": {
-    "description": "Kraken marketplace: the kraken plugin, a router, six specialists and six teams of agents (one agent per skill)."
+    "description": "Kraken marketplace: the kraken plugin, a router, six specialists and a crew of 12 jobs led by one Director."
   },
   "plugins": [
     {
       "name": "kraken",
       "source": "./plugin",
-      "description": "Routes each request to the right specialist or agent team: dev, design, video, diagrams, marketing, strategy, research, funnel or operations.",
-      "version": "0.3.0",
+      "description": "Routes each request to the right specialist or to a crew of 12 jobs, from the spy to sales, led by one Director.",
+      "version": "0.4.0",
       "license": "MIT",
       "homepage": "https://github.com/erickfcorrea/kraken"
     }

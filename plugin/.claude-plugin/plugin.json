@@ -1,7 +1,7 @@
 {
   "name": "kraken",
-  "description": "One plugin, many tentacles: routes each request to a specialist (dev, design, video, diagrams, marketing, operations) or to one of 38 agents, one per skill, built on Superpowers, HyperFrames, OpenMontage, Paperclip, diagram-design, yt-dlp, marketingskills, Impeccable, Archify and more.",
-  "version": "0.3.0",
+  "description": "One plugin, many tentacles: routes each request to a specialist (dev, design, video, diagrams, marketing, operations) or to a crew of 12 jobs led by one Director (44 agents that hand work to each other), built on Superpowers, HyperFrames, OpenMontage, Paperclip, diagram-design, yt-dlp, marketingskills, Impeccable, Archify and more.",
+  "version": "0.4.0",
   "author": {
     "name": "Kraken contributors",
     "url": "https://github.com/erickfcorrea/kraken"
