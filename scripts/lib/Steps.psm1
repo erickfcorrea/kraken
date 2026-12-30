@@ -64,6 +64,33 @@ function Invoke-ClaudeStep([string]$Desc, [string[]]$Arguments) {
     Write-Ko $Desc "veja o log: $script:Log"; return $false
 }
 
+# Test-ClaudeOk: the command exists and opens (npm 12 can leave it without its binary). Says why when not.
+function Test-ClaudeOk {
+    if (-not (Test-ClaudeAvailable)) { Write-Ko 'claude CLI não encontrado' 'instale o Claude Code: https://claude.com/claude-code'; return $false }
+    Invoke-Claude @('--version') *> $null
+    if ($LASTEXITCODE -eq 0) { return $true }
+    Write-Ko 'claude CLI instalado, mas não abre' 'instalou por npm? rode: node "$(npm root -g)/@anthropic-ai/claude-code/install.cjs" · ou reinstale: https://claude.com/claude-code'
+    return $false
+}
+
+# Install-Venv: a venv is good only if its pip runs; one left halfway or orphaned by a Python upgrade is rebuilt.
+function Install-Venv([string]$Desc, [string]$Python, [string]$Dir) {
+    if (Test-Path $Dir) {
+        if ($script:DryRun) { return $true }
+        $exe = Join-Path $Dir 'Scripts/python.exe'
+        if (-not (Test-Path $exe)) { $exe = Join-Path $Dir 'bin/python' }
+        if (Test-Path $exe) {
+            & $exe -m pip --version *> $null
+            if ($LASTEXITCODE -eq 0) { return $true }
+        }
+        Write-Info "${Desc}: a cópia anterior não funciona, criando de novo"
+        Remove-Item -Recurse -Force $Dir
+    }
+    if (Invoke-Step $Desc $Python @('-m', 'venv', $Dir)) { return $true }
+    if (Test-Path $Dir) { Remove-Item -Recurse -Force $Dir }
+    return $false
+}
+
 function Get-PythonBin {
     foreach ($p in 'python3', 'python', 'py') {
         if (Test-Tool $p) {

@@ -12,13 +12,15 @@ uma empresa: organograma, metas, tarefas, orçamento e histórico. Aqui o Claude
 ## Primeira vez
 
 1. Confira Node ≥ 24.11 (`node -v`).
-2. `npx paperclipai onboard --yes` cria a instância local (o setup completo do
+2. `npx paperclipai@latest onboard --yes` cria a instância local (o setup completo do
    Kraken já faz isso; rode de novo só se o doctor indicar falha).
-3. `npx paperclipai doctor` para conferir.
+3. `npx paperclipai@latest doctor` para conferir.
+4. No Linux, o servidor parou com "init script exited with code 127"? O npm 12 pulou um script do banco
+   de dados. Rode o setup do Kraken de novo: ele conserta. Use sempre `@latest`, que é a cópia preparada pelo setup.
 
 ## Ligar e abrir o painel
 
-- `npx paperclipai run` inicia o servidor. Rode em segundo plano e mostre ao
+- `npx paperclipai@latest run` inicia o servidor. Rode em segundo plano e mostre ao
   usuário a URL do painel que o comando imprimir.
 - O servidor só fica ligado enquanto for necessário. Para desligar, pare o
   processo que você iniciou (pelo id dele).
@@ -29,12 +31,12 @@ uma empresa: organograma, metas, tarefas, orçamento e histórico. Aqui o Claude
 2. Proponha o time (cargos, responsabilidades, modelo/harness de cada um e
    orçamento mensal). Aprovação do usuário.
 3. Crie empresa, agentes, metas e tarefas pelo painel ou pela CLI
-   (`npx paperclipai --help` lista os comandos; `company import`/`company export`
-   para modelos prontos). Use sempre `npx paperclipai` para argumentos com texto
+   (`npx paperclipai@latest --help` lista os comandos; `company import`/`company export`
+   para modelos prontos). Use sempre `npx paperclipai@latest` para argumentos com texto
    livre (é a forma segura recomendada pelo projeto).
 4. Os agentes contratados podem ser instâncias do Claude Code. Para dar a um
    deles as skills internas do Paperclip:
-   `npx paperclipai agent local-cli <agente> --company-id <id>`.
+   `npx paperclipai@latest agent local-cli <agente> --company-id <id>`.
    Essas skills (`paperclip*`) são para os agentes contratados, não para esta conversa.
 
 ## Plano do Superpowers → tarefas do time

@@ -15,7 +15,7 @@ done
 assert_contains plugin/skills/kraken/SKILL.md "perguntas rápidas"
 for w in HyperFrames OpenMontage yt-dlp kraken-render custo; do assert_contains plugin/skills/kraken-video/SKILL.md "$w"; done
 for w in brainstorming writing-plans test-driven-development systematic-debugging verification-before-completion; do assert_contains plugin/skills/kraken-dev/SKILL.md "$w"; done
-for w in "paperclipai onboard" "paperclipai run" "local-cli"; do assert_contains plugin/skills/kraken-operacoes/SKILL.md "$w"; done
+for w in "paperclipai@latest onboard" "paperclipai@latest run" "local-cli"; do assert_contains plugin/skills/kraken-operacoes/SKILL.md "$w"; done
 assert_contains plugin/skills/kraken-diagramas/SKILL.md "diagram-design"
 for w in kraken-video kraken-diagramas; do assert_contains plugin/skills/kraken-marketing/SKILL.md "$w"; done
 for a in kraken-render kraken-pesquisa; do

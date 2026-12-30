@@ -34,7 +34,7 @@ B=plugin/skills/kraken/BOOT.md
 assert_contains "$B" "todo pedido"
 assert_contains "$B" "Plano:"
 n=$(wc -l < "$B"); [ "$n" -le 40 ] && pass "BOOT.md $n lines" || fail "BOOT.md too long ($n)"
-out=$(sh plugin/hooks/session-start); printf '%s' "$out" | python -c 'import json,sys; json.load(sys.stdin)' && pass "hook JSON still valid" || fail "hook JSON invalid"
+out=$(sh plugin/hooks/session-start); printf '%s' "$out" | "$(. scripts/lib/steps.sh; python_bin)" -c 'import json,sys; json.load(sys.stdin)' && pass "hook JSON still valid" || fail "hook JSON invalid"
 
 # specialists point at the tools they were missing
 assert_contains plugin/skills/kraken-video/SKILL.md "hyperframes:slideshow"

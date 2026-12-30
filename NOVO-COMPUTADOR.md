@@ -39,6 +39,15 @@ Não pule a verificação.
 Para ver antes o que será feito: `-DryRun` (Windows) ou `--dry-run`.
 Máquina fraca ou sem espaço: `-SemPesados` / `--sem-pesados` (pula OpenMontage e Paperclip).
 
+**No Kali**, instale tudo de uma vez antes (o Node do próprio Kali serve):
+
+```bash
+sudo apt update && sudo apt install -y git nodejs npm python3 python3-venv ffmpeg unzip chromium whisper.cpp
+```
+
+Rode o setup com o seu usuário, **sem `sudo`**. Se o Claude Code veio pelo `npm` e não abre, o setup mostra
+o comando que conserta: o npm 12 do Kali pula scripts de instalação.
+
 Se o clone foi feito sem `--recurse-submodules`, não tem problema: a etapa 2 do
 setup baixa os submodules.
 
@@ -52,6 +61,8 @@ O setup termina com um resumo. Para cada linha com ✗:
 | node ≥ 24.11 | Windows: `winget install OpenJS.NodeJS` · macOS: `brew install node` · Linux: [nodejs.org](https://nodejs.org/) |
 | python ≥ 3.10 | Windows: `winget install Python.Python.3.12` · macOS: `brew install python` · Linux: `sudo apt install python3 python3-venv` |
 | ffmpeg | Windows: `winget install Gyan.FFmpeg` · macOS: `brew install ffmpeg` · Linux: `sudo apt install ffmpeg` |
+| npm | Linux: `sudo apt install npm` (no Kali e no Debian é separado do Node) |
+| unzip, bibliotecas do Chrome | Linux: `sudo apt install unzip chromium` |
 | claude CLI | Reinstale o Claude Code e abra um terminal novo |
 | plugin X | Rode o setup de novo; persistindo, mostre o log indicado no resumo |
 
@@ -88,7 +99,7 @@ Faça um teste pequeno e barato de cada um (sem API paga):
 | `kraken-dev` | Confirmar que a skill `superpowers:brainstorming` aparece na lista de skills |
 | `kraken-video` | `npx hyperframes init teste-do-kraken --skip-skills --skill=hyperframes` numa pasta temporária e `npx hyperframes check --json` |
 | `kraken-diagramas` | Confirmar que a skill `diagram-design:diagram-design` aparece na lista de skills |
-| `kraken-operacoes` | `npx paperclipai doctor` |
+| `kraken-operacoes` | `npx paperclipai@latest doctor` |
 | yt-dlp | `.tools-venv/Scripts/python.exe -m yt_dlp --version` (Windows) ou `.tools-venv/bin/python -m yt_dlp --version` |
 
 Apague as pastas temporárias de teste ao terminar.

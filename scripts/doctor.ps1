@@ -23,9 +23,12 @@ foreach ($s in 'superpowers', 'hyperframes', 'openmontage', 'paperclip', 'diagra
 }
 
 Write-Step 3 6 'Plugins do Claude Code'
-$plugs = Get-ClaudeJson @('plugin', 'list', '--json')
-foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'taste-skill', 'ui-ux-pro-max', 'kraken') {
-    if ($plugs | Where-Object { $_.id -like "$p@*" }) { Write-Ok "plugin $p" } else { Write-Ko "plugin $p" 'rode o setup (etapa 3)' }
+$plugs = @()
+if (Test-ClaudeOk) {
+    $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
+    foreach ($p in 'superpowers', 'hyperframes', 'diagram-design', 'taste-skill', 'ui-ux-pro-max', 'kraken') {
+        if ($plugs | Where-Object { $_.id -like "$p@*" }) { Write-Ok "plugin $p" } else { Write-Ko "plugin $p" 'rode o setup (etapa 3)' }
+    }
 }
 # Plugins known to override the Kraken/Superpowers flow (a note, not a failure).
 $vercel = $plugs | Where-Object { $_.id -like 'vercel@*' } | Select-Object -First 1
