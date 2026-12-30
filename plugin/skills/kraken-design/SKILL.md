@@ -63,6 +63,10 @@ O usuário quer sites que impressionam. Todo site, landing page ou tela de marke
 
 - Rode `node "${KRAKEN_HOME}/vendor/taste-skill/skills/taste-skill/scripts/look.mjs" index.html --kind <tipo> --full`
   e corrija o que ele apontar. Confira 390 px e 1440 px.
+- Crítica: chame o agente `kraken:kraken-impeccable` (ou siga `plugin/skills/impeccable/reference/critique.md`) sobre as
+  capturas e corrija o que ficar fraco. Vale também para post, capa e quadro de vídeo. O programa
+  `scripts/impeccable` baixa um executável do GitHub na primeira vez: peça autorização antes; sem ele,
+  use os guias em `reference/`.
 - Passe as capturas ao agente `kraken-qa-visual`.
 - Na resposta final, liste os comandos das etapas 1, 2 e 3 e o resultado de cada um.
   Sem essa lista, o trabalho não está pronto.

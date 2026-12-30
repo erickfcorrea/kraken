@@ -2,16 +2,30 @@
 
 Kraken's own files are licensed under the MIT License (see [LICENSE](LICENSE)).
 
-Kraken **references** six open source projects as **git submodules** under
+Kraken **references** most open source projects as **git submodules** under
 `vendor/`. Kraken does not copy, modify or redistribute their source code inside
 its own files: a submodule is a pointer to a specific commit of the original
 repository, which you download from its original home when you clone with
 `--recurse-submodules`. Each project stays under its own license, and its full
 license text ships inside its own folder (`vendor/<name>/LICENSE`).
 
-The single exception is `plugin/hooks/run-hook.cmd`, copied from Superpowers
+Besides the bundled skills below, the exception is `plugin/hooks/run-hook.cmd`, copied from Superpowers
 under the MIT License, with its attribution kept in the file and the full
 MIT license text beside it in `plugin/hooks/LICENSE.run-hook.txt`.
+
+The skills below are **copied** into `plugin/skills/`, with their license and notice files in each
+folder. The commit is noted at the top of each `SKILL.md`, and `plugin/skills/kraken/EMBUTIDAS.md` lists
+every file's origin. Changes made: the frontmatter (`name`, `disable-model-invocation`), links that pointed
+outside the skill folder, and the removal of hooks, tests, evaluations and sample media.
+
+| Bundled | Copyright | License | Repository |
+|---|---|---|---|
+| impeccable | Copyright 2025 Paul Bakaus | Apache-2.0 | https://github.com/pbakaus/impeccable |
+| archify, archify-pr | Copyright (c) 2026 tt-a1i (Archify); Copyright (c) 2025 Cocoon AI | Apache-2.0 | https://github.com/tt-a1i/archify |
+| graphify | Graphify Labs | Apache-2.0 | https://github.com/Graphify-Labs/graphify |
+| 21 marketing skills | Copyright (c) 2025 Corey Haines | MIT | https://github.com/coreyhaines31/marketingskills |
+| last30days | Copyright (c) 2026 Matt Van Horn | MIT | https://github.com/mvanhorn/last30days-skill |
+| agent-reach | Copyright (c) 2025 Agent Eyes | MIT | https://github.com/Panniantong/Agent-Reach |
 
 | Project | Copyright | License | Repository | License text |
 |---|---|---|---|---|

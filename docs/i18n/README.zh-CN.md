@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
-    <img src="../../assets/kraken-banner-light.svg" alt="Kraken——一个插件，五位专家" width="100%">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken——一个插件，六位专家和六支智能体团队" width="100%">
   </picture>
 </p>
 
@@ -13,15 +13,15 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>一个 Claude Code 插件，六个开源项目，五位懂得何时出手的专家。</b></p>
+<p align="center"><b>一个 Claude Code 插件，六位专家，六支懂得何时出手的智能体团队。</b></p>
 
 > 本文译自英文 README。如有出入，以[英文版](../../README.md)为准。
 
 ## Kraken 是什么
 
-Kraken 把六个优秀的开源项目整合成**一个 Claude Code 插件**。你用自然语言提出需求，路由器会挑选合适的专家：开发软件、制作视频、绘制图表、推广项目，或管理一支 AI 智能体团队。
+Kraken 把优秀的开源项目整合成**一个 Claude Code 插件**。你用自然语言提出需求，路由器会挑选合适的专家：开发软件、制作视频、绘制图表、推广项目，或管理一支 AI 智能体团队。
 
-它不会复制或修改这些项目。它们以 **git submodule** 的形式放在 `vendor/` 中，因此你总能获得原作者的最新成果，每个项目也都保留自己的许可证。
+大型工具以 **git submodule** 的形式放在 `vendor/` 中，因此你总能获得原作者的最新成果。较小的技能直接内置在插件里，只需一个仓库。每个项目都保留自己的许可证和署名。
 
 ## 触手一览
 
@@ -30,7 +30,8 @@ Kraken 把六个优秀的开源项目整合成**一个 Claude Code 插件**。�
 | <img src="../../assets/icons/dev.svg" width="28" alt=""> | `kraken-dev` | 应用、新功能、修复缺陷、测试、代码评审 | Superpowers | MIT |
 | <img src="../../assets/icons/video.svg" width="28" alt=""> | `kraken-video` | 演示视频、讲解视频、字幕、竖屏短视频 | HyperFrames · OpenMontage · yt-dlp | Apache-2.0 · AGPL-3.0 · Unlicense |
 | <img src="../../assets/icons/diagram.svg" width="28" alt=""> | `kraken-diagramas` | 架构图、流程图、时间线、图表 | diagram-design | MIT |
-| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | 发布脚本、社交帖子、推广活动 | 视频 + 图表 | — |
+| <img src="../../assets/icons/design.svg" width="28" alt=""> | `kraken-design` | 网站、落地页、仪表盘、视觉识别 | taste-skill · ui-ux-pro-max · Impeccable | MIT · Apache-2.0 |
+| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | 发布脚本、社交帖子、推广活动、定价、报价、漏斗 | 四支智能体团队 + 视频 + 图表 | — |
 | <img src="../../assets/icons/ops.svg" width="28" alt=""> | `kraken-operacoes` | 带目标和预算的 AI 智能体团队 | Paperclip | MIT |
 
 ## 工作原理
@@ -40,9 +41,24 @@ Kraken 把六个优秀的开源项目整合成**一个 Claude Code 插件**。�
 1. **SessionStart 钩子**会在每次 Claude Code 会话开始时加载一张简短的编排表。
 2. Claude 会分析**每一个请求**,判断需要哪些工具:不需要、一个或多个。你永远不必指定工具。它会用一行说明计划,例如:
    > 计划: kraken-dev(面包店网站)→ kraken-video(发布视频)
-3. 每个专家驱动真实的工具(Superpowers 工作流、HyperFrames CLI、OpenMontage 流水线…),在任何花钱的操作前先询问,并在宣布完成前检查结果。一份目录把约 70 类请求对应到确切的 skill、流水线或智能体。
+3. 每个专家驱动真实的工具(Superpowers 工作流、HyperFrames CLI、OpenMontage 流水线…),在任何花钱的操作前先询问,并在宣布完成前检查结果。一份目录把100 多类请求对应到确切的 skill、流水线或智能体。
 
 简单问题直接回答;创建任何东西(哪怕很小)都会经过 `kraken-dev`。
+
+### 团队：每个技能一位智能体
+
+每个技能都有自己的智能体。编排器只调用请求所需的智能体，并按正确的顺序进行：**先决策，后制作**，避免返工。完整清单见 [TIMES.md](../../plugin/skills/kraken/TIMES.md)。
+
+| 团队 | 职责 | 智能体 |
+|---|---|---|
+| **领导** | PO、PM 和技术负责人：范围、顺序与质量 | `po` `pm` `tech-lead` |
+| **设计** | 艺术指导、界面、图表和一位严格的评审 | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
+| **营销** | 文案、帖子、开场钩子和视频方案 | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
+| **策略** | 报价、定价、计划、发布和模拟顾问团 | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
+| **研究** | 客户、竞争对手、趋势和公开帖子 | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
+| **漏斗** | 从首次接触到成交，以及该衡量什么 | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+
+任何智能体都不会擅自发布、删除、付费或安装：它交回成果，由你决定。
 
 ### 独立工作的智能体
 
@@ -98,7 +114,7 @@ bash scripts/update.sh          # Windows: pwsh -File scripts/update.ps1
 
 ## 致谢与许可证
 
-Kraken 自身的文件采用 MIT 许可证。下列每个项目都归其作者所有并保留各自的许可证；Kraken 只以 submodule 的方式引用它们。详细信息（包括 OpenMontage 的 AGPL 说明）见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+Kraken 自身的文件采用 MIT 许可证。下列每个项目都归其作者所有并保留各自的许可证；Kraken 以 submodule 引用大型项目，并附带较小的技能及其许可证。详细信息（包括 OpenMontage 的 AGPL 说明）见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
 
 - [Superpowers](https://github.com/obra/superpowers) — MIT
 - [HyperFrames](https://github.com/heygen-com/hyperframes) — Apache-2.0
@@ -106,6 +122,8 @@ Kraken 自身的文件采用 MIT 许可证。下列每个项目都归其作者�
 - [Paperclip](https://github.com/paperclipai/paperclip) — MIT
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) — MIT
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Unlicense
+
+插件内置的技能：[Impeccable](https://github.com/pbakaus/impeccable), [Archify](https://github.com/tt-a1i/archify) and [Graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0); [marketingskills](https://github.com/coreyhaines31/marketingskills), [last30days](https://github.com/mvanhorn/last30days-skill) and [Agent Reach](https://github.com/Panniantong/Agent-Reach) (MIT).
 
 ## 安全
 

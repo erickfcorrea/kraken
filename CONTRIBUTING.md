@@ -1,7 +1,7 @@
 # Contributing to Kraken
 
 Thanks for helping! Kraken is a thin layer: a router, five specialist skills,
-setup scripts and docs on top of six open source projects.
+setup scripts and docs on top of several open source projects.
 
 ## Branches
 

@@ -8,7 +8,7 @@ uma e como elas se combinam.
 
 ## Filosofia
 
-O Kraken não reescreve nenhuma ferramenta. Ele junta seis projetos open source
+O Kraken não reescreve nenhuma ferramenta. Ele junta projetos open source
 muito bons e decide **qual usar, quando e em que ordem**.
 
 | Ferramenta | Para que serve | Quando NÃO usar |
@@ -26,7 +26,7 @@ Cada ferramenta tem um especialista (skill) no plugin:
 - `kraken-video` → HyperFrames, OpenMontage, yt-dlp (e o subagente `kraken-render`)
 - `kraken-diagramas` → diagram-design
 - `kraken-design` → taste-skill, ui-ux-pro-max, awesome-claude-design, design-motion-principles, design-md-chrome
-- `kraken-marketing` → coordena vídeo e diagramas
+- `kraken-marketing` → times de marketing, estratégia, pesquisa e funil; coordena vídeo e diagramas
 - `kraken-operacoes` → Paperclip
 
 O orquestrador (`kraken`) analisa **todo pedido**, decide quais ferramentas ele
@@ -35,7 +35,24 @@ precisa (nenhuma, uma ou várias) e anuncia o plano em uma linha, por exemplo
 precisa dizer qual ferramenta usar. O mapa completo de pedido → skill, pipeline
 ou agente está em `plugin/skills/kraken/CATALOGO.md`.
 
-Agentes que trabalham sozinhos e devolvem um relatório:
+## Times
+
+Cada skill tem um agente. São seis times, e o mapa de quando chamar cada um está em
+`plugin/skills/kraken/TIMES.md`:
+
+- **Liderança:** `kraken-po` (o quê e por quê), `kraken-pm` (ordem e responsáveis), `kraken-tech-lead` (como e qualidade)
+- **Design:** `kraken-ui-ux-pro-max`, `kraken-taste`, `kraken-impeccable`, `kraken-frontend-design`, `kraken-diagram-design`, `kraken-archify`
+- **Marketing:** `kraken-copywriting`, `kraken-social`, `kraken-content-strategy`, `kraken-marketing-psychology`, `kraken-ad-creative`, `kraken-video`
+- **Estratégia:** `kraken-offers`, `kraken-pricing`, `kraken-marketing-plan`, `kraken-product-marketing`, `kraken-launch`, `kraken-marketing-council`
+- **Pesquisa:** `kraken-customer-research`, `kraken-competitor-profiling`, `kraken-reverse-engineer-marketing`, `kraken-last30days`, `kraken-agent-reach`, `kraken-graphify`
+- **Funil:** `kraken-lead-magnets`, `kraken-cro`, `kraken-emails`, `kraken-sales-enablement`, `kraken-prospecting`, `kraken-analytics`
+
+Regra de ouro: **quem decide vem antes de quem produz**. Roteiro, texto e direção de arte
+aprovados antes de gravar, desenhar ou programar. Agente não publica, não apaga, não gasta e não instala.
+
+Para atualizar as skills que moram no plugin: `scripts/skills-embutidas.sh`.
+
+Agentes de apoio, que devolvem um relatório:
 
 | Agente | Para |
 |---|---|

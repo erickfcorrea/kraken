@@ -43,7 +43,8 @@ cada e recomende uma.
 
 Pular estas etapas deixa o vídeo com cara de slide: lento, travado, cortes secos.
 
-1. **História antes do código.** Leia `references/story.md` da skill `hyperframes:hyperframes`
+1. **História antes do código.** Vídeo de divulgação: roteiro de `kraken:kraken-social` e plano de
+   cenas de `kraken:kraken-video`, aprovados, antes de gravar qualquer tela. Leia `references/story.md` da skill `hyperframes:hyperframes`
    e o arquivo do tipo (`references/types/vertical.md` para Reels/TikTok,
    `launch.md` para lançamento). Escreva o roteiro com tempos, cena por cena.
 2. **SPEC.md com números** (`references/spec.md`): duração de cada cena, eases, tamanhos de

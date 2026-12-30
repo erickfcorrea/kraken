@@ -28,7 +28,7 @@ done
 r=$(grep -oE 'kraken-(dev|video|diagramas|design|marketing|operacoes)' plugin/skills/kraken/SKILL.md | sort -u | tr '\n' ' ')
 b=$(grep -oE 'kraken-(dev|video|diagramas|design|marketing|operacoes)' plugin/skills/kraken/BOOT.md | sort -u | tr '\n' ' ')
 [ "$r" = "$b" ] && pass "router and BOOT agree" || fail "router ($r) != BOOT ($b)"
-hits=$(grep -rlE 'C:\\\\Users|C:/Users|/Users/[A-Za-z]|/home/[a-z]' plugin || true)
+hits=$(grep -rlE 'C:\\\\Users|C:/Users|/Users/[A-Za-z]|/home/[a-z]' plugin/agents plugin/hooks plugin/skills/kraken* || true)  # bundled skills quote example paths
 [ -z "$hits" ] && pass "no absolute user paths in plugin/" || fail "absolute user paths in: $hits"
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate plugin >/dev/null 2>&1 && pass "validate plugin" || fail "claude plugin validate plugin"
