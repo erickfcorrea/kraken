@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
-    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — un plugin, cinq spécialistes" width="100%">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — un plugin, six spécialistes et six équipes d'agents" width="100%">
   </picture>
 </p>
 
@@ -13,15 +13,15 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>Un plugin Claude Code. Six projets open source. Cinq spécialistes qui savent quand agir.</b></p>
+<p align="center"><b>Un plugin Claude Code. Six spécialistes. Six équipes d'agents qui savent quand agir.</b></p>
 
 > Traduction du README anglais. En cas de différence, la [version anglaise](../../README.md) fait foi.
 
 ## Qu'est-ce que Kraken
 
-Kraken réunit six excellents projets open source dans **un seul plugin Claude Code**. Vous demandez avec vos mots, et un routeur choisit le bon spécialiste : développer un logiciel, créer des vidéos, dessiner des diagrammes, promouvoir un projet ou piloter une équipe d'agents IA.
+Kraken réunit d'excellents projets open source dans **un seul plugin Claude Code**. Vous demandez avec vos mots, et un routeur choisit le bon spécialiste : développer un logiciel, créer des vidéos, dessiner des diagrammes, promouvoir un projet ou piloter une équipe d'agents IA.
 
-Il ne copie ni ne modifie ces projets. Ils vivent dans `vendor/` en tant que **git submodules** : vous profitez toujours du travail le plus récent de leurs auteurs, et chacun conserve sa propre licence.
+Les grands outils vivent dans `vendor/` en tant que **git submodules** : vous profitez toujours du travail le plus récent de leurs auteurs. Les skills plus petites sont incluses dans le plugin, un seul dépôt suffit donc. Chacune conserve sa licence et ses crédits.
 
 ## Les tentacules
 
@@ -30,7 +30,8 @@ Il ne copie ni ne modifie ces projets. Ils vivent dans `vendor/` en tant que **g
 | <img src="../../assets/icons/dev.svg" width="28" alt=""> | `kraken-dev` | applications, fonctionnalités, corrections, tests, revues | Superpowers | MIT |
 | <img src="../../assets/icons/video.svg" width="28" alt=""> | `kraken-video` | vidéos de démo, explications, sous-titres, formats verticaux | HyperFrames · OpenMontage · yt-dlp | Apache-2.0 · AGPL-3.0 · Unlicense |
 | <img src="../../assets/icons/diagram.svg" width="28" alt=""> | `kraken-diagramas` | architecture, organigrammes, chronologies, graphiques | diagram-design | MIT |
-| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | scripts de lancement, posts, campagnes | vidéo + diagrammes | — |
+| <img src="../../assets/icons/design.svg" width="28" alt=""> | `kraken-design` | sites, landing pages, tableaux de bord, identité visuelle | taste-skill · ui-ux-pro-max · Impeccable | MIT · Apache-2.0 |
+| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | scripts de lancement, posts, campagnes, prix, offres, tunnel de vente | quatre équipes d'agents + vidéo + diagrammes | — |
 | <img src="../../assets/icons/ops.svg" width="28" alt=""> | `kraken-operacoes` | équipes d'agents IA avec objectifs et budgets | Paperclip | MIT |
 
 ## Comment ça marche
@@ -40,9 +41,24 @@ Il ne copie ni ne modifie ces projets. Ils vivent dans `vendor/` en tant que **g
 1. Un **hook SessionStart** charge une courte table d'orchestration dans chaque session Claude Code.
 2. Claude analyse **chaque demande** et décide des outils nécessaires : aucun, un ou plusieurs. Vous n'avez jamais à nommer l'outil. Il annonce le plan en une ligne, par exemple :
    > Plan : kraken-dev (site de la boulangerie) → kraken-video (vidéo de lancement)
-3. Chaque spécialiste pilote le vrai outil (le workflow de Superpowers, la CLI HyperFrames, un pipeline OpenMontage…), demande avant toute dépense et vérifie le résultat avant de dire que c'est fini. Un catalogue relie environ 70 types de demandes à la skill, au pipeline ou à l'agent exact.
+3. Chaque spécialiste pilote le vrai outil (le workflow de Superpowers, la CLI HyperFrames, un pipeline OpenMontage…), demande avant toute dépense et vérifie le résultat avant de dire que c'est fini. Un catalogue relie plus de 100 types de demandes à la skill, au pipeline ou à l'agent exact.
 
 Les questions rapides reçoivent une réponse directe ; créer quoi que ce soit, même petit, passe par `kraken-dev`.
+
+### Les équipes : un agent par skill
+
+Chaque skill a son propre agent. L'orchestrateur n'appelle que ceux dont la demande a besoin, dans le bon ordre : **qui décide passe avant qui produit**, pour ne rien faire deux fois. La carte complète est dans [TIMES.md](../../plugin/skills/kraken/TIMES.md).
+
+| Équipe | Rôle | Agents |
+|---|---|---|
+| **Direction** | PO, PM et Tech Lead : périmètre, ordre et qualité | `po` `pm` `tech-lead` |
+| **Design** | Direction artistique, écrans, diagrammes et un critique exigeant | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
+| **Marketing** | Textes, posts, accroches et plans vidéo | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
+| **Stratégie** | Offre, prix, plan, lancement et un conseil simulé | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
+| **Recherche** | Clients, concurrents, tendances et posts publics | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
+| **Tunnel** | Du premier contact à la vente, et ce qu'il faut mesurer | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+
+Aucun agent ne publie, ne supprime, ne dépense ni n'installe seul : il rend son travail et vous décidez.
 
 ### Agents qui travaillent seuls
 
@@ -98,7 +114,7 @@ Récupère la dernière version des six projets et des plugins. Vérifiez tout a
 
 ## Crédits et licences
 
-Les fichiers propres à Kraken sont sous licence MIT. Chaque projet ci-dessous appartient à ses auteurs et conserve sa propre licence ; Kraken ne fait que le référencer en tant que submodule. Les détails, dont la note sur l'AGPL d'OpenMontage, se trouvent dans [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+Les fichiers propres à Kraken sont sous licence MIT. Chaque projet ci-dessous appartient à ses auteurs et conserve sa propre licence ; Kraken référence les plus grands en tant que submodules et inclut les petites skills avec leur licence. Les détails, dont la note sur l'AGPL d'OpenMontage, se trouvent dans [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 - [Superpowers](https://github.com/obra/superpowers) — MIT
 - [HyperFrames](https://github.com/heygen-com/hyperframes) — Apache-2.0
@@ -106,6 +122,8 @@ Les fichiers propres à Kraken sont sous licence MIT. Chaque projet ci-dessous a
 - [Paperclip](https://github.com/paperclipai/paperclip) — MIT
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) — MIT
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Unlicense
+
+Skills incluses dans le plugin : [Impeccable](https://github.com/pbakaus/impeccable), [Archify](https://github.com/tt-a1i/archify) and [Graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0); [marketingskills](https://github.com/coreyhaines31/marketingskills), [last30days](https://github.com/mvanhorn/last30days-skill) and [Agent Reach](https://github.com/Panniantong/Agent-Reach) (MIT).
 
 ## Sécurité
 

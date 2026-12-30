@@ -16,7 +16,7 @@ fazer a parte curta abaixo.
 
 3. Diga ao Claude: **"leia NOVO-COMPUTADOR.md e configure tudo"**.
 
-O download é grande (os seis projetos juntos têm alguns gigabytes). O Claude vai
+O download é grande (os projetos juntos têm alguns gigabytes). O Claude vai
 pedir sua permissão antes de instalar programas no sistema e vai pedir as chaves
 de API que você quiser usar.
 

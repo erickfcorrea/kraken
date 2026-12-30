@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="t d">
   <title id="t">Kraken</title>
-  <desc id="d">A friendly kraken whose five tentacles hold the icons of its five specialists: dev, video, diagrams, marketing and operations.</desc>
+  <desc id="d">A friendly kraken whose five tentacles hold the icons of its specialists: dev, video, diagrams, marketing and operations.</desc>
   <rect width="1280" height="420" fill="#0b1d33"/>
   <path d="M0,360 C200,340 400,380 640,360 S1080,340 1280,360" fill="none" stroke="#5eead4" stroke-opacity="0.10" stroke-width="2"/><path d="M0,378 C200,358 400,398 640,378 S1080,358 1280,378" fill="none" stroke="#5eead4" stroke-opacity="0.08" stroke-width="2"/><path d="M0,396 C200,376 400,416 640,396 S1080,376 1280,396" fill="none" stroke="#5eead4" stroke-opacity="0.06" stroke-width="2"/><path d="M0,414 C200,394 400,434 640,414 S1080,394 1280,414" fill="none" stroke="#5eead4" stroke-opacity="0.04" stroke-width="2"/>
   <path d="M298.0,200.0 C260.0,280.0 110.0,205.0 70.0,200.0" fill="none" stroke="#c2452b" stroke-width="26.0" stroke-linecap="round"/>
@@ -67,7 +67,7 @@
   <circle cx="590.0" cy="200.0" r="27.0" fill="#12304f" stroke="#5eead4" stroke-width="3.0"/>
   <g transform="translate(574.5,184.5) scale(1.294)" fill="none" stroke="#f4f1ea" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4.5" rx="1"/><rect x="2.5" y="16.5" width="6" height="4.5" rx="1"/><rect x="9" y="16.5" width="6" height="4.5" rx="1"/><path d="M12 7.5v9M5.5 16.5V12h13v4.5"/><rect x="15.5" y="16.5" width="6" height="4.5" rx="1"/></g>
   <text x="640" y="180" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="6" fill="#f4f1ea">KRAKEN</text>
-  <text x="644" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#a9bccf">One Claude Code plugin. Six open source projects.</text>
-  <text x="644" y="262" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#a9bccf">Five specialists that know when to act.</text>
-  <text x="644" y="314" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="17" letter-spacing="1.5" fill="#ff6b4a">DEV · VIDEO · DIAGRAMS · MARKETING · OPERATIONS</text>
+  <text x="644" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#a9bccf">One Claude Code plugin. Six specialists.</text>
+  <text x="644" y="262" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#a9bccf">Six teams of agents that know when to act.</text>
+  <text x="644" y="314" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="17" letter-spacing="1.5" fill="#ff6b4a">DEV · DESIGN · VIDEO · DIAGRAMS · MARKETING · OPS</text>
 </svg>

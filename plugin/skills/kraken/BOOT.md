@@ -10,13 +10,15 @@ uma ou várias. O usuário não precisa dizer qual usar.
 | criar/alterar software, bug, teste, revisão, PR | `kraken-dev` (Superpowers) |
 | vídeo, apresentação ao vivo, corte, legenda, narração, dublagem, baixar vídeo ou áudio | `kraken-video` (HyperFrames, OpenMontage, yt-dlp) |
 | diagrama, arquitetura, fluxo, gráfico editorial | `kraken-diagramas` (diagram-design) |
-| aparência de interface, site, landing page, redesign, animação de UI | `kraken-design` (taste-skill, ui-ux-pro-max) |
-| divulgação, posts, campanha, roteiro | `kraken-marketing` (encadeia vídeo e diagramas) |
+| aparência de interface, site, landing page, redesign, animação de UI | `kraken-design` (time de design, taste-skill, ui-ux-pro-max) |
+| divulgação, posts, campanha, roteiro, preço, oferta, concorrente, funil, e-mail | `kraken-marketing` (times de marketing, estratégia, pesquisa e funil) |
 | time de agentes, metas, tarefas recorrentes | `kraken-operacoes` (Paperclip) |
 
 - Pedido de uma área: invoque o especialista direto, antes de perguntar qualquer coisa.
 - Pedido que cruza áreas ou que você não sabe classificar: invoque `kraken:kraken`,
   que tem o catálogo completo e as combinações prontas.
+- Cada skill tem um agente `kraken:kraken-<skill>`; o mapa é `skills/kraken/TIMES.md`. Trabalho
+  grande começa por `kraken-po`, `kraken-pm` e `kraken-tech-lead`. Quem decide vem antes de quem produz.
 - Usando alguma ferramenta, anuncie em uma linha: "Plano: X → Y → Z".
 - Criar algo (app, site, script, feature), mesmo pequeno, e qualquer bug ou teste
   falhando passam por `kraken-dev` antes de escrever código ou investigar.

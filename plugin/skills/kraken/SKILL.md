@@ -5,8 +5,9 @@ description: Use quando um pedido cruzar mais de uma área (software, vídeo, ap
 
 # Kraken — roteador
 
-O Kraken junta seis projetos open source (Superpowers, HyperFrames, OpenMontage,
-Paperclip, diagram-design, yt-dlp) atrás de cinco especialistas e cinco agentes.
+O Kraken junta projetos open source (Superpowers, HyperFrames, OpenMontage, Paperclip,
+diagram-design, yt-dlp, marketingskills e outros) atrás de seis especialistas, que
+conversam com o usuário, e de seis times de agentes, que trabalham sozinhos.
 Este orquestrador analisa o pedido, monta o plano e aciona cada peça na ordem.
 O usuário nunca precisa dizer qual ferramenta usar.
 
@@ -18,15 +19,31 @@ O usuário nunca precisa dizer qual ferramenta usar.
    documento/planilha.
 3. **Qual ferramenta resolve cada necessidade?** Consulte `CATALOGO.md` (nesta
    pasta): ele liga cada tipo de pedido à skill, pipeline ou agente exato,
-   incluindo complementos que a sessão tiver.
-4. **Em que ordem?** A ordem natural do trabalho: pesquisa → software →
-   diagramas → vídeo → divulgação. Cada passo usa o resultado do anterior.
+   incluindo complementos que a sessão tiver. Os agentes, um por skill, estão em
+   `TIMES.md`.
+4. **Em que ordem?** Quem decide vem antes de quem produz, para nada ser refeito:
+   liderança (o quê e como) → pesquisa → estratégia → texto e roteiro → direção de
+   arte → produção (software, diagrama, vídeo) → crítica → entrega. Pule o que o
+   pedido não precisa. Nunca comece a produzir com roteiro ou direção em aberto.
 5. **Anuncie o plano em uma linha** e comece:
    "Plano: kraken-dev (landing page) → kraken-video (vídeo de lançamento)".
 
 Uma necessidade só? Vá direto ao especialista. Nenhuma? Responda sem ferramenta.
 "Nenhuma" vale só para perguntas que se respondem sem criar nem mudar nada:
 criar qualquer coisa, mesmo pequena, ou investigar um bug passa por `kraken-dev`.
+
+## Liderança: PO, PM e Tech Lead
+
+Ajudam o orquestrador em trabalho grande (várias entregas, várias áreas ou vários dias):
+
+| Agente | Responde | Quando |
+|---|---|---|
+| `kraken:kraken-po` | o que fazer, para quem, critérios de aceite | no começo, e no fim para dizer se atendeu |
+| `kraken:kraken-pm` | ordem, paralelo, agente de cada passo, aprovações | depois do PO |
+| `kraken:kraken-tech-lead` | como fazer, padrão de qualidade, aceite técnico | antes de produzir e antes de entregar |
+
+Pedido de uma peça só não precisa deles. Eles devolvem o plano; quem chama os outros
+agentes e fala com o usuário é sempre o orquestrador.
 
 ## Precedência
 
@@ -47,8 +64,8 @@ Kraken em perguntas rápidas só porque a palavra "vídeo" ou "diagrama" aparece
 | criar ou alterar software, bug, teste, refatoração, revisão, PR, deploy | `kraken-dev` | Superpowers |
 | vídeo de qualquer tipo: demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo de referência | `kraken-video` | HyperFrames, OpenMontage, yt-dlp |
 | diagrama, arquitetura, fluxograma, sequência, ER, timeline, gráfico editorial | `kraken-diagramas` | diagram-design |
-| interface, site, landing page, dashboard, redesign, identidade visual, animação de UI | `kraken-design` | taste-skill, ui-ux-pro-max, awesome-claude-design, design-motion-principles, design-md-chrome |
-| roteiro, post, campanha, lançamento, divulgar um projeto, conteúdo para redes | `kraken-marketing` | encadeia `kraken-video` e `kraken-diagramas` |
+| interface, site, landing page, dashboard, redesign, identidade visual, animação de UI | `kraken-design` | time de design, taste-skill, ui-ux-pro-max, impeccable, awesome-claude-design, design-motion-principles, design-md-chrome |
+| roteiro, post, campanha, lançamento, conteúdo para redes, preço, oferta, concorrente, cliente, funil, e-mail | `kraken-marketing` | times de marketing, estratégia, pesquisa e funil; encadeia `kraken-video` e `kraken-diagramas` |
 | apresentação para apresentar ao vivo | `kraken-video` | HyperFrames (`hyperframes:slideshow`) |
 | montar time de agentes, metas de empresa, tarefas recorrentes, orçamento de agentes | `kraken-operacoes` | Paperclip |
 
@@ -61,8 +78,14 @@ especialista continuam valendo (design antes de código, custo antes de API paga
 
 ## Agentes (trabalho isolado, sem conversa)
 
-Os especialistas conversam com o usuário; os agentes trabalham sozinhos e
-devolvem um relatório. Use um agente quando a tarefa não precisa do usuário:
+Os especialistas conversam com o usuário; os agentes trabalham sozinhos e devolvem
+a entrega. Cada skill tem o seu agente, em seis times (liderança, design, marketing,
+estratégia, pesquisa e funil): leia `TIMES.md` para escolher e para saber como chamar.
+Use um agente quando a tarefa não precisa do usuário, e só os que o pedido precisa.
+Se o usuário ou o projeto pedir para não usar subagentes, siga a mesma skill aqui na
+conversa: leia `plugin/skills/<skill>/SKILL.md`.
+
+Agentes de apoio:
 
 | Agente | Para |
 |---|---|

@@ -59,6 +59,7 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | O usuário pede | Use |
 |---|---|
 | diagrama de qualquer tipo (54 tipos) | `diagram-design:diagram-design` |
+| transformar um plano, um código ou uma branch em diagrama interativo | agente `kraken:kraken-archify` |
 | redesenhar um Mermaid | `diagram-design:import-mermaid` |
 | redesenhar um draw.io | `diagram-design:import-drawio` |
 | redesenhar um Excalidraw | `diagram-design:import-excalidraw` |
@@ -78,6 +79,7 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | identidade e voz da marca | `ui-ux-pro-max:brand` |
 | banner para redes, anúncio ou hero | `ui-ux-pro-max:banner-design` |
 | textos da página (títulos, chamadas) | `taste-skill:taste-copywriting` |
+| criticar, auditar ou dar o acabamento final num design que já existe | agente `kraken:kraken-impeccable` |
 | começar de um design system pronto | `kraken-design` → `awesome-claude-design` (68 `DESIGN.md`) |
 | copiar o estilo de um site que o usuário gosta | `kraken-design` → extensão `design-md-chrome` |
 | animação, transição, easing; revisar animações | `kraken-design` → `design-motion-principles` |
@@ -90,10 +92,42 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | distribuir um plano entre agentes do time | `kraken:kraken-operacoes` (skill `paperclip-converting-plans-to-tasks` dos agentes) |
 | tarefas recorrentes, metas, orçamento de agentes | `kraken:kraken-operacoes` |
 
-## Marketing e pesquisa
+## Liderança
 
 | O usuário pede | Use |
 |---|---|
+| decidir o que fazer, escopo, histórias, critérios de aceite | agente `kraken:kraken-po` |
+| ordem do trabalho, quem faz o quê, prazos e riscos | agente `kraken:kraken-pm` |
+| abordagem técnica, padrão de qualidade, aceite técnico | agente `kraken:kraken-tech-lead` |
+
+## Marketing, estratégia, pesquisa e funil
+
+| O usuário pede | Use |
+|---|---|
+| texto de página, título, chamada | agente `kraken:kraken-copywriting` |
+| post, carrossel, legenda, roteiro de reel, calendário | agente `kraken:kraken-social` |
+| o que publicar primeiro, linha editorial | agente `kraken:kraken-content-strategy` |
+| deixar uma peça mais convincente, com honestidade | agente `kraken:kraken-marketing-psychology` |
+| gancho, ângulo de anúncio, capa | agente `kraken:kraken-ad-creative` |
+| plano de cenas e forma de produzir um vídeo | agente `kraken:kraken-video` |
+| melhorar o que se vende | agente `kraken:kraken-offers` |
+| quanto cobrar, planos | agente `kraken:kraken-pricing` |
+| plano de marketing completo | agente `kraken:kraken-marketing-plan` |
+| guardar o contexto do negócio | agente `kraken:kraken-product-marketing` |
+| planejar um lançamento | agente `kraken:kraken-launch` |
+| ouvir vários especialistas numa decisão | agente `kraken:kraken-marketing-council` |
+| entender o que os clientes dizem | agente `kraken:kraken-customer-research` |
+| perfil da concorrência | agente `kraken:kraken-competitor-profiling` |
+| como outra empresa cresceu | agente `kraken:kraken-reverse-engineer-marketing` |
+| o que se falou de um tema no último mês | agente `kraken:kraken-last30days` |
+| ler posts públicos de X, Reddit, YouTube | agente `kraken:kraken-agent-reach` |
+| mapa consultável de uma pasta de arquivos | agente `kraken:kraken-graphify` |
+| material gratuito para atrair clientes | agente `kraken:kraken-lead-magnets` |
+| página ou formulário que converte pouco | agente `kraken:kraken-cro` |
+| sequência de e-mails | agente `kraken:kraken-emails` |
+| material de venda, resposta a objeções | agente `kraken:kraken-sales-enablement` |
+| encontrar possíveis clientes | agente `kraken:kraken-prospecting` |
+| conferir se a medição está certa | agente `kraken:kraken-analytics` |
 | divulgar um projeto, lançamento, campanha | `kraken:kraken-marketing` |
 | posts para várias redes de uma vez | agente `kraken:kraken-redator` (um por rede, em paralelo) |
 | levantar material, concorrentes, referências | agente `kraken:kraken-pesquisa` |
@@ -106,7 +140,10 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | "deixa meu site bonito / com cara profissional" | `kraken-design` → `kraken-qa-visual` |
 | "faz um vídeo do meu projeto" | `kraken-pesquisa` (lê o projeto) → `kraken-video` → `kraken-qa-visual` |
 | "documenta a arquitetura" | `kraken-diagramas` → README do projeto |
-| "divulga meu projeto" | `kraken-marketing` → `kraken-diagramas` + `kraken-video` → `kraken-redator` |
+| "divulga meu projeto" | `kraken-product-marketing` → `kraken-content-strategy` → `kraken-social` + `kraken-ad-creative` → `kraken-taste` → `kraken-video` e `kraken-diagramas` → `kraken-impeccable` + `kraken-qa-visual` |
+| "faz um reel ou post para o Instagram" | `kraken-social` (roteiro e legenda) + `kraken-ad-creative` (gancho e capa) → `kraken-taste` (direção) → `kraken-video` ou `kraken-design` → `kraken-impeccable` + `kraken-qa-visual` |
+| "quero lançar um produto" | `kraken-po` → `kraken-pm` → `kraken-offers` + `kraken-pricing` → `kraken-launch` → `kraken-marketing` |
+| "um projeto grande, do zero" | `kraken-po` → `kraken-tech-lead` → `kraken-pm` → `kraken-dev` + `kraken-design` → `kraken-tech-lead` (aceite) |
 | "apresentação do projeto para uma reunião" | `kraken-pesquisa` → `hyperframes:slideshow` (+ `kraken-diagramas` para os gráficos) |
 | "explica como funciona com um vídeo" | `kraken-diagramas` (SVG) → OpenMontage `animated-explainer` |
 | "planeja e entrega com um time de agentes" | `superpowers:writing-plans` → `kraken-operacoes` |
