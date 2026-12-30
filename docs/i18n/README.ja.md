@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
-    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — ひとつのプラグイン、六人のスペシャリストと六つのエージェントチーム" width="100%">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — ひとつのプラグイン、六人のスペシャリストと12人のチーム" width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>Claude Code のプラグインがひとつ。スペシャリストが六人。動くべき時を知るエージェントチームが六つ。</b></p>
+<p align="center"><b>Claude Code のプラグインがひとつ。スペシャリストが六人。動くべき時を知る12人のチーム。</b></p>
 
 > 英語版 README の翻訳です。内容に差異がある場合は[英語版](../../README.md)が優先されます。
 
@@ -45,30 +45,26 @@ Kraken は優れたオープンソースプロジェクトを**ひとつの Clau
 
 簡単な質問には直接答え、どんなに小さくても何かを作るときは `kraken-dev` を通ります。
 
-### チーム：スキルごとに一人のエージェント
+### チーム：12の役割と一人のディレクター
 
-すべてのスキルに専用のエージェントがいます。オーケストレーターは依頼に必要なエージェントだけを正しい順番で呼びます。**決める人が作る人より先**なので、やり直しが起きません。全体の一覧は [TIMES.md](../../plugin/skills/kraken/TIMES.md) にあります。
+あなたが話す相手はディレクターだけ。ディレクターは、チャットの中の Claude 自身です。仕事を適切な役割に渡し、結果を確認して次へ回します。スパイの調査がストラテジストへ、そのオファーがコピーライターへ、という流れです。小さな依頼なら必要な役割だけ、「マーケティングを任せたい」なら全員が動きます。成果は `.agents/equipe/` に保存され、別のチャットでも続きから再開できます。全体の一覧は [TIMES.md](../../plugin/skills/kraken/TIMES.md) にあります。
 
-| チーム | 役割 | エージェント |
-|---|---|---|
-| **リーダー** | PO、PM、テックリード：範囲、順番、品質 | `po` `pm` `tech-lead` |
-| **デザイン** | アートディレクション、画面、図、そして厳しい批評役 | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **マーケティング** | 文章、投稿、フック、動画プラン | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **戦略** | オファー、価格、計画、ローンチ、模擬アドバイザー会議 | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **調査** | 顧客、競合、トレンド、公開投稿 | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **ファネル** | 最初の接点から販売まで、そして何を測るか | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| # | 役割 | 仕事 | エージェント |
+|---|---|---|---|
+| 1 | **スパイ** | 競合の弱点と、顧客が求めても得られていないものを見つける | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **ストラテジスト** | それを土台にオファーを組み立てる | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **コピーライター** | オファーを広告と、スマホ撮影用の台本にする | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **エディター** | 撮影した動画のミスを切る | `editor` `video` |
+| 5 | **モーションデザイナー** | アニメーションと字幕を付ける | `motion` `render` |
+| 6 | **SNS担当** | 一週間分を計画する | `social` `content-strategy` |
+| 7 | **カルーセルデザイナー** | 投稿を画像で仕上げる | `carrossel` `diagram-design` |
+| 8 | **ページデザイナー** | サイトを作る | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **IT担当** | ドメイン、ホスティング、決済を準備する | `ti` `archify` `graphify` `revisor` |
+| 10 | **広告運用** | キャンペーンを準備し、効果のあるものと損をしているものを示す | `trafego` `analytics` |
+| 11 | **営業** | 顧客一人ひとりへの返信を用意する | `comercial` `sales-enablement` `prospecting` |
+| 12 | **ディレクター** | あなたと話し、仕事を割り振り、品質を確認する | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-エージェントが勝手に公開、削除、支払い、インストールをすることはありません。成果を返し、決めるのはあなたです。
-
-### 単独で動くエージェント
-
-| エージェント | 役割 |
-|---|---|
-| `kraken-pesquisa` | プロジェクトやウェブを読み、出典付きの事実を持ち帰る |
-| `kraken-render` | 長い動画レンダリングやパイプラインを実行する |
-| `kraken-revisor` | マージ前に新しい視点でコードをレビューする |
-| `kraken-qa-visual` | 動画のフレームや画面を確認し、見た目の不具合を探す |
-| `kraken-redator` | 承認済みのブリーフから投稿や台本を書く |
+あなたの OK なしには何も公開されません。エージェントが勝手に公開、削除、支払い、インストールをすることはありません。
 
 <p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 

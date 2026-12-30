@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
-    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — um plugin, seis especialistas e seis times de agentes" width="100%">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — um plugin, seis especialistas e uma equipe de 12" width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>Um plugin do Claude Code. Seis especialistas. Seis times de agentes que sabem a hora de agir.</b></p>
+<p align="center"><b>Um plugin do Claude Code. Seis especialistas. Uma equipe de 12 que sabe a hora de agir.</b></p>
 
 > Tradução do README em inglês. Em caso de diferença, vale a [versão em inglês](../../README.md).
 
@@ -31,7 +31,7 @@ As ferramentas grandes ficam em `vendor/` como **git submodules**: você sempre 
 | <img src="../../assets/icons/video.svg" width="28" alt=""> | `kraken-video` | vídeos de demo, explicativos, legendas, vídeos verticais | HyperFrames · OpenMontage · yt-dlp | Apache-2.0 · AGPL-3.0 · Unlicense |
 | <img src="../../assets/icons/diagram.svg" width="28" alt=""> | `kraken-diagramas` | arquitetura, fluxogramas, timelines, gráficos | diagram-design | MIT |
 | <img src="../../assets/icons/design.svg" width="28" alt=""> | `kraken-design` | sites, landing pages, dashboards, identidade visual | taste-skill · ui-ux-pro-max · Impeccable | MIT · Apache-2.0 |
-| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | roteiros de lançamento, posts, campanhas, preço, oferta, funil | quatro times de agentes + vídeo + diagramas | — |
+| <img src="../../assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | roteiros de lançamento, posts, campanhas, preço, oferta, funil | a equipe + vídeo + diagramas | — |
 | <img src="../../assets/icons/ops.svg" width="28" alt=""> | `kraken-operacoes` | times de agentes de IA com metas e orçamento | Paperclip | MIT |
 
 ## Como funciona
@@ -45,30 +45,26 @@ As ferramentas grandes ficam em `vendor/` como **git submodules**: você sempre 
 
 Perguntas rápidas recebem resposta direta; criar qualquer coisa, mesmo pequena, passa pelo `kraken-dev`.
 
-### Os times: um agente por skill
+### A equipe: 12 cargos, um Diretor
 
-Cada skill tem o seu agente. O orquestrador chama só quem o pedido precisa, na ordem certa: **quem decide vem antes de quem produz**, para nada ser refeito. O mapa completo está em [TIMES.md](../../plugin/skills/kraken/TIMES.md).
+Você fala só com o Diretor, que é o próprio Claude na sua conversa. Ele passa cada tarefa para o cargo certo, confere o que volta e leva adiante: o Espião alimenta o Estrategista, que alimenta o Copywriter, e assim por diante. Pedido pequeno chama só quem precisa; "cuida do meu marketing" roda a esteira inteira. O trabalho fica salvo em `.agents/equipe/`, e outro chat continua de onde este parou. O mapa completo está em [TIMES.md](../../plugin/skills/kraken/TIMES.md).
 
-| Time | Faz | Agentes |
-|---|---|---|
-| **Liderança** | PO, PM e Tech Lead: escopo, ordem e qualidade | `po` `pm` `tech-lead` |
-| **Design** | Direção de arte, telas, diagramas e um crítico exigente | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **Marketing** | Textos, posts, ganchos e planos de vídeo | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **Estratégia** | Oferta, preço, plano, lançamento e um conselho simulado | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **Pesquisa** | Clientes, concorrentes, tendências e posts públicos | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **Funil** | Do primeiro contato à venda, e o que medir | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| Nº | Cargo | Faz | Agentes |
+|---|---|---|---|
+| 1 | **Espião** | acha o ponto fraco dos concorrentes e o que o cliente pede e não recebe | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **Estrategista** | monta a sua oferta em cima disso | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **Copywriter** | transforma a oferta em anúncio e em roteiro para você gravar no celular | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **Editor** | corta os erros da gravação | `editor` `video` |
+| 5 | **Motion designer** | coloca animações e legendas | `motion` `render` |
+| 6 | **Social media** | planeja a semana inteira | `social` `content-strategy` |
+| 7 | **Designer de carrossel** | entrega os posts em imagem | `carrossel` `diagram-design` |
+| 8 | **Designer de página** | monta o site | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **TI** | prepara domínio, hospedagem e pagamento | `ti` `archify` `graphify` `revisor` |
+| 10 | **Gestor de tráfego** | prepara a campanha e mostra o que funciona e o que perde dinheiro | `trafego` `analytics` |
+| 11 | **Comercial** | deixa pronta a resposta de cada cliente | `comercial` `sales-enablement` `prospecting` |
+| 12 | **Diretor** | fala com você, passa as tarefas e confere a qualidade | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-Agente nenhum publica, apaga, gasta ou instala sozinho: ele devolve o trabalho e você decide.
-
-### Agentes de apoio
-
-| Agente | Faz |
-|---|---|
-| `kraken-pesquisa` | lê um projeto ou a web e traz fatos com fonte |
-| `kraken-render` | roda renderizações e pipelines de vídeo longos |
-| `kraken-revisor` | revisa o código com olhar novo antes de juntar |
-| `kraken-qa-visual` | confere quadros de vídeo e telas procurando defeitos |
-| `kraken-redator` | escreve posts e roteiros a partir de um briefing aprovado |
+Nada vai ao ar sem o seu ok: agente nenhum publica, apaga, gasta ou instala sozinho.
 
 <p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 

@@ -1,44 +1,53 @@
 ---
 name: kraken-marketing
-description: Use quando o usuário quiser divulgar um projeto ou produto — roteiro, posts para redes sociais, campanha, lançamento, newsletter — com ou sem vídeo.
+description: Use quando o usuário quiser divulgar um projeto ou produto — roteiro, posts para redes sociais, campanha, anúncio pago, lançamento, newsletter, resposta para clientes — com ou sem vídeo.
 ---
 
 # kraken-marketing — divulgação de ponta a ponta
 
-Coordena os outros especialistas. Rode aqui, na conversa principal, porque cada
-etapa precisa da aprovação do usuário.
+Você é o Diretor da equipe. Rode aqui, na conversa principal: os cargos trabalham sozinhos, e cada
+aprovação é do usuário. As regras de como passar a tarefa estão em `../kraken/SKILL.md`, e o apoio de cada
+cargo em `../kraken/TIMES.md`.
 
-## Fluxo
+## Antes de começar
 
-0. **Contexto:** se não existir `.agents/product-marketing.md` no projeto, chame
-   `kraken:kraken-product-marketing` para criar. Todos os outros agentes leem esse arquivo.
-1. **Entender:** o que está sendo divulgado, para quem, em quais redes, qual o
-   objetivo (estrelas no GitHub, clientes, vagas…). Leia o README e o código do
-   projeto antes de perguntar o que eles já respondem.
-2. **Mensagem** (`kraken-content-strategy`, `kraken-copywriting`): uma frase de posicionamento e 3 pontos de destaque. Aprovação do usuário.
-3. **Roteiro e capa** (`kraken-social` e `kraken-ad-creative`, em paralelo): para vídeo de 30–60 s (gancho nos 3 primeiros segundos, problema,
-   demonstração, chamada para ação). Aprovação.
-4. **Direção e visuais** (`kraken-taste`): capa e desenho próprios para cada peça, na
-   mesma identidade, para o perfil não parecer repetido; diagramas ou imagens explicativas → `kraken-diagramas`.
-5. **Vídeo:** demo ou anúncio → `kraken-video` (HyperFrames para demo de produto;
-   OpenMontage para peças com narração e cenas geradas).
-6. **Posts:** uma versão por rede (LinkedIn, X, Instagram, TikTok/Shorts, GitHub
-   README), respeitando o tamanho e o tom de cada uma, com hashtags e chamada
-   para ação.
-7. **Crítica** (`kraken-impeccable` e `kraken-qa-visual`): corrija antes de mostrar.
-8. **Entrega:** uma pasta `divulgacao/` no projeto do usuário com roteiro,
-   vídeos, imagens e um `posts.md`.
+- Leia `.agents/equipe/quadro.md`, se existir, e continue de onde parou.
+- Sem `.agents/product-marketing.md` no projeto, chame `kraken-product-marketing` para criar. Todos leem esse arquivo.
+- Entenda o que está sendo divulgado, para quem, onde e com qual objetivo (clientes, estrelas no GitHub, vagas…).
+  Leia o README e o código antes de perguntar o que eles já respondem.
 
-## Times
+## A esteira
 
-Estratégia, pesquisa e funil também entram por aqui (preço, oferta, lançamento,
-concorrente, cliente, e-mail, conversão, métricas). O mapa completo, com quando chamar cada
-agente, está em `../kraken/TIMES.md`. Texto e roteiro aprovados antes de gravar ou desenhar.
+Cada cargo recebe a entrega do anterior. Pedido de uma peça só entra direto no cargo dela.
+
+1. **Espião** (`kraken-competitor-profiling`): ponto fraco dos concorrentes e o que o cliente pede e eles não entregam.
+2. **Estrategista** (`kraken-offers`): a oferta em cima disso, com até 3 promessas. **Ok do usuário.**
+3. **Copywriter** (`kraken-copywriting`, com `kraken-ad-creative` no gancho e na capa): anúncio e roteiro de
+   30–60 s (gancho nos 3 primeiros segundos, problema, demonstração, chamada para ação). **Ok do usuário.**
+   - Agora é o usuário que grava, no celular. Enquanto isso, siga com os cargos 6 a 9.
+   - Sem gravação (demo de projeto, motion puro): `kraken-video` com HyperFrames ou OpenMontage no lugar de 4 e 5.
+4. **Editor** (`kraken-editor`): corta erros e pausas.
+5. **Motion designer** (`kraken-motion`): animações e legendas; o render longo é do `kraken-render`.
+6. **Social media** (`kraken-social`): a semana inteira, com uma versão por rede, no tamanho e no tom de cada uma.
+7. **Designer de carrossel** (`kraken-carrossel`): os posts em imagem. Capa própria para cada peça, na mesma
+   identidade (`kraken-taste`); explicação em diagrama → `kraken-diagramas`.
+8. **Designer de página** (`kraken-frontend-design`): o site em rascunho. Site completo → `kraken-design` e `kraken-dev`.
+9. **TI** (`kraken-ti`): domínio, hospedagem e pagamento preparados. **Ok do usuário para ir ao ar.**
+10. **Gestor de tráfego** (`kraken-trafego`): campanha montada; depois, o que funciona, o que travou e onde se
+    perde dinheiro. **Ok do usuário para subir e para a verba.**
+11. **Comercial** (`kraken-comercial`): a resposta pronta de cada cliente.
+
+Antes de mostrar qualquer peça visual: `kraken-impeccable` e `kraken-qa-visual`. Corrija primeiro.
+
+## Entrega
+
+Uma pasta `divulgacao/` no projeto do usuário com roteiro, vídeos, imagens e um `posts.md`, e o quadro da
+equipe atualizado. Feche dizendo o que está pronto, o que espera o ok e quem ficou de fora.
 
 ## Ferramentas já instaladas
 
 Se a sessão tiver skills de marketing (por exemplo `marketing:content-creation`,
-`marketing:campaign-plan` ou `divulgar-projeto`), use-as nas etapas 2, 3 e 6.
+`marketing:campaign-plan` ou `divulgar-projeto`), passe o resultado delas para o cargo correspondente.
 
 ## Regras
 

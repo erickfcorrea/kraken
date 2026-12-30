@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/kraken-banner-dark.svg">
-    <img src="assets/kraken-banner-light.svg" alt="Kraken — one plugin, six specialists and six teams of agents" width="100%">
+    <img src="assets/kraken-banner-light.svg" alt="Kraken — one plugin, six specialists and a crew of 12" width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>One Claude Code plugin. Six specialists. Six teams of agents that know when to act.</b></p>
+<p align="center"><b>One Claude Code plugin. Six specialists. A crew of 12 that knows when to act.</b></p>
 
 
 ## What is Kraken
@@ -30,7 +30,7 @@ The big tools live in `vendor/` as **git submodules**, so you always get the ori
 | <img src="assets/icons/video.svg" width="28" alt=""> | `kraken-video` | demo videos, explainers, captions, vertical clips | HyperFrames · OpenMontage · yt-dlp | Apache-2.0 · AGPL-3.0 · Unlicense |
 | <img src="assets/icons/diagram.svg" width="28" alt=""> | `kraken-diagramas` | architecture, flowcharts, timelines, charts | diagram-design | MIT |
 | <img src="assets/icons/design.svg" width="28" alt=""> | `kraken-design` | sites, landing pages, dashboards, visual identity | taste-skill · ui-ux-pro-max · Impeccable | MIT · Apache-2.0 |
-| <img src="assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | launch scripts, posts, campaigns, pricing, offers, funnels | four agent teams + video + diagrams | — |
+| <img src="assets/icons/marketing.svg" width="28" alt=""> | `kraken-marketing` | launch scripts, posts, campaigns, pricing, offers, funnels | the crew + video + diagrams | — |
 | <img src="assets/icons/ops.svg" width="28" alt=""> | `kraken-operacoes` | teams of AI agents with goals and budgets | Paperclip | MIT |
 
 ## How it works
@@ -44,30 +44,26 @@ The big tools live in `vendor/` as **git submodules**, so you always get the ori
 
 Quick questions get a direct answer; building anything, even small, goes through `kraken-dev`.
 
-### The teams: one agent per skill
+### The crew: 12 jobs, one Director
 
-Every skill has its own agent. The orchestrator calls only the ones a request needs, in the right order: **who decides comes before who produces**, so nothing is done twice. The full map is in [TIMES.md](plugin/skills/kraken/TIMES.md).
+You talk only to the Director, which is Claude itself in your chat. It hands each task to the right job, checks what comes back and passes it on: the spy feeds the strategist, the strategist feeds the copywriter, and so on. A small request calls only the jobs it needs; "take care of my marketing" runs the whole line. The work is saved in `.agents/equipe/`, so another chat can pick up where this one stopped. The full map is in [TIMES.md](plugin/skills/kraken/TIMES.md).
 
-| Team | Does | Agents |
-|---|---|---|
-| **Leadership** | Product owner, project manager and tech lead: scope, order, quality | `po` `pm` `tech-lead` |
-| **Design** | Art direction, screens, diagrams and a tough critic | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **Marketing** | Copy, social posts, hooks, video plans | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **Strategy** | Offer, price, plan, launch and a simulated board | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **Research** | Customers, competitors, trends and public posts | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **Funnel** | From the first contact to the sale, and what to measure | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| # | Job | Does | Agents |
+|---|---|---|---|
+| 1 | **Spy** | finds what competitors do badly and what customers ask for and never get | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **Strategist** | builds your offer on top of that | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **Copywriter** | turns the offer into ads and a script you record on your phone | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **Editor** | cuts the mistakes out of your recording | `editor` `video` |
+| 5 | **Motion designer** | adds animations and captions | `motion` `render` |
+| 6 | **Social media** | plans the whole week | `social` `content-strategy` |
+| 7 | **Carousel designer** | delivers the posts as images | `carrossel` `diagram-design` |
+| 8 | **Page designer** | builds the site | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **IT** | prepares domain, hosting and payment | `ti` `archify` `graphify` `revisor` |
+| 10 | **Ads manager** | prepares the campaign and shows what works and what wastes money | `trafego` `analytics` |
+| 11 | **Sales** | writes the answer to every customer | `comercial` `sales-enablement` `prospecting` |
+| 12 | **Director** | talks to you, hands out the work, checks quality | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-Agents never publish, delete, spend or install anything on their own: they hand the work back, and you decide.
-
-### Support agents
-
-| Agent | Does |
-|---|---|
-| `kraken-pesquisa` | reads a project or the web and brings back facts with sources |
-| `kraken-render` | runs long video renders and pipelines |
-| `kraken-revisor` | reviews code with fresh eyes before merging |
-| `kraken-qa-visual` | checks video frames and screenshots for visual defects |
-| `kraken-redator` | writes posts and scripts from an approved brief |
+Nothing goes live without your ok: agents never publish, delete, spend or install anything on their own.
 
 <p align="center"><img src="assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 
