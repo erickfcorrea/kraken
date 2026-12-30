@@ -1,6 +1,6 @@
 name: Install (Linux)
 
-# Real end-to-end install on a clean Ubuntu runner (PEP 668 Python, Node 24),
+# Real end-to-end install on a clean Ubuntu runner and on Kali rolling (PEP 668 Python, Node 24),
 # including OpenMontage and Paperclip onboarding. Heavy, so it runs when the
 # installer changes, once a week, or by hand, not on every push.
 on:
@@ -52,3 +52,41 @@ jobs:
           grep -h "stop_paperclip_db" /tmp/kraken-setup.log || echo "no stop_paperclip_db lines"
           tail -n 60 /tmp/kraken-paperclip-onboard.log 2>/dev/null || true
           ps -eo pid,ppid,cmd | grep -i postgres | head
+
+  # Kali rolling is what breaks first: newest Python and npm, no python command, npm and
+  # python3-venv in packages of their own. Installs as a normal user with umask 002, like the desktop.
+  kali:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container: kalilinux/kali-rolling
+    env:
+      KRAKEN_FAKE_MARKETPLACES: superpowers-dev hyperframes diagram-design taste-skill ui-ux-pro-max-skill kraken
+      KRAKEN_FAKE_PLUGINS: superpowers@superpowers-dev hyperframes@hyperframes diagram-design@diagram-design taste-skill@taste-skill ui-ux-pro-max@ui-ux-pro-max-skill kraken@kraken
+    steps:
+      - name: Packages from NOVO-COMPUTADOR.md
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates procps git nodejs npm python3 python3-venv ffmpeg unzip chromium whisper.cpp
+          useradd -m kali
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Full setup, then again, then the test suite
+        run: |
+          rm -rf /home/kali/kraken && cp -r "$PWD" /home/kali/kraken && chown -R kali:kali /home/kali
+          cat > /tmp/kali.sh <<'SH'
+          set -eu
+          umask 002
+          cd /home/kali/kraken
+          export KRAKEN_CLAUDE_BIN="$PWD/tests/fixtures/fake-claude"
+          bash scripts/setup.sh
+          bash scripts/setup.sh | tee /tmp/second.txt
+          grep -q "Paperclip já configurado" /tmp/second.txt
+          if pgrep -f "[p]ostgres -D"; then echo "::error::Paperclip database still running"; exit 1; fi
+          unset KRAKEN_FAKE_MARKETPLACES KRAKEN_FAKE_PLUGINS KRAKEN_CLAUDE_BIN
+          bash tests/run-all.sh
+          SH
+          runuser -u kali -- env HOME=/home/kali bash /tmp/kali.sh
+      - name: Log on failure
+        if: failure()
+        run: tail -n 80 /tmp/kraken-setup.log /tmp/kraken-paperclip-onboard.log 2>/dev/null || true

@@ -126,9 +126,9 @@ Todo trabalho do Kraken segue cinco passos:
 
 1. `kraken-operacoes`: entender o objetivo do negócio.
 2. Propor cargos, responsabilidades, modelos e orçamento. Aprovação.
-3. `npx paperclipai run` (em segundo plano) e criar empresa, agentes, metas e tarefas.
+3. `npx paperclipai@latest run` (em segundo plano) e criar empresa, agentes, metas e tarefas.
 4. Agentes contratados que forem Claude Code recebem as skills do Paperclip via
-   `npx paperclipai agent local-cli <agente> --company-id <id>`.
+   `npx paperclipai@latest agent local-cli <agente> --company-id <id>`.
 5. Mostrar o painel e combinar como acompanhar (gastos, bloqueios, entregas).
 
 ## Combinações

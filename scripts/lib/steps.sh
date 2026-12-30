@@ -93,6 +93,62 @@ python_bin() {
   return 1
 }
 
+# need_apt <package>: remembers a missing package, so the setup can print one command.
+APT_MISSING=""
+need_apt() { case " $APT_MISSING " in *" $1 "*) ;; *) APT_MISSING="${APT_MISSING:+$APT_MISSING }$1" ;; esac; }
+
+# is_linux / chrome_libs: HyperFrames downloads its own Chrome, which still needs these from the system.
+is_linux() { [ "$(uname -s)" = Linux ]; }
+chrome_libs() {
+  libs=$( { /sbin/ldconfig -p || ldconfig -p; } 2>/dev/null) || return 0
+  [ -n "$libs" ] || return 0
+  for l in libnss3 libnspr4 libgbm libasound; do case "$libs" in *"$l.so"*) ;; *) return 1 ;; esac; done
+}
+
+# make_venv "<description>" <python> <dir>: a venv is good only if its pip runs. One left halfway
+# (python3-venv missing) or orphaned by a system Python upgrade (rolling distros) is rebuilt.
+make_venv() {
+  if [ -d "$3" ]; then
+    [ "$DRY_RUN" = 1 ] && return 0
+    vp="$3/bin/python"; [ -f "$3/Scripts/python.exe" ] && vp="$3/Scripts/python.exe"
+    "$vp" -m pip --version >/dev/null 2>&1 && return 0
+    info "$1: a cópia anterior não funciona, criando de novo"
+    rm -rf "$3"
+  fi
+  run "$1" "$2" -m venv "$3" && return 0
+  rm -rf "$3"; return 1
+}
+
+# claude_ok: the command exists and opens (npm 12 can leave it without its binary). Says why when not.
+claude_ok() {
+  if ! have "$CLAUDE_BIN" && [ ! -x "$CLAUDE_BIN" ]; then
+    ko "claude CLI não encontrado" "instale o Claude Code: https://claude.com/claude-code"; return 1
+  fi
+  "$CLAUDE_BIN" --version >/dev/null 2>&1 && return 0
+  # shellcheck disable=SC2016 # the command is for the user to copy
+  ko "claude CLI instalado, mas não abre" 'instalou por npm? rode: node "$(npm root -g)/@anthropic-ai/claude-code/install.cjs" · ou reinstale: https://claude.com/claude-code'
+  return 1
+}
+
+# link_paperclip_db [npm-cache]: npm 12 (Kali) skips install scripts, and the one from the
+# embedded Postgres links its libraries; without it the database exits with code 127.
+# Runs only that script, in every copy npx has.
+link_paperclip_db() {
+  for d in "${1:-$(npm config get cache 2>/dev/null)}"/_npx/*/node_modules/@embedded-postgres/*/; do
+    [ -f "$d/scripts/hydrate-symlinks.js" ] || continue
+    (cd "$d" && node scripts/hydrate-symlinks.js) >>"${KRAKEN_LOG:-/dev/null}" 2>&1
+  done
+  return 0
+}
+
+# paperclip_ready <paperclip-home>: configured and, when it uses its own database, with one created.
+paperclip_ready() {
+  c="$1/instances/default"
+  [ -f "$c/config.json" ] || return 1
+  grep -q '"mode": *"embedded-postgres"' "$c/config.json" || return 0
+  [ -f "$c/db/PG_VERSION" ]
+}
+
 claude_json() { "$CLAUDE_BIN" "$@" 2>/dev/null || echo '[]'; }
 # json_has_name <json> <field> <value-or-prefix@> : crude matcher without jq.
 json_has() { printf '%s' "$1" | grep -q "\"$2\": *\"$3"; }

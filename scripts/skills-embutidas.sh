@@ -14,7 +14,7 @@ printf '%s\n' "$LISTA" | cut -d'|' -f2 | sort -u | while read -r repo; do
 done
 printf '%s\n' "$LISTA" | while IFS='|' read -r nome repo pasta _; do
   o="$T/${repo//\//__}"; d="$S/$nome"; [ -f "$o/$pasta/SKILL.md" ] || { echo "✗ $nome: não achei $pasta em $repo"; exit 1; }
-  rm -rf "$d"; cp -r "$o/$pasta" "$d"
+  rm -rf "$d"; cp -R "$o/$pasta" "$d"
   rm -rf "$d/evals" "$d/node_modules" "$d/modules/code-analysis/test" "$d/scripts/tests"
   case "$nome" in
     last30days) rm -rf "$d/assets" ;;                                   # fotos e música de exemplo (14 MB)

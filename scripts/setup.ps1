@@ -47,7 +47,7 @@ Invoke-Step '6 projetos em vendor/' 'git' @('submodule', 'update', '--init', '--
 
 # 3. Claude Code plugins
 Write-Step 3 $N 'Plugins do Claude Code'
-if (Test-ClaudeAvailable) {
+if (Test-ClaudeOk) {
     $mkts = Get-ClaudeJson @('plugin', 'marketplace', 'list', '--json')
     $plugs = Get-ClaudeJson @('plugin', 'list', '--json')
     $wanted = @(
@@ -71,7 +71,7 @@ if (Test-ClaudeAvailable) {
         }
         Invoke-ClaudeStep "plugin $plugin" @('plugin', 'install', "$plugin@$mkt") | Out-Null
     }
-} else { Write-Ko 'claude CLI não encontrado' 'instale o Claude Code: https://claude.com/claude-code' }
+}
 
 # 4. yt-dlp
 Write-Step 4 $N 'yt-dlp'
@@ -79,7 +79,7 @@ if ($Py -or $DryRun) {
     $p = if ($Py) { $Py } else { 'python' }
     # Kraken's own venv: works on PEP 668 ("externally managed") Pythons too.
     $tools = Join-Path $Root '.tools-venv'
-    if (-not (Test-Path $tools)) { Invoke-Step 'ambiente de ferramentas (.tools-venv)' $p @('-m', 'venv', $tools) | Out-Null }
+    Install-Venv 'ambiente de ferramentas (.tools-venv)' $p $tools | Out-Null
     $tpy = Join-Path $tools 'Scripts/python.exe'
     if (-not (Test-Path $tpy) -and (Test-Path (Join-Path $tools 'bin/python'))) { $tpy = Join-Path $tools 'bin/python' }
     if (Invoke-Step 'yt-dlp instalado' $tpy @('-m', 'pip', 'install', '-U', 'yt-dlp')) {
@@ -94,7 +94,7 @@ else {
     Write-Step 5 $N 'OpenMontage'
     if ($Py -or $DryRun) {
         $p = if ($Py) { $Py } else { 'python' }
-        if (-not (Test-Path (Join-Path $Om '.venv'))) { Invoke-Step 'venv' $p @('-m', 'venv', (Join-Path $Om '.venv')) | Out-Null }
+        Install-Venv 'venv' $p (Join-Path $Om '.venv') | Out-Null
         $vpy = Join-Path $Om '.venv/Scripts/python.exe'
         if (-not (Test-Path $vpy)) { $vpy = Join-Path $Om '.venv/bin/python' }
         Invoke-Step 'dependências Python (requirements.txt)' $vpy @('-m', 'pip', 'install', '-r', (Join-Path $Om 'requirements.txt')) | Out-Null
