@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>一个 Claude Code 插件，六位专家，六支懂得何时出手的智能体团队。</b></p>
+<p align="center"><b>一个 Claude Code 插件，六位专家，一支懂得何时出手的 12 人团队。</b></p>
 
 > 本文译自英文 README。如有出入，以[英文版](../../README.md)为准。
 
@@ -45,30 +45,26 @@ Kraken 把优秀的开源项目整合成**一个 Claude Code 插件**。你用�
 
 简单问题直接回答;创建任何东西(哪怕很小)都会经过 `kraken-dev`。
 
-### 团队：每个技能一位智能体
+### 团队：12 个岗位，一位总监
 
-每个技能都有自己的智能体。编排器只调用请求所需的智能体，并按正确的顺序进行：**先决策，后制作**，避免返工。完整清单见 [TIMES.md](../../plugin/skills/kraken/TIMES.md)。
+你只需要和总监对话，总监就是聊天中的 Claude 本身。它把每项任务交给合适的岗位，检查结果，再传给下一位：侦探的发现交给策略师，策略师的方案交给文案，依此类推。小需求只调用必要的岗位；"帮我负责营销"则会走完整条流程。成果保存在 `.agents/equipe/`，换一个聊天也能接着做。完整清单见 [TIMES.md](../../plugin/skills/kraken/TIMES.md)。
 
-| 团队 | 职责 | 智能体 |
-|---|---|---|
-| **领导** | PO、PM 和技术负责人：范围、顺序与质量 | `po` `pm` `tech-lead` |
-| **设计** | 艺术指导、界面、图表和一位严格的评审 | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **营销** | 文案、帖子、开场钩子和视频方案 | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **策略** | 报价、定价、计划、发布和模拟顾问团 | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **研究** | 客户、竞争对手、趋势和公开帖子 | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **漏斗** | 从首次接触到成交，以及该衡量什么 | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| # | 岗位 | 职责 | 智能体 |
+|---|---|---|---|
+| 1 | **侦探** | 找出竞争对手的弱点，以及客户想要却得不到的东西 | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **策略师** | 据此制定你的报价方案 | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **文案** | 把方案变成广告，以及供你用手机拍摄的脚本 | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **剪辑师** | 剪掉录像中的失误 | `editor` `video` |
+| 5 | **动效设计师** | 添加动画和字幕 | `motion` `render` |
+| 6 | **社交媒体** | 规划整周内容 | `social` `content-strategy` |
+| 7 | **轮播图设计师** | 交付图片帖子 | `carrossel` `diagram-design` |
+| 8 | **页面设计师** | 搭建网站 | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **IT** | 准备域名、托管和支付 | `ti` `archify` `graphify` `revisor` |
+| 10 | **广告投放** | 准备广告活动，并指出哪些有效、哪些在亏钱 | `trafego` `analytics` |
+| 11 | **销售** | 为每位客户准备好回复 | `comercial` `sales-enablement` `prospecting` |
+| 12 | **总监** | 与你沟通、分配任务并把控质量 | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-任何智能体都不会擅自发布、删除、付费或安装：它交回成果，由你决定。
-
-### 独立工作的智能体
-
-| 智能体 | 用途 |
-|---|---|
-| `kraken-pesquisa` | 阅读项目或网页,带回附有来源的事实 |
-| `kraken-render` | 运行耗时的视频渲染和流水线 |
-| `kraken-revisor` | 合并前以全新视角审查代码 |
-| `kraken-qa-visual` | 检查视频帧和截图中的视觉缺陷 |
-| `kraken-redator` | 根据已批准的简报撰写帖子和脚本 |
+没有你的同意，任何内容都不会上线：智能体不会擅自发布、删除、付费或安装。
 
 <p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 

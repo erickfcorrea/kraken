@@ -11,6 +11,7 @@ description: Use quando o usuário pedir qualquer vídeo — demo de projeto, ex
 |---|---|---|
 | Demo de produto ou projeto, motion graphics, vídeo a partir de um site, legendas animadas, vertical para redes | **HyperFrames** | HTML vira vídeo; renderização determinística; editável no Studio |
 | Produção longa com roteiro, narração por IA, imagens/vídeos gerados por IA, avatar, B-roll, cortes de podcast, dublagem | **OpenMontage** | pipelines completos de produção com revisão por etapas |
+| Vídeo que o usuário gravou falando (celular, câmera): tirar erros e pôr animação | agente **`kraken:kraken-editor`**, depois **`kraken:kraken-motion`** | corta sem mexer no original; as animações entram sobre a fala já limpa |
 | Baixar material de referência ou o próprio conteúdo do usuário | **yt-dlp** | baixa de centenas de sites |
 
 Na dúvida entre HyperFrames e OpenMontage, apresente as duas opções em uma linha

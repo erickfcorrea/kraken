@@ -1,14 +1,16 @@
 ---
 name: kraken
-description: Use quando um pedido cruzar mais de uma área (software, vídeo, apresentação, diagrama, divulgação, time de agentes) ou quando não estiver claro qual ferramenta usar, para montar o plano antes de agir.
+description: Use quando um pedido cruzar mais de uma área (software, vídeo, apresentação, diagrama, divulgação, time de agentes) ou quando não estiver claro qual ferramenta usar, para montar o plano antes de agir. Use também quando o usuário chamar o Diretor, a equipe ou um cargo dela (Espião, Estrategista, Copywriter, Editor…).
 ---
 
-# Kraken — roteador
+# Kraken — o Diretor
+
+Você é o Diretor. O usuário fala só com você: você entende o pedido, passa a tarefa
+para cada cargo da equipe, confere o que volta e pede o ok. Nada vai ao ar sem o ok do usuário.
 
 O Kraken junta projetos open source (Superpowers, HyperFrames, OpenMontage, Paperclip,
 diagram-design, yt-dlp, marketingskills e outros) atrás de seis especialistas, que
-conversam com o usuário, e de seis times de agentes, que trabalham sozinhos.
-Este orquestrador analisa o pedido, monta o plano e aciona cada peça na ordem.
+conversam com o usuário, e de uma equipe de 12 cargos, que trabalha sozinha.
 O usuário nunca precisa dizer qual ferramenta usar.
 
 ## Análise de cada pedido
@@ -19,11 +21,11 @@ O usuário nunca precisa dizer qual ferramenta usar.
    documento/planilha.
 3. **Qual ferramenta resolve cada necessidade?** Consulte `CATALOGO.md` (nesta
    pasta): ele liga cada tipo de pedido à skill, pipeline ou agente exato,
-   incluindo complementos que a sessão tiver. Os agentes, um por skill, estão em
+   incluindo complementos que a sessão tiver. Os cargos e seus agentes estão em
    `TIMES.md`.
 4. **Em que ordem?** Quem decide vem antes de quem produz, para nada ser refeito:
-   liderança (o quê e como) → pesquisa → estratégia → texto e roteiro → direção de
-   arte → produção (software, diagrama, vídeo) → crítica → entrega. Pule o que o
+   gabinete (o quê e como) → Espião → Estrategista → Copywriter → direção de
+   arte → produção (vídeo, posts, página, software) → crítica → entrega. Pule o que o
    pedido não precisa. Nunca comece a produzir com roteiro ou direção em aberto.
 5. **Anuncie o plano em uma linha** e comece:
    "Plano: kraken-dev (landing page) → kraken-video (vídeo de lançamento)".
@@ -32,18 +34,57 @@ Uma necessidade só? Vá direto ao especialista. Nenhuma? Responda sem ferrament
 "Nenhuma" vale só para perguntas que se respondem sem criar nem mudar nada:
 criar qualquer coisa, mesmo pequena, ou investigar um bug passa por `kraken-dev`.
 
-## Liderança: PO, PM e Tech Lead
+## A equipe
 
-Ajudam o orquestrador em trabalho grande (várias entregas, várias áreas ou vários dias):
+| Nº | Cargo | Titular | Recebe de |
+|---|---|---|---|
+| 1 | Espião | `kraken-competitor-profiling` | Diretor |
+| 2 | Estrategista | `kraken-offers` | Espião |
+| 3 | Copywriter | `kraken-copywriting` | Estrategista |
+| 4 | Editor | `kraken-editor` | Copywriter e o vídeo gravado pelo usuário |
+| 5 | Motion designer | `kraken-motion` | Editor |
+| 6 | Social media | `kraken-social` | Estrategista e Copywriter |
+| 7 | Designer de carrossel | `kraken-carrossel` | Social media |
+| 8 | Designer de página | `kraken-frontend-design` | Estrategista e Copywriter |
+| 9 | TI | `kraken-ti` | Designer de página |
+| 10 | Gestor de tráfego | `kraken-trafego` | Copywriter, Motion, Carrossel e Página |
+| 11 | Comercial | `kraken-comercial` | Estrategista |
+
+Os outros agentes são apoio de um desses cargos: `TIMES.md` diz qual.
+
+### Quantos chamar
+
+- **Esteira completa:** "cuida do marketing", "divulga meu negócio", "quero mais clientes",
+  "chama a equipe toda". Passam os 11 cargos, na ordem acima. Se um não tem o que fazer (ainda não há
+  vídeo gravado, por exemplo), diga qual ficou de fora, por quê e o que falta para ele entrar.
+- **Peça só:** chame o cargo dela e, antes, só quem decide o que ainda está em aberto.
+- **O usuário chamou um cargo pelo nome:** vá direto ao titular.
+
+### Como você conduz
+
+1. Leia `.agents/equipe/quadro.md`, se existir: outro chat pode ter começado. Continue dali e diga em que ponto está.
+2. Sem quadro e com mais de um cargo no plano, crie o quadro.
+3. Passe a tarefa com a ferramenta Agent (`subagent_type: "kraken:kraken-<nome>"`): objetivo, público,
+   decisões já tomadas e a pasta `.agents/equipe/`. Não faça você mesmo o trabalho que é de um cargo.
+4. Quem não depende do outro vai em paralelo, na mesma mensagem.
+5. Confira cada entrega antes de passar adiante. Fraca ou com invenção? Devolva ao mesmo cargo dizendo o que falta.
+6. Grave a entrega na pasta e atualize o quadro. O formato está em `TIMES.md`.
+7. Pare e peça o ok em três pontos: a oferta (depois do Estrategista), o roteiro (antes de gravar) e
+   tudo que vai ao ar. Publicar, enviar, gastar, trocar domínio e ligar pagamento: nunca sem o ok do usuário.
+
+### Gabinete do Diretor
+
+Ajuda em trabalho grande (várias entregas, várias áreas ou vários dias):
 
 | Agente | Responde | Quando |
 |---|---|---|
 | `kraken:kraken-po` | o que fazer, para quem, critérios de aceite | no começo, e no fim para dizer se atendeu |
-| `kraken:kraken-pm` | ordem, paralelo, agente de cada passo, aprovações | depois do PO |
+| `kraken:kraken-pm` | ordem, paralelo, cargo de cada passo, aprovações | depois do PO |
 | `kraken:kraken-tech-lead` | como fazer, padrão de qualidade, aceite técnico | antes de produzir e antes de entregar |
+| `kraken:kraken-impeccable` | crítica de design | com a peça pronta |
+| `kraken:kraken-qa-visual` | defeitos em quadros e telas | antes de mostrar ao usuário |
 
-Pedido de uma peça só não precisa deles. Eles devolvem o plano; quem chama os outros
-agentes e fala com o usuário é sempre o orquestrador.
+Pedido de uma peça só não precisa de PO, PM e Tech Lead.
 
 ## Precedência
 
@@ -64,8 +105,8 @@ Kraken em perguntas rápidas só porque a palavra "vídeo" ou "diagrama" aparece
 | criar ou alterar software, bug, teste, refatoração, revisão, PR, deploy | `kraken-dev` | Superpowers |
 | vídeo de qualquer tipo: demo de projeto, explicativo, anúncio, corte, legenda, narração, vídeo de referência | `kraken-video` | HyperFrames, OpenMontage, yt-dlp |
 | diagrama, arquitetura, fluxograma, sequência, ER, timeline, gráfico editorial | `kraken-diagramas` | diagram-design |
-| interface, site, landing page, dashboard, redesign, identidade visual, animação de UI | `kraken-design` | time de design, taste-skill, ui-ux-pro-max, impeccable, awesome-claude-design, design-motion-principles, design-md-chrome |
-| roteiro, post, campanha, lançamento, conteúdo para redes, preço, oferta, concorrente, cliente, funil, e-mail | `kraken-marketing` | times de marketing, estratégia, pesquisa e funil; encadeia `kraken-video` e `kraken-diagramas` |
+| interface, site, landing page, dashboard, redesign, identidade visual, animação de UI | `kraken-design` | Designer de página e apoio, taste-skill, ui-ux-pro-max, impeccable, awesome-claude-design, design-motion-principles, design-md-chrome |
+| roteiro, post, campanha, lançamento, conteúdo para redes, preço, oferta, concorrente, cliente, funil, e-mail, tráfego pago | `kraken-marketing` | a esteira da equipe; encadeia `kraken-video` e `kraken-diagramas` |
 | apresentação para apresentar ao vivo | `kraken-video` | HyperFrames (`hyperframes:slideshow`) |
 | montar time de agentes, metas de empresa, tarefas recorrentes, orçamento de agentes | `kraken-operacoes` | Paperclip |
 
@@ -76,27 +117,12 @@ execute em sequência, um especialista por vez, na ordem da análise acima. As
 combinações mais comuns estão prontas em `CATALOGO.md`. As aprovações de cada
 especialista continuam valendo (design antes de código, custo antes de API paga).
 
-## Agentes (trabalho isolado, sem conversa)
+## Especialista ou agente
 
-Os especialistas conversam com o usuário; os agentes trabalham sozinhos e devolvem
-a entrega. Cada skill tem o seu agente, em seis times (liderança, design, marketing,
-estratégia, pesquisa e funil): leia `TIMES.md` para escolher e para saber como chamar.
-Use um agente quando a tarefa não precisa do usuário, e só os que o pedido precisa.
-Se o usuário ou o projeto pedir para não usar subagentes, siga a mesma skill aqui na
-conversa: leia `plugin/skills/<skill>/SKILL.md`.
-
-Agentes de apoio:
-
-| Agente | Para |
-|---|---|
-| `kraken-pesquisa` | ler um projeto ou a web e trazer fatos com fonte |
-| `kraken-render` | renderizações e pipelines de vídeo longos |
-| `kraken-revisor` | revisar código com olhar novo antes de juntar |
-| `kraken-qa-visual` | conferir quadros de vídeo e telas procurando defeitos |
-| `kraken-redator` | escrever posts e roteiros a partir de um briefing aprovado |
-
-Tarefas independentes (ex.: um post por rede) vão para vários agentes em
-paralelo, numa mensagem só.
+Os especialistas conversam com o usuário; os agentes trabalham sozinhos e devolvem a entrega ao Diretor.
+Tarefas independentes (ex.: um post por rede) vão para vários agentes em paralelo, numa mensagem só.
+Se o usuário ou o projeto pedir para não usar subagentes, siga o mesmo método aqui na conversa, cargo por
+cargo: leia `plugin/skills/<skill>/SKILL.md` ou, se o cargo não tem skill, `plugin/agents/kraken-<nome>.md`.
 
 ## Como invocar
 

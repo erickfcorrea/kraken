@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>Ein Claude-Code-Plugin. Sechs Spezialisten. Sechs Agententeams, die wissen, wann sie handeln.</b></p>
+<p align="center"><b>Ein Claude-Code-Plugin. Sechs Spezialisten. Eine 12-köpfige Crew, die weiß, wann sie handelt.</b></p>
 
 > Übersetzung der englischen README. Bei Abweichungen gilt die [englische Fassung](../../README.md).
 
@@ -45,30 +45,26 @@ Die großen Werkzeuge liegen als **git submodules** in `vendor/`, sodass du imme
 
 Kurze Fragen werden direkt beantwortet; alles, was gebaut wird, auch Kleines, läuft über `kraken-dev`.
 
-### Die Teams: ein Agent pro Skill
+### Die Crew: 12 Rollen, ein Direktor
 
-Jeder Skill hat seinen eigenen Agenten. Der Orchestrator ruft nur die auf, die eine Anfrage braucht, in der richtigen Reihenfolge: **wer entscheidet, kommt vor dem, der umsetzt**, damit nichts doppelt gemacht wird. Die ganze Übersicht steht in [TIMES.md](../../plugin/skills/kraken/TIMES.md).
+Du sprichst nur mit dem Direktor, also mit Claude selbst in deinem Chat. Er gibt jede Aufgabe an die richtige Rolle, prüft das Ergebnis und reicht es weiter: Der Spion versorgt den Strategen, der Stratege den Texter und so weiter. Eine kleine Anfrage ruft nur die nötigen Rollen auf; „kümmere dich um mein Marketing“ durchläuft die ganze Kette. Die Arbeit liegt in `.agents/equipe/`, sodass ein anderer Chat dort weitermachen kann. Die ganze Übersicht steht in [TIMES.md](../../plugin/skills/kraken/TIMES.md).
 
-| Team | Aufgabe | Agenten |
-|---|---|---|
-| **Leitung** | PO, PM und Tech Lead: Umfang, Reihenfolge und Qualität | `po` `pm` `tech-lead` |
-| **Design** | Art Direction, Oberflächen, Diagramme und ein strenger Kritiker | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **Marketing** | Texte, Posts, Hooks und Videopläne | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **Strategie** | Angebot, Preis, Plan, Launch und ein simulierter Beirat | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **Recherche** | Kunden, Wettbewerber, Trends und öffentliche Posts | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **Funnel** | Vom ersten Kontakt bis zum Verkauf, und was zu messen ist | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| Nr. | Rolle | Aufgabe | Agenten |
+|---|---|---|---|
+| 1 | **Spion** | findet die Schwächen der Konkurrenz und was Kunden wollen, aber nicht bekommen | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **Stratege** | baut darauf dein Angebot auf | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **Texter** | macht aus dem Angebot Anzeigen und ein Skript für deine Handyaufnahme | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **Cutter** | schneidet die Fehler aus der Aufnahme | `editor` `video` |
+| 5 | **Motion Designer** | fügt Animationen und Untertitel hinzu | `motion` `render` |
+| 6 | **Social Media** | plant die ganze Woche | `social` `content-strategy` |
+| 7 | **Karussell-Designer** | liefert die Posts als Bilder | `carrossel` `diagram-design` |
+| 8 | **Seiten-Designer** | baut die Website | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **IT** | bereitet Domain, Hosting und Zahlung vor | `ti` `archify` `graphify` `revisor` |
+| 10 | **Anzeigenmanager** | bereitet die Kampagne vor und zeigt, was wirkt und was Geld verliert | `trafego` `analytics` |
+| 11 | **Vertrieb** | schreibt die Antwort für jeden Kunden | `comercial` `sales-enablement` `prospecting` |
+| 12 | **Direktor** | spricht mit dir, verteilt die Aufgaben und prüft die Qualität | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-Kein Agent veröffentlicht, löscht, bezahlt oder installiert etwas von allein: Er gibt die Arbeit zurück, und du entscheidest.
-
-### Agenten, die allein arbeiten
-
-| Agent | Aufgabe |
-|---|---|
-| `kraken-pesquisa` | liest ein Projekt oder das Web und liefert Fakten mit Quelle |
-| `kraken-render` | führt lange Video-Renderings und Pipelines aus |
-| `kraken-revisor` | prüft Code mit frischem Blick vor dem Merge |
-| `kraken-qa-visual` | prüft Videobilder und Screenshots auf visuelle Fehler |
-| `kraken-redator` | schreibt Posts und Skripte nach einem freigegebenen Briefing |
+Nichts geht ohne dein Ok online: Kein Agent veröffentlicht, löscht, bezahlt oder installiert etwas von allein.
 
 <p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 

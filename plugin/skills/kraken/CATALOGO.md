@@ -92,7 +92,19 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | distribuir um plano entre agentes do time | `kraken:kraken-operacoes` (skill `paperclip-converting-plans-to-tasks` dos agentes) |
 | tarefas recorrentes, metas, orçamento de agentes | `kraken:kraken-operacoes` |
 
-## Liderança
+## A equipe
+
+| O usuário pede | Use |
+|---|---|
+| "chama a equipe", "cuida do meu marketing", "quero mais clientes" | `kraken:kraken` → esteira completa (`kraken:kraken-marketing`) |
+| cortar os erros de um vídeo que ele gravou | agente `kraken:kraken-editor` |
+| colocar animação, título e legenda num vídeo já cortado | agente `kraken:kraken-motion` |
+| carrossel ou post em imagem | agente `kraken:kraken-carrossel` |
+| domínio, hospedagem, pagamento, pôr o site no ar | agente `kraken:kraken-ti` |
+| anúncio pago, campanha, "onde estou perdendo dinheiro?" | agente `kraken:kraken-trafego` |
+| resposta para cliente no WhatsApp, direct ou comentário | agente `kraken:kraken-comercial` |
+
+## Gabinete do Diretor
 
 | O usuário pede | Use |
 |---|---|
@@ -140,8 +152,10 @@ resolve. Os nomes `ferramenta:skill` são invocados com a ferramenta Skill.
 | "deixa meu site bonito / com cara profissional" | `kraken-design` → `kraken-qa-visual` |
 | "faz um vídeo do meu projeto" | `kraken-pesquisa` (lê o projeto) → `kraken-video` → `kraken-qa-visual` |
 | "documenta a arquitetura" | `kraken-diagramas` → README do projeto |
-| "divulga meu projeto" | `kraken-product-marketing` → `kraken-content-strategy` → `kraken-social` + `kraken-ad-creative` → `kraken-taste` → `kraken-video` e `kraken-diagramas` → `kraken-impeccable` + `kraken-qa-visual` |
-| "faz um reel ou post para o Instagram" | `kraken-social` (roteiro e legenda) + `kraken-ad-creative` (gancho e capa) → `kraken-taste` (direção) → `kraken-video` ou `kraken-design` → `kraken-impeccable` + `kraken-qa-visual` |
+| "divulga meu projeto" | `kraken-product-marketing` → `kraken-competitor-profiling` → `kraken-offers` → `kraken-copywriting` → `kraken-social` + `kraken-frontend-design` → `kraken-carrossel` + `kraken-video` → `kraken-impeccable` + `kraken-qa-visual` |
+| "gravei um vídeo, deixa pronto para postar" | `kraken-editor` → `kraken-motion` → `kraken-qa-visual` → `kraken-social` (legenda) |
+| "quero anunciar" | `kraken-offers` → `kraken-copywriting` + `kraken-ad-creative` → `kraken-analytics` → `kraken-trafego` |
+| "faz um reel ou post para o Instagram" | `kraken-social` (roteiro e legenda) + `kraken-ad-creative` (gancho e capa) → `kraken-taste` (direção) → `kraken-video` ou `kraken-carrossel` → `kraken-impeccable` + `kraken-qa-visual` |
 | "quero lançar um produto" | `kraken-po` → `kraken-pm` → `kraken-offers` + `kraken-pricing` → `kraken-launch` → `kraken-marketing` |
 | "um projeto grande, do zero" | `kraken-po` → `kraken-tech-lead` → `kraken-pm` → `kraken-dev` + `kraken-design` → `kraken-tech-lead` (aceite) |
 | "apresentação do projeto para uma reunião" | `kraken-pesquisa` → `hyperframes:slideshow` (+ `kraken-diagramas` para os gráficos) |

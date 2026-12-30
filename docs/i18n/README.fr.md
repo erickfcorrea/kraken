@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/kraken-banner-dark.svg">
-    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — un plugin, six spécialistes et six équipes d'agents" width="100%">
+    <img src="../../assets/kraken-banner-light.svg" alt="Kraken — un plugin, six spécialistes et une équipe de 12" width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-14b8a6?style=flat-square" alt="Windows, macOS, Linux">
 </p>
 
-<p align="center"><b>Un plugin Claude Code. Six spécialistes. Six équipes d'agents qui savent quand agir.</b></p>
+<p align="center"><b>Un plugin Claude Code. Six spécialistes. Une équipe de 12 qui sait quand agir.</b></p>
 
 > Traduction du README anglais. En cas de différence, la [version anglaise](../../README.md) fait foi.
 
@@ -45,30 +45,26 @@ Les grands outils vivent dans `vendor/` en tant que **git submodules** : vous pr
 
 Les questions rapides reçoivent une réponse directe ; créer quoi que ce soit, même petit, passe par `kraken-dev`.
 
-### Les équipes : un agent par skill
+### L'équipe : 12 postes, un Directeur
 
-Chaque skill a son propre agent. L'orchestrateur n'appelle que ceux dont la demande a besoin, dans le bon ordre : **qui décide passe avant qui produit**, pour ne rien faire deux fois. La carte complète est dans [TIMES.md](../../plugin/skills/kraken/TIMES.md).
+Vous ne parlez qu'au Directeur, c'est-à-dire Claude lui-même dans votre conversation. Il confie chaque tâche au bon poste, vérifie le résultat et le transmet : l'Espion nourrit le Stratège, qui nourrit le Copywriter, et ainsi de suite. Une petite demande n'appelle que les postes utiles ; « occupe-toi de mon marketing » parcourt toute la chaîne. Le travail est gardé dans `.agents/equipe/`, et une autre conversation peut reprendre là où celle-ci s'est arrêtée. La carte complète est dans [TIMES.md](../../plugin/skills/kraken/TIMES.md).
 
-| Équipe | Rôle | Agents |
-|---|---|---|
-| **Direction** | PO, PM et Tech Lead : périmètre, ordre et qualité | `po` `pm` `tech-lead` |
-| **Design** | Direction artistique, écrans, diagrammes et un critique exigeant | `ui-ux-pro-max` `taste` `impeccable` `frontend-design` `diagram-design` `archify` |
-| **Marketing** | Textes, posts, accroches et plans vidéo | `copywriting` `social` `content-strategy` `marketing-psychology` `ad-creative` `video` |
-| **Stratégie** | Offre, prix, plan, lancement et un conseil simulé | `offers` `pricing` `marketing-plan` `product-marketing` `launch` `marketing-council` |
-| **Recherche** | Clients, concurrents, tendances et posts publics | `customer-research` `competitor-profiling` `reverse-engineer-marketing` `last30days` `agent-reach` `graphify` |
-| **Tunnel** | Du premier contact à la vente, et ce qu'il faut mesurer | `lead-magnets` `cro` `emails` `sales-enablement` `prospecting` `analytics` |
+| Nº | Poste | Rôle | Agents |
+|---|---|---|---|
+| 1 | **Espion** | trouve le point faible des concurrents et ce que le client demande sans l'obtenir | `competitor-profiling` `customer-research` `reverse-engineer-marketing` `last30days` `agent-reach` `pesquisa` |
+| 2 | **Stratège** | construit votre offre là-dessus | `offers` `pricing` `product-marketing` `marketing-plan` `launch` `marketing-psychology` `marketing-council` |
+| 3 | **Copywriter** | transforme l'offre en annonce et en script à filmer au téléphone | `copywriting` `ad-creative` `emails` `lead-magnets` `redator` |
+| 4 | **Monteur** | coupe les erreurs de l'enregistrement | `editor` `video` |
+| 5 | **Motion designer** | ajoute animations et sous-titres | `motion` `render` |
+| 6 | **Social media** | planifie toute la semaine | `social` `content-strategy` |
+| 7 | **Designer de carrousels** | livre les posts en images | `carrossel` `diagram-design` |
+| 8 | **Designer de pages** | monte le site | `frontend-design` `ui-ux-pro-max` `taste` `cro` |
+| 9 | **Informatique** | prépare domaine, hébergement et paiement | `ti` `archify` `graphify` `revisor` |
+| 10 | **Responsable publicité** | prépare la campagne et montre ce qui marche et ce qui perd de l'argent | `trafego` `analytics` |
+| 11 | **Commercial** | prépare la réponse à chaque client | `comercial` `sales-enablement` `prospecting` |
+| 12 | **Directeur** | vous parle, répartit les tâches et contrôle la qualité | `po` `pm` `tech-lead` `impeccable` `qa-visual` |
 
-Aucun agent ne publie, ne supprime, ne dépense ni n'installe seul : il rend son travail et vous décidez.
-
-### Agents qui travaillent seuls
-
-| Agent | Rôle |
-|---|---|
-| `kraken-pesquisa` | lit un projet ou le web et rapporte des faits sourcés |
-| `kraken-render` | exécute les longs rendus et pipelines vidéo |
-| `kraken-revisor` | relit le code avec un regard neuf avant la fusion |
-| `kraken-qa-visual` | vérifie les images de vidéo et les captures à la recherche de défauts |
-| `kraken-redator` | rédige posts et scripts à partir d'un brief validé |
+Rien n'est mis en ligne sans votre accord : aucun agent ne publie, ne supprime, ne dépense ni n'installe seul.
 
 <p align="center"><img src="../../assets/kraken-demo.gif" alt="Kraken demo: a plain request becomes a plan across the right tools" width="100%"></p>
 
